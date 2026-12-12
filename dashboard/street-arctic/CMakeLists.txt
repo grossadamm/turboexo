@@ -7,6 +7,7 @@ add_subdirectory("${cluster}/host" host EXCLUDE_FROM_ALL)
 add_executable(street_arctic
     preview.cpp
     ${cluster}/ui/dashboard.cpp
+    ${cluster}/ui/startup_art.cpp
     ${cluster}/core/history.cpp
     ${cluster}/core/replay.cpp
     ${cluster}/assets/cluster_icons.c

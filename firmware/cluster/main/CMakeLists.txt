@@ -4,6 +4,7 @@ set(cluster_sources
     "../core/controls.cpp"
     "../core/history.cpp"
     "../ui/dashboard.cpp"
+    "../ui/startup_art.cpp"
     "../assets/cluster_icons.c"
     "../assets/cluster_num_64.c"
     "../assets/cluster_num_96.c"

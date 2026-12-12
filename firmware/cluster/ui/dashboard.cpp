@@ -2,6 +2,7 @@
 #include "arctic_bars.hpp"
 #include "arctic_tach.hpp"
 #include "arctic_traces.hpp"
+#include "startup_art.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -167,12 +168,23 @@ struct Gauge {
   bool signed_value;
 };
 void gauges(lv_layer_t *l, const Snapshot &s, uint64_t now, const Gauge *g,
-            const int *xs, uint32_t color, const InstrumentMotion &motion) {
+            const int *xs, uint32_t color, const InstrumentMotion &motion,
+            uint32_t ms) {
   if (l->_clip_area.y2 < 566)
     return;
   for (int i = 0; i < 4; i++) {
     int x = xs[i];
     const auto &r = get(s, g[i].m);
+    // Local ADC readings remain visible before the ECU connects.
+    const bool local =
+        s.link != LinkState::Replay &&
+        (g[i].m == Metric::FuelPercent || g[i].m == Metric::OilTempF) &&
+        r.quality == Quality::Valid && fresh(r, now);
+    const float light = (ms >= Startup::kDurationMs || local)
+                            ? 1.f
+                            : intro::ease(ms, 1790 + i * 88, 2210 + i * 88);
+    if (light <= 0)
+      continue;
     const bool alert =
         !reference && protected_channel(g[i].m, s.protection_flags);
     const uint32_t label = alert ? arctic::warning : muted;
@@ -247,6 +259,10 @@ void gauges(lv_layer_t *l, const Snapshot &s, uint64_t now, const Gauge *g,
          LV_TEXT_ALIGN_CENTER);
     text(l, left + 194, scale_y, 80, g[i].c, &cluster_text_26, muted,
          LV_TEXT_ALIGN_CENTER);
+    if (light < 1) {
+      const int half = (xs[1] - xs[0]) / 2;
+      intro::reveal(l, {x - half, 570, x + half - 1, 799}, light);
+    }
   }
 }
 uint32_t scale_mark(const InstrumentMotion &motion, float mark, float spread) {
@@ -261,7 +277,7 @@ uint32_t scale_mark(const InstrumentMotion &motion, float mark, float spread) {
   return lv_color_to_u32(lv_color_mix(white, lv_color_hex(muted), strength));
 }
 void street(lv_layer_t *l, const ViewState &v, uint64_t now,
-            const InstrumentMotion &motion) {
+            const InstrumentMotion &motion, uint32_t ms) {
   auto &s = v.telemetry;
   text(l, 45, 8, 200, "STREET", &cluster_text_26, title);
   text(l, 1040, 8, 195, "RPM x 1000", &cluster_text_26, muted,
@@ -291,23 +307,31 @@ void street(lv_layer_t *l, const ViewState &v, uint64_t now,
            scale_mark(motion, i * 500.f, 365.f), LV_TEXT_ALIGN_CENTER);
     }
   }
-  char b[48];
-  val(b, sizeof b, get(s, Metric::SpeedMph), now);
-  text(l, 330, 220, 620, b, &cluster_num_220, ink, LV_TEXT_ALIGN_CENTER);
-  text(l, 540, 404, 200, "MPH", &cluster_text_34, muted, LV_TEXT_ALIGN_CENTER);
-  val(b, sizeof b, get(s, Metric::Rpm), now);
-  lv_point_t size{};
-  lv_text_get_size(&size, b, &cluster_num_64, 0, 0, 400, LV_TEXT_FLAG_NONE);
-  lv_point_t unit_size{};
-  lv_text_get_size(&unit_size, "RPM", &cluster_text_26, 0, 0, 200,
-                   LV_TEXT_FLAG_NONE);
-  int left = 640 - (size.x + 12 + unit_size.x) / 2;
-  text(l, left, 449, size.x + 4, b, &cluster_num_64,
-       !reference && protected_channel(Metric::Rpm, s.protection_flags)
-           ? arctic::warning
-           : ink);
-  text(l, left + size.x + 12, 480, unit_size.x + 4, "RPM", &cluster_text_26,
-       muted);
+  if (ms >= 2050) {
+    char b[48];
+    val(b, sizeof b, get(s, Metric::SpeedMph), now);
+    text(l, 330, 220, 620, b, &cluster_num_220, ink, LV_TEXT_ALIGN_CENTER);
+    text(l, 540, 404, 200, "MPH", &cluster_text_34, muted, LV_TEXT_ALIGN_CENTER);
+    val(b, sizeof b, get(s, Metric::Rpm), now);
+    lv_point_t size{};
+    lv_text_get_size(&size, b, &cluster_num_64, 0, 0, 400, LV_TEXT_FLAG_NONE);
+    lv_point_t unit_size{};
+    lv_text_get_size(&unit_size, "RPM", &cluster_text_26, 0, 0, 200,
+                     LV_TEXT_FLAG_NONE);
+    int left = 640 - (size.x + 12 + unit_size.x) / 2;
+    text(l, left, 449, size.x + 4, b, &cluster_num_64,
+         !reference && protected_channel(Metric::Rpm, s.protection_flags)
+             ? arctic::warning
+             : ink);
+    text(l, left + size.x + 12, 480, unit_size.x + 4, "RPM", &cluster_text_26,
+         muted);
+    if (ms < Startup::kDurationMs)
+      intro::reveal(l, {320, 215, 960, 540}, intro::ease(ms, 2050, 2350));
+  }
+}
+
+void street_gauges(lv_layer_t *l, const Snapshot &s, uint64_t now,
+                   const InstrumentMotion &motion, uint32_t ms) {
   const Gauge g[] = {
       {Metric::OilPsi, "OIL PRESSURE", "psi", 0, 100, "0", "50", "100", false},
       {Metric::CoolantF, "COOLANT", "°F", 120, 280, "120", "200", "280", false},
@@ -315,10 +339,10 @@ void street(lv_layer_t *l, const ViewState &v, uint64_t now,
       {Metric::BoostPsi, "BOOST / VAC", "psi", -15, 15, "-15", "0", "+15",
        true}};
   const int xs[] = {175, 485, 795, 1105};
-  gauges(l, s, now, g, xs, mint, motion);
+  gauges(l, s, now, g, xs, mint, motion, ms);
 }
 void track(lv_layer_t *l, const ViewState &v, uint64_t now,
-           const InstrumentMotion &motion) {
+           const InstrumentMotion &motion, uint32_t ms) {
   auto &s = v.telemetry;
   text(l, 55, 8, 200, "TRACK", &cluster_text_26, title);
   text(l, 1040, 8, 185, "RPM x 1000", &cluster_text_26, muted,
@@ -343,16 +367,24 @@ void track(lv_layer_t *l, const ViewState &v, uint64_t now,
     text(l, x - 15, (int)y - 43, 30, b, &cluster_text_26,
          scale_mark(motion, i * 1000.f, 350.f), LV_TEXT_ALIGN_CENTER);
   }
-  char b[48];
-  val(b, sizeof b, get(s, Metric::Rpm), now);
-  text(l, 55, 245, 730, b, &cluster_num_220,
-       !reference && protected_channel(Metric::Rpm, s.protection_flags)
-           ? arctic::warning
-           : ink);
-  text(l, 65, 470, 200, "RPM", &cluster_text_34, reference ? amber : title);
-  val(b, sizeof b, get(s, Metric::SpeedMph), now);
-  text(l, 800, 299, 420, b, &cluster_num_144, ink, LV_TEXT_ALIGN_RIGHT);
-  text(l, 1020, 470, 200, "MPH", &cluster_text_34, muted, LV_TEXT_ALIGN_RIGHT);
+  if (ms >= 2050) {
+    char b[48];
+    val(b, sizeof b, get(s, Metric::Rpm), now);
+    text(l, 55, 245, 730, b, &cluster_num_220,
+         !reference && protected_channel(Metric::Rpm, s.protection_flags)
+             ? arctic::warning
+             : ink);
+    text(l, 65, 470, 200, "RPM", &cluster_text_34, reference ? amber : title);
+    val(b, sizeof b, get(s, Metric::SpeedMph), now);
+    text(l, 800, 299, 420, b, &cluster_num_144, ink, LV_TEXT_ALIGN_RIGHT);
+    text(l, 1020, 470, 200, "MPH", &cluster_text_34, muted, LV_TEXT_ALIGN_RIGHT);
+    if (ms < Startup::kDurationMs)
+      intro::reveal(l, {0, 215, 1279, 540}, intro::ease(ms, 2050, 2350));
+  }
+}
+
+void track_gauges(lv_layer_t *l, const Snapshot &s, uint64_t now,
+                  const InstrumentMotion &motion, uint32_t ms) {
   const Gauge g[] = {
       {Metric::OilPsi, "OIL PRESSURE", "psi", 0, 100, "0", "50", "100", false},
       {Metric::OilTempF, "OIL TEMP", "°F", 140, 300, "140", "220", "300",
@@ -361,7 +393,7 @@ void track(lv_layer_t *l, const ViewState &v, uint64_t now,
       {Metric::BoostPsi, "BOOST / VAC", "psi", -15, 15, "-15", "0", "+15",
        true}};
   const int xs[] = {190, 490, 790, 1090};
-  gauges(l, s, now, g, xs, amber, motion);
+  gauges(l, s, now, g, xs, amber, motion, ms);
 }
 void tuning(lv_layer_t *l, const ViewState &v, const History &h, uint64_t now) {
   const auto &s = v.telemetry;
@@ -491,7 +523,8 @@ void Dashboard::create(lv_obj_t *parent) {
   lv_obj_add_event_cb(root_, draw_event, LV_EVENT_DRAW_MAIN, this);
 }
 void Dashboard::update(const ViewState &v, const History &h, uint64_t now,
-                       bool wrapped) {
+                       bool wrapped, uint64_t wall_ms) {
+  startup_ms_ = startup_.step(v, wall_ms);
   motion_.update(v, now, wrapped);
   view_ = v;
   history_ = h;
@@ -502,16 +535,59 @@ void Dashboard::update(const ViewState &v, const History &h, uint64_t now,
 void Dashboard::draw_event(lv_event_t *e) {
   auto *self = static_cast<Dashboard *>(lv_event_get_user_data(e));
   auto *l = lv_event_get_layer(e);
-  switch (self->view_.mode) {
+  const auto &v = self->view_;
+  const uint32_t ms = self->startup_ms_;
+
+  // Only geometry is swept; measured values and persistent motion stay real.
+  InstrumentMotion display = self->motion_;
+  if (ms >= intro::kHandoffMs && ms < 2440 && v.mode != Mode::Tuning) {
+    const float up = intro::ease(ms, intro::kHandoffMs, 2035);
+    const float down = intro::ease(ms, 2035, 2440);
+    display.rpm = 8000.f * up * (1.f - down) + self->motion_.rpm * down;
+    display.trail = display.rpm;
+    display.available = true;
+  }
+
+  if (ms < intro::kHandoffMs) {
+    // Only a valid local sender is shown before the staggered reveal.
+    if (v.mode == Mode::Street)
+      street_gauges(l, v.telemetry, self->now_, self->motion_, ms);
+    else if (v.mode == Mode::Track)
+      track_gauges(l, v.telemetry, self->now_, self->motion_, ms);
+    intro::signature(l, v.mode, ms, v.telemetry.link != LinkState::Replay);
+    if (v.telemetry.link != LinkState::Replay)
+      header(l, v);
+    return;
+  }
+
+  switch (v.mode) {
   case Mode::Street:
-    street(l, self->view_, self->now_, self->motion_);
+    street(l, v, self->now_, display, ms);
+    street_gauges(l, v.telemetry, self->now_, self->motion_, ms);
     break;
   case Mode::Track:
-    track(l, self->view_, self->now_, self->motion_);
+    track(l, v, self->now_, display, ms);
+    track_gauges(l, v.telemetry, self->now_, self->motion_, ms);
     break;
   case Mode::Tuning:
-    tuning(l, self->view_, self->history_, self->now_);
+    if (ms < 2070) {
+      header(l, v);
+      rect(l, 60, 288, 1160, 2, cyan);
+    } else {
+      tuning(l, v, self->history_, self->now_);
+      if (ms < 2500) {
+        const float fade = intro::ease(ms, 2070, 2500);
+        intro::reveal(l, {0, 70, 1279, 799}, fade);
+        const auto c = lv_color_hex(cyan);
+        const uint32_t line_color = (uint32_t(c.red * (1 - fade)) << 16) |
+                                    (uint32_t(c.green * (1 - fade)) << 8) |
+                                    uint32_t(c.blue * (1 - fade));
+        rect(l, 60, 288, 1160, 2, line_color);
+      }
+    }
     break;
   }
+  if (ms < Startup::kDurationMs)
+    intro::signature(l, v.mode, ms, v.telemetry.link != LinkState::Replay);
 }
 } // namespace cluster

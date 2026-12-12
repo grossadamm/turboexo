@@ -151,9 +151,9 @@ void App::render(uint64_t now)
     next_frame_ms_ = now + kFramePeriodMs;
     if (lvgl_port_lock(5)) {
 #ifdef CONFIG_CLUSTER_LIVE
-        dashboard_.update(view_, history_, now);
+        dashboard_.update(view_, history_, now, false, now);
 #else
-        dashboard_.update(view_, history_, replay_clock_.now_ms(), replay_wrapped_);
+        dashboard_.update(view_, history_, replay_clock_.now_ms(), replay_wrapped_, now);
         replay_wrapped_ = false;
         if (replay_sample_offset_ms_ == kReplayDurationMs &&
             replay_clock_.offset_ms() == kReplayDurationMs) {
@@ -200,7 +200,8 @@ void App::run()
         return;
     }
     dashboard_.create(lv_screen_active());
-    dashboard_.update(view_, history_, started);
+    dashboard_.begin_startup(started, view_.mode);
+    dashboard_.update(view_, history_, started, false, started);
     await_first_frame();
     lvgl_port_unlock();
 

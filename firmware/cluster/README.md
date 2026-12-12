@@ -112,6 +112,31 @@ builds.
 
 ## Controls and startup
 
+At startup a light passes over the stationary green Exocet, both wings
+and the TurboExo wordmark. The front wing depicts the planned addition.
+The top of the cage blends into the saved Arctic view. Street and Track
+sweep the tach to the end of the scale and back. Tuning transitions into
+the trace view. The sequence lasts 2.55 seconds. It uses LVGL drawing commands
+and the existing display buffers. The sweep never enters telemetry, history, or logs.
+
+The ECU reset prompt stays visible on the live build. Local fuel and oil
+temperature readings appear immediately in modes that display them. Live
+ECU data, faults, a mode change or pausing replay end the intro early. The
+sequence runs once per boot, independently of the replay clock.
+
+After a host build, start the simulator with `--interactive`. Use **1/2/3** to
+select a mode and **R** to replay its intro while playback is running. For a
+deterministic capture, the following command writes 105 PPM frames at a
+simulated 30 fps, including 0.95 seconds of the dashboard after the intro.
+Substitute `track` or `tuning` for `street` to capture the other modes.
+
+```sh
+.artifacts/firmware/verify/host/cluster_sim --startup-dir .artifacts/firmware/street street
+```
+
+Capture rate does not measure panel frame rate or the time from power-on
+to the first visible frame.
+
 Three external active-low buttons to ground use internal pull-ups:
 
 | Button | GPIO / H4 pin | Behavior |

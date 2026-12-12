@@ -1,3 +1,4 @@
+#include "../ui/startup.hpp"
 #include "cluster/dashboard.hpp"
 #include "cluster/replay.hpp"
 #include <algorithm>
@@ -193,6 +194,63 @@ std::vector<std::vector<uint16_t>> render(bool partial, const char *out) {
       save(std::filesystem::path(out) / (std::string(f.name) + ".ppm"));
     results.emplace_back(frame.begin(), frame.end());
   }
+  // Exercise the actual invalidation path across the animated intro, not just
+  // isolated full-screen redraws. The full-render run is the reference for
+  // each successive partial frame, including the transition to normal UI.
+  constexpr uint64_t start_wall = 1000000;
+  constexpr uint32_t times[] = {0,
+                                600,
+                                1130,
+                                1389,
+                                1390,
+                                1500,
+                                1690,
+                                2050,
+                                2440,
+                                Startup::kDurationMs - 1,
+                                Startup::kDurationMs};
+  for (auto mode : {Mode::Street, Mode::Track, Mode::Tuning}) {
+    ViewState v;
+    v.mode = mode;
+    History h;
+    dashboard.begin_startup(start_wall, mode);
+    std::fill(frame.begin(), frame.end(), 0xdead);
+    lv_obj_invalidate(lv_screen_active());
+    for (uint32_t elapsed : times) {
+      flushes = 0;
+      max_rows = 0;
+      dashboard.update(v, h, 100000, false, start_wall + elapsed);
+      lv_refr_now(display);
+      if (!flushes || (partial && max_rows > rows)) {
+        std::fprintf(
+            stderr, "startup mode %d at %u: unexpected flush %zu / height %d\n",
+            static_cast<int>(mode), elapsed, flushes, max_rows);
+        std::exit(1);
+      }
+      results.emplace_back(frame.begin(), frame.end());
+    }
+    // A warning interrupts the intro and clearing it must not restart it.
+    dashboard.begin_startup(start_wall, mode);
+    dashboard.update(v, h, 100000, false, start_wall + 1500);
+    lv_refr_now(display);
+    v.logging_fault = true;
+    dashboard.update(v, h, 100000, false, start_wall + 1501);
+    lv_refr_now(display);
+    results.emplace_back(frame.begin(), frame.end());
+    v.logging_fault = false;
+    dashboard.update(v, h, 100000, false, start_wall + 1502);
+    lv_refr_now(display);
+    results.emplace_back(frame.begin(), frame.end());
+    const auto after_cancel = results.back();
+    dashboard.begin_startup(start_wall, mode);
+    dashboard.update(v, h, 100000, false, start_wall + Startup::kDurationMs);
+    lv_refr_now(display);
+    if (!std::equal(frame.begin(), frame.end(), after_cancel.begin())) {
+      std::fprintf(stderr, "startup mode %d resumed after cancellation\n",
+                   static_cast<int>(mode));
+      std::exit(1);
+    }
+  }
   lv_display_delete(display);
   return results;
 }
@@ -224,8 +282,13 @@ int main(int argc, char **argv) {
     for (size_t p = 0; p < pixels; ++p)
       different += partial[i][p] != full[i][p];
     if (different) {
-      std::fprintf(stderr, "%s: %zu partial/full pixels differ\n",
-                   fixtures[i].name, different);
+      if (i < std::size(fixtures))
+        std::fprintf(stderr, "%s: %zu partial/full pixels differ\n",
+                     fixtures[i].name, different);
+      else
+        std::fprintf(stderr,
+                     "startup frame %zu: %zu partial/full pixels differ\n",
+                     i - std::size(fixtures), different);
       return 1;
     }
   }
