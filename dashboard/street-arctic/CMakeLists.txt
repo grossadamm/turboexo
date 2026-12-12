@@ -21,6 +21,7 @@ target_include_directories(street_arctic PRIVATE "${cluster}/include")
 target_link_libraries(street_arctic PRIVATE lvgl)
 
 enable_testing()
-add_executable(street_effects_test effects_test.cpp)
+add_executable(street_effects_test effects_test.cpp ${cluster}/core/history.cpp)
+target_include_directories(street_effects_test PRIVATE "${cluster}/include")
 target_compile_features(street_effects_test PRIVATE cxx_std_17)
 add_test(NAME street_glow COMMAND street_effects_test)

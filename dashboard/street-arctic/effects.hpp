@@ -10,7 +10,8 @@ namespace arctic {
 
 constexpr int W = 1280, H = 800;
 constexpr float pi = 3.14159265f;
-constexpr int centers[] = {175, 485, 795, 1105};
+constexpr int streetCenters[] = {175, 485, 795, 1105};
+constexpr int trackCenters[] = {190, 490, 790, 1090};
 
 struct RGB {
   float r, g, b;
@@ -91,12 +92,15 @@ class Effects {
     }
   }
 
-  void bars(Frame &result, const float *f, float flash) const {
+public:
+  static void bars(Frame &result, const float *f, float flash, bool track) {
+    const auto &centers = track ? trackCenters : streetCenters;
     for (int i = 0; i < 4; ++i) {
       bool boost = i == 3;
       float left = centers[i] - 117, start = boost ? centers[i] : left;
       float end = start + f[i] * (boost ? 117 : 234);
-      RGB cap[] = {0x77f7c7, 0x87ceff, 0x55dfdf,
+      RGB cap[] = {0x77f7c7, track ? 0x55dfdf : 0x87ceff,
+                   track ? 0x87ceff : 0x55dfdf,
                    boost && f[i] > 0 ? 0xffba59u : 0x63d5ffu};
       RGB endColor = cap[i];
       if (!i)
@@ -132,7 +136,6 @@ class Effects {
     }
   }
 
-public:
   Effects() {
     for (int y = 0; y < 390; ++y)
       for (int x = 0; x < W; ++x) {
@@ -162,7 +165,7 @@ public:
             float warning) const {
     result.fill(0);
     tach(result, rpm, trail);
-    bars(result, fill, warning);
+    bars(result, fill, warning, false);
   }
 };
 
