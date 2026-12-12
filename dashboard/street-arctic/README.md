@@ -12,6 +12,11 @@ black background with a short glow around illuminated graphics.
   amber lines brighten toward their newest recorded points. The history keeps
   the source timestamps, including multiple samples at the same time.
 
+The preview target defines `CLUSTER_DESIGN_REFERENCE` to preserve its original
+comparison frames. The device and normal simulator use the native Arctic
+renderer in [the firmware UI](../../firmware/cluster/README.md#arctic-display).
+The desktop compositing and video tools stay on the host.
+
 ## Render
 
 Use a little-endian Mac or Linux host with CMake, a C++17 compiler, FFmpeg with

@@ -67,6 +67,7 @@ private:
 #else
     // Observation ages and trace positions share a clock that stops on pause.
     ReplayTimeline replay_clock_{};
+    bool replay_wrapped_ = false;
     uint64_t replay_sample_at_ms_ = 0;
     uint32_t replay_sample_offset_ms_ = 0;
 #endif
@@ -95,6 +96,7 @@ bool App::update_source(uint64_t now)
     }
 #else
     const auto advance = replay_clock_.advance(now, view_.replay_paused);
+    replay_wrapped_ |= advance.wrapped;
     if (!view_.replay_paused &&
         (advance.wrapped || advance.reached_end || now >= replay_sample_at_ms_)) {
         replay_sample_offset_ms_ = replay_clock_.offset_ms();
@@ -149,12 +151,10 @@ void App::render(uint64_t now)
     next_frame_ms_ = now + kFramePeriodMs;
     if (lvgl_port_lock(5)) {
 #ifdef CONFIG_CLUSTER_LIVE
-        const uint64_t frame_time = now;
+        dashboard_.update(view_, history_, now);
 #else
-        const uint64_t frame_time = replay_clock_.now_ms();
-#endif
-        dashboard_.update(view_, history_, frame_time);
-#ifndef CONFIG_CLUSTER_LIVE
+        dashboard_.update(view_, history_, replay_clock_.now_ms(), replay_wrapped_);
+        replay_wrapped_ = false;
         if (replay_sample_offset_ms_ == kReplayDurationMs &&
             replay_clock_.offset_ms() == kReplayDurationMs) {
             // This one frame per loop must actually refresh before the source

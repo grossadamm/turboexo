@@ -1,12 +1,13 @@
 #pragma once
-#include "../../ui/rpm_animation.hpp"
+#include "../../ui/instrument_motion.hpp"
 #include "cluster/types.hpp"
 #include <lvgl.h>
 namespace cluster {
 class Dashboard {
 public:
   void create(lv_obj_t *parent);
-  void update(const ViewState &, const History &, uint64_t now_ms);
+  void update(const ViewState &, const History &, uint64_t now_ms,
+              bool wrapped = false);
 
 private:
   static void draw_event(lv_event_t *event);
@@ -14,7 +15,6 @@ private:
   ViewState view_{};
   History history_{};
   uint64_t now_ = 0;
-  RpmAnimation rpm_animation_{};
-  float visual_rpm_ = 0;
+  InstrumentMotion motion_{};
 };
 } // namespace cluster

@@ -1,4 +1,7 @@
 #include "cluster/dashboard.hpp"
+#include "arctic_bars.hpp"
+#include "arctic_tach.hpp"
+#include "arctic_traces.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -18,7 +21,14 @@ LV_IMAGE_DECLARE(cluster_icon_gauge);
 }
 namespace cluster {
 namespace {
-constexpr uint32_t ink = 0xf2f5f2, muted = 0xa9b5af, mint = 0xb1ebd4,
+// The offline design study composites its own effects over the original layout.
+#ifdef CLUSTER_DESIGN_REFERENCE
+constexpr bool reference = true;
+#else
+constexpr bool reference = false;
+#endif
+constexpr uint32_t ink = 0xf2f5f2, muted = reference ? 0xa9b5af : 0xacc0ca,
+                   title = reference ? muted : 0x78e6eb, mint = 0xb1ebd4,
                    amber = 0xffc16b, cyan = 0x80d5ec, base = 0x293c31;
 float clamp(float v, float a, float b) { return std::max(a, std::min(b, v)); }
 void line(lv_layer_t *l, float x1, float y1, float x2, float y2, uint32_t c,
@@ -54,13 +64,9 @@ void text(lv_layer_t *l, int x, int y, int w, const char *s, const lv_font_t *f,
   lv_draw_label(l, &d, &a);
 }
 const Reading &get(const Snapshot &s, Metric m) { return s.get(m); }
-bool valid(const Reading &r, uint64_t now) {
-  return r.present() && std::isfinite(r.value) && now >= r.observed_ms &&
-         now - r.observed_ms <= kTelemetryStaleMs;
-}
 void val(char *out, size_t n, const Reading &r, uint64_t now, int decimals = 0,
          bool sign = false) {
-  if (!valid(r, now)) {
+  if (!fresh(r, now)) {
     std::snprintf(out, n, "--");
     return;
   }
@@ -77,7 +83,10 @@ void header(lv_layer_t *l, const ViewState &v) {
   uint32_t c = amber;
   switch (s.link) {
   case LinkState::Replay:
-    status = v.replay_paused ? "REPLAY PAUSED / SIM AUX" : "REPLAY / SIM AUX";
+    status = v.replay_paused ? "REPLAY PAUSED / SIM AUX"
+             : !reference && v.mode == Mode::Track
+                 ? "REPLAY / SIM MPH + OIL TEMP"
+                 : "REPLAY / SIM AUX";
     c = muted;
     break;
   case LinkState::AwaitEcuReset:
@@ -133,13 +142,17 @@ void header(lv_layer_t *l, const ViewState &v) {
   }
 }
 
-void icon(lv_layer_t *l, int x, int y, int kind) {
+void icon(lv_layer_t *l, int x, int y, int kind, uint32_t tint) {
   const lv_image_dsc_t *assets[] = {&cluster_icon_oil_can,
                                     &cluster_icon_thermometer,
                                     &cluster_icon_fuel, &cluster_icon_gauge};
   lv_draw_image_dsc_t d;
   lv_draw_image_dsc_init(&d);
   d.src = assets[kind];
+  if (!reference) {
+    d.recolor = lv_color_hex(tint);
+    d.recolor_opa = LV_OPA_COVER;
+  }
   lv_area_t a = {x, y, x + 31, y + 31};
   lv_draw_image(l, &d, &a);
 }
@@ -154,10 +167,16 @@ struct Gauge {
   bool signed_value;
 };
 void gauges(lv_layer_t *l, const Snapshot &s, uint64_t now, const Gauge *g,
-            const int *xs, uint32_t color) {
+            const int *xs, uint32_t color, const InstrumentMotion &motion) {
+  if (l->_clip_area.y2 < 566)
+    return;
   for (int i = 0; i < 4; i++) {
     int x = xs[i];
     const auto &r = get(s, g[i].m);
+    const bool alert =
+        !reference && protected_channel(g[i].m, s.protection_flags);
+    const uint32_t label = alert ? arctic::warning : muted;
+    const uint32_t value_color = alert ? arctic::warning : ink;
     char b[48];
     val(b, sizeof b, r, now, g[i].signed_value ? 1 : 0, g[i].signed_value);
     // Align the label, reading, and scale to the accepted baselines.  The
@@ -178,12 +197,12 @@ void gauges(lv_layer_t *l, const Snapshot &s, uint64_t now, const Gauge *g,
     constexpr int icon_width = 32, icon_gap = 10;
     const int label_left = x - (icon_width + icon_gap + label_size.x) / 2;
     icon(l, label_left, label_y - 4,
-         i == 0
-             ? 0
-             : (g[i].m == Metric::FuelPercent ? 2
-                                              : (g[i].signed_value ? 3 : 1)));
+         i == 0 ? 0
+                : (g[i].m == Metric::FuelPercent ? 2
+                                                 : (g[i].signed_value ? 3 : 1)),
+         alert ? arctic::warning : arctic::accent(g[i].m));
     text(l, label_left + icon_width + icon_gap, label_y, label_size.x + 4,
-         g[i].name, &cluster_text_26, muted);
+         g[i].name, &cluster_text_26, label);
     lv_point_t value_size{}, unit_size{};
     lv_text_get_size(&value_size, b, &cluster_num_64, 0, 0, 1000,
                      LV_TEXT_FLAG_NONE);
@@ -191,17 +210,29 @@ void gauges(lv_layer_t *l, const Snapshot &s, uint64_t now, const Gauge *g,
                      LV_TEXT_FLAG_NONE);
     constexpr int unit_gap = 10;
     int group_left = x - (value_size.x + unit_gap + unit_size.x) / 2;
-    text(l, group_left, value_y, value_size.x + 4, b, &cluster_num_64);
+    text(l, group_left, value_y, value_size.x + 4, b, &cluster_num_64,
+         value_color);
     text(l, group_left + value_size.x + unit_gap, unit_y, unit_size.x + 4,
          g[i].unit, &cluster_text_26, muted);
     int left = x - 117;
-    rect(l, left, bar_y, 234, bar_height, base);
-    if (valid(r, now)) {
-      float f = clamp((r.value - g[i].lo) / (g[i].hi - g[i].lo), 0, 1),
-            z = g[i].signed_value ? 0.5f : 0;
-      int start = left + (int)(234 * std::min(f, z)),
-          width = (int)(234 * std::abs(f - z));
-      rect(l, start, bar_y, width, bar_height, color);
+    if constexpr (reference) {
+      rect(l, left, bar_y, 234, bar_height, base);
+      if (fresh(r, now)) {
+        float f = clamp((r.value - g[i].lo) / (g[i].hi - g[i].lo), 0, 1),
+              z = g[i].signed_value ? 0.5f : 0;
+        int start = left + (int)(234 * std::min(f, z)),
+            width = (int)(234 * std::abs(f - z));
+        rect(l, start, bar_y, width, bar_height, color);
+      }
+    } else {
+      const int zero = g[i].signed_value ? x : left;
+      const float value = motion.value(g[i].m);
+      const float portion =
+          clamp((value - g[i].lo) / (g[i].hi - g[i].lo), 0, 1);
+      const int end = fresh(r, now) ? left + int(234 * portion + .5f) : zero;
+      arctic::draw_bar(l, left, zero, end,
+                       alert ? arctic::warning
+                             : arctic::accent(g[i].m, end > zero));
     }
     for (int j = 0; j <= 4; j++) {
       int p = left + 234 * j / 4;
@@ -218,29 +249,46 @@ void gauges(lv_layer_t *l, const Snapshot &s, uint64_t now, const Gauge *g,
          LV_TEXT_ALIGN_CENTER);
   }
 }
-void street(lv_layer_t *l, const ViewState &v, uint64_t now, float visual_rpm) {
+uint32_t scale_mark(const InstrumentMotion &motion, float mark, float spread) {
+  if (reference || !motion.available)
+    return muted;
+  const float distance = (motion.rpm - mark) / spread;
+  if (std::abs(distance) >= 2.5f)
+    return muted;
+  const auto white = lv_color_hex(0xf7fdff);
+  const auto strength =
+      static_cast<uint8_t>(255.f * std::exp(-distance * distance));
+  return lv_color_to_u32(lv_color_mix(white, lv_color_hex(muted), strength));
+}
+void street(lv_layer_t *l, const ViewState &v, uint64_t now,
+            const InstrumentMotion &motion) {
   auto &s = v.telemetry;
-  text(l, 45, 8, 200, "STREET", &cluster_text_26, muted);
+  text(l, 45, 8, 200, "STREET", &cluster_text_26, title);
   text(l, 1040, 8, 195, "RPM x 1000", &cluster_text_26, muted,
        LV_TEXT_ALIGN_RIGHT);
   header(l, v);
-  float rpm = clamp(visual_rpm / 8000, 0, 1);
-  for (int i = 0; i < 96; i++) {
-    float a = 3.14159265f + i * 3.14159265f / 96,
-          b = 3.14159265f + (i + 1) * 3.14159265f / 96;
-    line(l, 640 + 540 * cos(a), 390 + 300 * sin(a), 640 + 540 * cos(b),
-         390 + 300 * sin(b), i < rpm * 96 ? mint : base, 12);
+  if constexpr (reference) {
+    float rpm = clamp(motion.rpm / 8000, 0, 1);
+    for (int i = 0; i < 96; i++) {
+      float a = 3.14159265f + i * 3.14159265f / 96,
+            b = 3.14159265f + (i + 1) * 3.14159265f / 96;
+      line(l, 640 + 540 * cos(a), 390 + 300 * sin(a), 640 + 540 * cos(b),
+           390 + 300 * sin(b), i < rpm * 96 ? mint : base, 12);
+    }
+  } else {
+    arctic::draw_tach(l, false, motion.rpm, motion.trail, motion.available);
   }
   for (int i = 0; i <= 16; i++) {
     float a = 3.14159265f + i * 3.14159265f / 16;
     float cs = cos(a), sn = sin(a);
     line(l, 640 + 520 * cs, 390 + 280 * sn, 640 + (i % 2 ? 510 : 502) * cs,
-         390 + (i % 2 ? 270 : 262) * sn, muted, i % 2 ? 2 : 3);
+         390 + (i % 2 ? 270 : 262) * sn, scale_mark(motion, i * 500.f, 250.f),
+         i % 2 ? 2 : 3);
     if (i % 2 == 0) {
       char b[8];
       std::snprintf(b, sizeof b, "%d", i / 2);
       text(l, 640 + 472 * cs - 25, 390 + 232 * sn - 18, 50, b, &cluster_text_34,
-           muted, LV_TEXT_ALIGN_CENTER);
+           scale_mark(motion, i * 500.f, 365.f), LV_TEXT_ALIGN_CENTER);
     }
   }
   char b[48];
@@ -254,7 +302,10 @@ void street(lv_layer_t *l, const ViewState &v, uint64_t now, float visual_rpm) {
   lv_text_get_size(&unit_size, "RPM", &cluster_text_26, 0, 0, 200,
                    LV_TEXT_FLAG_NONE);
   int left = 640 - (size.x + 12 + unit_size.x) / 2;
-  text(l, left, 449, size.x + 4, b, &cluster_num_64);
+  text(l, left, 449, size.x + 4, b, &cluster_num_64,
+       !reference && protected_channel(Metric::Rpm, s.protection_flags)
+           ? arctic::warning
+           : ink);
   text(l, left + size.x + 12, 480, unit_size.x + 4, "RPM", &cluster_text_26,
        muted);
   const Gauge g[] = {
@@ -264,33 +315,41 @@ void street(lv_layer_t *l, const ViewState &v, uint64_t now, float visual_rpm) {
       {Metric::BoostPsi, "BOOST / VAC", "psi", -15, 15, "-15", "0", "+15",
        true}};
   const int xs[] = {175, 485, 795, 1105};
-  gauges(l, s, now, g, xs, mint);
+  gauges(l, s, now, g, xs, mint, motion);
 }
-void track(lv_layer_t *l, const ViewState &v, uint64_t now, float visual_rpm) {
+void track(lv_layer_t *l, const ViewState &v, uint64_t now,
+           const InstrumentMotion &motion) {
   auto &s = v.telemetry;
-  text(l, 55, 8, 200, "TRACK", &cluster_text_26, muted);
+  text(l, 55, 8, 200, "TRACK", &cluster_text_26, title);
   text(l, 1040, 8, 185, "RPM x 1000", &cluster_text_26, muted,
        LV_TEXT_ALIGN_RIGHT);
   header(l, v);
-  float rpm = clamp(visual_rpm / 8000, 0, 1);
-  for (int i = 0; i < 116; i++) {
-    float x = 60 + i * 10,
-          y = 167 - .10f * (x - 60) + .000035f * (x - 60) * (x - 60),
-          h = 18 + (x - 60) / 1160 * 50;
-    rect(l, (int)x, (int)y, 11, (int)h, i < rpm * 116 ? amber : 0x383126);
+  if constexpr (reference) {
+    float rpm = clamp(motion.rpm / 8000, 0, 1);
+    for (int i = 0; i < 116; i++) {
+      float x = 60 + i * 10,
+            y = 167 - .10f * (x - 60) + .000035f * (x - 60) * (x - 60),
+            h = 18 + (x - 60) / 1160 * 50;
+      rect(l, (int)x, (int)y, 11, (int)h, i < rpm * 116 ? amber : 0x383126);
+    }
+  } else {
+    arctic::draw_tach(l, true, motion.rpm, motion.trail, motion.available);
   }
   for (int i = 0; i <= 8; i++) {
     int x = 60 + i * 145;
     float y = 167 - .10f * (x - 60) + .000035f * (x - 60) * (x - 60);
     char b[8];
     std::snprintf(b, sizeof b, "%d", i);
-    text(l, x - 15, (int)y - 43, 30, b, &cluster_text_26, muted,
-         LV_TEXT_ALIGN_CENTER);
+    text(l, x - 15, (int)y - 43, 30, b, &cluster_text_26,
+         scale_mark(motion, i * 1000.f, 350.f), LV_TEXT_ALIGN_CENTER);
   }
   char b[48];
   val(b, sizeof b, get(s, Metric::Rpm), now);
-  text(l, 55, 245, 730, b, &cluster_num_220);
-  text(l, 65, 470, 200, "RPM", &cluster_text_34, amber);
+  text(l, 55, 245, 730, b, &cluster_num_220,
+       !reference && protected_channel(Metric::Rpm, s.protection_flags)
+           ? arctic::warning
+           : ink);
+  text(l, 65, 470, 200, "RPM", &cluster_text_34, reference ? amber : title);
   val(b, sizeof b, get(s, Metric::SpeedMph), now);
   text(l, 800, 299, 420, b, &cluster_num_144, ink, LV_TEXT_ALIGN_RIGHT);
   text(l, 1020, 470, 200, "MPH", &cluster_text_34, muted, LV_TEXT_ALIGN_RIGHT);
@@ -302,7 +361,7 @@ void track(lv_layer_t *l, const ViewState &v, uint64_t now, float visual_rpm) {
       {Metric::BoostPsi, "BOOST / VAC", "psi", -15, 15, "-15", "0", "+15",
        true}};
   const int xs[] = {190, 490, 790, 1090};
-  gauges(l, s, now, g, xs, amber);
+  gauges(l, s, now, g, xs, amber, motion);
 }
 void tuning(lv_layer_t *l, const ViewState &v, const History &h, uint64_t now) {
   const auto &s = v.telemetry;
@@ -313,8 +372,12 @@ void tuning(lv_layer_t *l, const ViewState &v, const History &h, uint64_t now) {
   const Metric ms[] = {Metric::Rpm, Metric::MapKpa, Metric::AfrRaw,
                        Metric::TpsPercent};
   const char *units[] = {"RPM", "kPa ABS", "TARGET", "TPS %"};
+  constexpr uint32_t fields[] = {arctic::trace_colors[0],
+                                 arctic::trace_colors[1], muted,
+                                 arctic::trace_colors[2]};
   for (int i = 0; i < 4; i++) {
-    text(l, xs[i], 78, i == 2 ? 400 : 240, names[i], &cluster_text_26, muted);
+    text(l, xs[i], 78, i == 2 ? 400 : 240, names[i], &cluster_text_26,
+         reference ? muted : fields[i]);
     char b[48];
     val(b, sizeof b, get(s, ms[i]), now, i == 2 ? 1 : 0);
     const int value_width = i == 0 ? 285 : (i == 2 ? 380 : 240);
@@ -323,7 +386,10 @@ void tuning(lv_layer_t *l, const ViewState &v, const History &h, uint64_t now) {
                      LV_TEXT_FLAG_NONE);
     const lv_font_t *value_font =
         measured.x > value_width ? &cluster_num_64 : &cluster_num_96;
-    text(l, xs[i], 110, value_width, b, value_font);
+    text(l, xs[i], 110, value_width, b, value_font,
+         !reference && protected_channel(ms[i], s.protection_flags)
+             ? arctic::warning
+             : ink);
     if (i == 2) {
       char target[24], label[64];
       if (s.target_echo_possible)
@@ -333,7 +399,7 @@ void tuning(lv_layer_t *l, const ViewState &v, const History &h, uint64_t now) {
       const bool warming = s.link == LinkState::Live &&
                            s.target_echo_possible && (s.engine_flags & 1) &&
                            !(s.engine_flags & 2) && s.synchronized &&
-                           valid(get(s, Metric::Rpm), now);
+                           fresh(get(s, Metric::Rpm), now);
       std::snprintf(label, sizeof label, "TARGET %s%s", target,
                     warming ? " / WARMUP" : "");
       text(l, xs[i], 215, 400, label, &cluster_text_26, muted);
@@ -342,10 +408,15 @@ void tuning(lv_layer_t *l, const ViewState &v, const History &h, uint64_t now) {
   }
   const char *labels[] = {"RPM", "MAP / kPa", "TPS / %"};
   const uint32_t colors[] = {cyan, mint, amber};
-  const float maxes[] = {8000, 180, 100};
+  if constexpr (!reference)
+    arctic::draw_traces(l, h, now);
   for (int lane = 0; lane < 3; lane++) {
     int basey = 365 + lane * 110;
-    text(l, 55, basey - 48, 190, labels[lane], &cluster_text_26, colors[lane]);
+    text(l, 55, basey - 48, 190, labels[lane], &cluster_text_26,
+         reference ? colors[lane] : arctic::trace_colors[lane]);
+    if constexpr (!reference)
+      continue;
+    const float maxes[] = {8000, 180, 100};
     bool have = false;
     float px = 0, py = 0;
     for (size_t i = 0; i < h.size(); i++) {
@@ -387,6 +458,17 @@ void tuning(lv_layer_t *l, const ViewState &v, const History &h, uint64_t now) {
     if (i == 3) {
       char second[24];
       val(second, sizeof second, get(s, Metric::IatF), now);
+      if (!reference &&
+          protected_channel(Metric::CoolantF, s.protection_flags)) {
+        // The adjacent intake temperature has its own independent reading.
+        lv_point_t size{};
+        lv_text_get_size(&size, b, &cluster_text_34, 0, 0, 1000,
+                         LV_TEXT_FLAG_NONE);
+        text(l, xx[i], 710, size.x + 4, b, &cluster_text_34, arctic::warning);
+        std::snprintf(out, sizeof out, " / %s °F", second);
+        text(l, xx[i] + size.x, 710, 240 - size.x, out, &cluster_text_34);
+        continue;
+      }
       std::snprintf(out, sizeof out, "%s / %s °F", b, second);
     } else
       std::snprintf(out, sizeof out, "%s %s", b,
@@ -408,12 +490,9 @@ void Dashboard::create(lv_obj_t *parent) {
   lv_obj_clear_flag(root_, LV_OBJ_FLAG_SCROLLABLE);
   lv_obj_add_event_cb(root_, draw_event, LV_EVENT_DRAW_MAIN, this);
 }
-void Dashboard::update(const ViewState &v, const History &h, uint64_t now) {
-  const auto &rpm = v.telemetry.get(Metric::Rpm);
-  visual_rpm_ = rpm_animation_.step(valid(rpm, now), rpm.value, now,
-                                    v.telemetry.link == LinkState::Replay &&
-                                        v.replay_paused,
-                                    v.telemetry.link);
+void Dashboard::update(const ViewState &v, const History &h, uint64_t now,
+                       bool wrapped) {
+  motion_.update(v, now, wrapped);
   view_ = v;
   history_ = h;
   now_ = now;
@@ -425,10 +504,10 @@ void Dashboard::draw_event(lv_event_t *e) {
   auto *l = lv_event_get_layer(e);
   switch (self->view_.mode) {
   case Mode::Street:
-    street(l, self->view_, self->now_, self->visual_rpm_);
+    street(l, self->view_, self->now_, self->motion_);
     break;
   case Mode::Track:
-    track(l, self->view_, self->now_, self->visual_rpm_);
+    track(l, self->view_, self->now_, self->motion_);
     break;
   case Mode::Tuning:
     tuning(l, self->view_, self->history_, self->now_);

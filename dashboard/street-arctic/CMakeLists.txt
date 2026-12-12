@@ -16,6 +16,8 @@ add_executable(street_arctic
     ${cluster}/assets/cluster_num_220.c
     ${cluster}/assets/cluster_text_26.c
     ${cluster}/assets/cluster_text_34.c)
+# The offline comparison overlays its own effects on the pre-Arctic design.
+target_compile_definitions(street_arctic PRIVATE CLUSTER_DESIGN_REFERENCE=1)
 target_compile_features(street_arctic PRIVATE cxx_std_17)
 target_include_directories(street_arctic PRIVATE "${cluster}/include")
 target_link_libraries(street_arctic PRIVATE lvgl)

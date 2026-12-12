@@ -5,6 +5,16 @@ and Tuning views based on the [accepted mocks](../../dashboard/esp32p4-mocks/REA
 The physical display is non-touch. Its portrait 800×1280 scanout is rotated to
 logical 1280×800; the same Dashboard renderer runs in the host simulator.
 
+## Arctic display
+
+Street and Track build color along the tachometer with a narrow glow and a
+short falling-RPM trail. Only gauge geometry eases between samples. Numbers
+use the current reading, and protection colors follow ECU flags. Tuning
+brightens newer points across its eight-second history. The renderer uses
+layered LVGL strokes and gradients on black, so the shading is more discrete
+than in the [desktop study](../../dashboard/street-arctic/README.md). The
+study's scripted sweep and warning are excluded from firmware.
+
 ## Code boundaries
 
 - `core/` and `include/cluster/` contain the platform-independent protocol,
@@ -62,6 +72,18 @@ sdkconfig paths. It never flashes hardware. Evidence is written under
 `.artifacts/firmware/verify/`; `CLUSTER_VERIFY_DIR` selects another persistent
 output location. `CLUSTER_IDF_PATH` and `CLUSTER_IDF_TOOLS_PATH` can override the
 pinned tool installation locations, not the required version.
+
+The host gate compares 100-row RGB565 tiles with full frames and checks the
+LVGL heap high-water mark. To save those fixtures after the gate, run
+
+```sh
+out=.artifacts/firmware/verify
+"$out/host/partial_render_tests" "$out/rgb565"
+python3 firmware/cluster/tools/ppm_to_png.py "$out/rgb565"
+```
+
+These captures exercise the renderer. Panel rotation, brightness and frame
+timing still require a hardware check.
 
 To build one profile explicitly (use absolute paths for config/output):
 

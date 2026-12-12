@@ -209,11 +209,11 @@ int main(int argc, char **argv) {
                   .count();
     last = cur;
     now += dt;
-    timeline.advance(now, paused);
+    const auto advance = timeline.advance(now, paused);
     offset = timeline.offset_ms();
     fixture(v, h, offset, "replay", timeline.now_ms());
     v.replay_paused = paused;
-    dashboard.update(v, h, timeline.now_ms());
+    dashboard.update(v, h, timeline.now_ms(), advance.wrapped);
     lv_refr_now(d);
     timeline.presented();
     SDL_UpdateTexture(t, nullptr, frame.data(), 1280 * 4);
