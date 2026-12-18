@@ -1,0 +1,45 @@
+product	node	source	faces	max_export_difference_mm
+Master.glb	Supported	Footwell study 11/Supported.ply	121234	0.0000430
+Master.glb	Inferred	Footwell study 11/Inferred.ply	53612	0.0000424
+Master.glb	Heel	Footwell study 11/Heel.ply	24778	0.0000350
+Master.glb	HeelUpright	Footwell study 11/Upright.ply	788	0.0000332
+Master.glb	HeelInferred	Footwell study 11/Heel inferred.ply	6208	0.0000214
+Master.glb	CurvedStrip	Footwell study 11/Curved strip.ply	2204	0.0000327
+Master.glb	Pedals	Footwell study 11/Pedals.ply	312481	0.0000332
+Master.glb	WallOuterpanel	Footwell study 15/Outer panel.ply	36954	0.0000438
+Master.glb	WallDiagonal	Footwell study 15/Diagonal.ply	16078	0.0000412
+Master.glb	WallRaiseddetail	Footwell study 15/Raised detail.ply	651	0.0000334
+Master.glb	WallRoundmember	Footwell study 15/Round member.ply	16045	0.0000333
+Master.glb	WallStem	Footwell study 15/Stem.ply	2989	0.0000209
+Master.glb	WallAngled	Footwell study 15/Angled.ply	7304	0.0000214
+Master.glb	BodyScan	Body scan 01/Body surface mm.ply	2107544	0.0000680
+Master.glb	VehicleScan	Vehicle.ply	4441838	0.0000724
+Reconstructions.glb	Supported	Footwell study 11/Supported.ply	121234	0.0000430
+Reconstructions.glb	Inferred	Footwell study 11/Inferred.ply	53612	0.0000424
+Reconstructions.glb	Heel	Footwell study 11/Heel.ply	24778	0.0000350
+Reconstructions.glb	HeelUpright	Footwell study 11/Upright.ply	788	0.0000332
+Reconstructions.glb	HeelInferred	Footwell study 11/Heel inferred.ply	6208	0.0000214
+Reconstructions.glb	CurvedStrip	Footwell study 11/Curved strip.ply	2204	0.0000327
+Reconstructions.glb	Pedals	Footwell study 11/Pedals.ply	312481	0.0000332
+Reconstructions.glb	WallOuterpanel	Footwell study 15/Outer panel.ply	36954	0.0000438
+Reconstructions.glb	WallDiagonal	Footwell study 15/Diagonal.ply	16078	0.0000412
+Reconstructions.glb	WallRaiseddetail	Footwell study 15/Raised detail.ply	651	0.0000334
+Reconstructions.glb	WallRoundmember	Footwell study 15/Round member.ply	16045	0.0000333
+Reconstructions.glb	WallStem	Footwell study 15/Stem.ply	2989	0.0000209
+Reconstructions.glb	WallAngled	Footwell study 15/Angled.ply	7304	0.0000214
+Inspect.html	Supported	Footwell study 11/Supported.ply	121234	0.0000430
+Inspect.html	Inferred	Footwell study 11/Inferred.ply	53612	0.0000424
+Inspect.html	Heel	Footwell study 11/Heel.ply	24778	0.0000350
+Inspect.html	HeelUpright	Footwell study 11/Upright.ply	788	0.0000332
+Inspect.html	HeelInferred	Footwell study 11/Heel inferred.ply	6208	0.0000214
+Inspect.html	CurvedStrip	Footwell study 11/Curved strip.ply	2204	0.0000327
+Inspect.html	Pedals	Footwell study 11/Pedals.ply	312481	0.0000332
+Inspect.html	WallOuterpanel	Footwell study 15/Outer panel.ply	36954	0.0000438
+Inspect.html	WallDiagonal	Footwell study 15/Diagonal.ply	16078	0.0000412
+Inspect.html	WallRaiseddetail	Footwell study 15/Raised detail.ply	651	0.0000334
+Inspect.html	WallRoundmember	Footwell study 15/Round member.ply	16045	0.0000333
+Inspect.html	WallStem	Footwell study 15/Stem.ply	2989	0.0000209
+Inspect.html	WallAngled	Footwell study 15/Angled.ply	7304	0.0000214
+Inspect.html	WallPanelinfill	Footwell study 15/Panel infill.ply	15028	0.0000421
+Inspect.html	BodyScan	Body scan 01/Body surface mm.ply	2107544	0.0000680
+Inspect.html	VehicleScan	Vehicle.ply	4441838	0.0000724
