@@ -1,0 +1,9 @@
+# Provisional clamp stud connection
+
+`ClampDetail.glb` adds two named components in vehicle `(X, Z, −Y)` metres. Use `StudReplacement` **instead of** `StudSpan` in `exhaust-detail/Hardware.glb`; leaving both visible duplicates the stud. `InferredSleeve` connects the stud to the existing `Clamp` in `Hot side 11/Assembly.glb`. That clamp is not duplicated in this file.
+
+The stud follows the prior shaft axis through vehicle XYZ (439.945, 277.982, −120) mm in direction (0.212, 0.063, 1), normalized. Its radius is 3.787 mm and it spans −20 to +16 mm along that axis. The earlier `StudSpan` covered approximately −14 to +14 mm. The extension is inferred, not a measured thread or bolt end.
+
+The connecting sleeve is an explicitly inferred cylinder of radius 7.2 mm, spanning −50 to −18 mm. The original aligned `hardware.npz` includes 1,292 nearby samples in the axial interval −30 to −25 mm whose radial residual from that cylinder is 0.228 mm median and 0.726 mm at the 95th percentile. Those are partial nearby samples and may include other surfaces; they do not establish a complete circular sleeve or its hidden attachment. In particular, its long extension into the modeled clamp is a packaging assumption, not evidence of the actual hardware shape, thread, fastener size, or mechanical connection.
+
+The modeled sleeve overlaps the replacement stud by 2 mm axially, and three vertices of the existing clamp lie strictly inside the sleeve. Both new meshes are watertight with positive volume; the exported GLB was reloaded and both named geometries were present. The overlap tests establish visual continuity in this model, not a physical clearance, load path, or manufacturing validation. Run `.build-env/bin/python flex-wall/clamp.py` using the Python environment in the scan directory and the source paths stated in the script to regenerate.

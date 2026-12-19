@@ -1,0 +1,20 @@
+StudReplacement InferredSleeve matches 0 min 2.0 solids True True overlap 90.04492
+InferredSleeve Clamp matches 0 min 0.8233 solids True True overlap 54.64665
+Clamp Adapter matches 192 min 0.0 solids True True overlap 0.41845
+Adapter Bend matches 96 min 0.0 solids True False 
+Bend Flex matches 96 min 0.0 solids False False 
+Flex Braid matches 96 min 0.0 solids False False 
+Braid Collar matches 96 min 0.0 solids False False 
+SensorSpan SensorNeckEstimate matches 0 min 0.2 solids True True overlap 48.8443
+SensorNeckEstimate SensorHex matches 0 min 0.3054 solids True True overlap 74.03198
+SensorHex SensorRingEstimate matches 0 min 0.2081 solids True True overlap 75.63813
+SensorRingEstimate SensorSeat matches 0 min 0.3 solids True True overlap 113.85437
+SensorSeat Bend matches 0 min 0.494 solids True False 
+64 / 64 intersections
+HexEstimate ShoulderEstimate matches 0 min 0.4099 solids True True overlap 0.0
+cap gap mm -1.9285615536546175e-05
+ShoulderEstimate Bung matches 1 min 0.0 solids True True overlap 0.0
+cap gap mm -2.478580159959165e-05
+Bung BungConnectionEstimate matches 0 min 0.2 solids True True overlap 104.67678
+BungConnectionEstimate Bend matches 0 min 0.518 solids True False 
+64 / 64 intersections

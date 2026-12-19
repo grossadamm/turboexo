@@ -1,0 +1,5 @@
+# O₂ sensor and plugged bung
+
+The original crop stopped at the straight barrel. In vehicle millimetres, take s along the normalized direction (−0.032,1,−0.343) from (354.461,249,−186.865). A regular hexagon fitted to the s = 11–17 band gives 21.78 mm across flats. Of 3,131 selected returns, two faces dominate and a third is partly visible. Every fifth return was withheld, yielding median and P95 absolute flat errors of 0.036 and 0.128 mm. Opposite faces are reconstructed. The 2,989 selected seat returns between 21 and 28 mm give median radius 12.842 mm, with absolute deviations of 0.072 mm median and 0.225 mm P95. Axial transitions, the neck, ring and weld profiles are approximate.
+
+The plug bung and sensor seat terminate against the modeled elbow using 64 rays each. Intersections span −8.992 to −6.627 mm for the plug bung and 30.569 to 33.624 mm for the sensor seat. Each rim extends 0.5 mm through the fitted bend. This intentional intersection closes the display assembly. No bore, thread, installation torque or seal is established.

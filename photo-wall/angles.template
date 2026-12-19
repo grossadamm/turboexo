@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>TurboExo · Cross rail sight lines</title>
+<style>body{background:#0e1722;color:#ebf4f8;font:15px system-ui;margin:2vh auto;padding:0 15px;max-width:1150px}h1{margin:4px 0 14px;font-size:26px}small{letter-spacing:.18em;color:#76dacf}button,label{cursor:pointer;border:1px solid #416078;color:inherit;background:#152638;padding:8px 12px;border-radius:6px;font:inherit;display:inline-block;margin:2px}button.active{background:#c0ffec;color:#142130}#pic{position:relative;aspect-ratio:4/3;max-height:68vh;margin:8px auto;max-width:100%;overflow:hidden;background:#060b12;touch-action:none}img,svg{position:absolute;width:100%;height:100%;left:0;top:0}img{object-fit:contain}#stage{position:absolute;inset:0;transform-origin:0 0}p{max-width:880px;margin:8px auto;line-height:1.45}nav,footer{text-align:center}.key{font-weight:600}input{accent-color:#4ecaba}</style>
+<small>TURBOEXO / CAMERA CHECK</small><h1>Cross rail behind the loom</h1><nav></nav><div id="pic"><div id="stage"><img alt="Engine bay"><svg viewBox="0 0 900 675"></svg></div></div><footer>
+<label style="color:#ffda27"><input id="yellow" type=checkbox checked> Your marks</label>
+<label style="color:#76ecd8"><input id="actual" type=checkbox checked> Modeled span</label>
+<label style="color:#92c6ff"><input id="guess" type=checkbox checked> Straight extension</label>
+<button id="zoom">Full frame</button></footer>
+<p id="note"></p><p>The dashed line is the projected center of a hypothetical straight tube. The blue band spans its outer corners. Both are drawn over foreground objects to show the sight line. They do not establish a hidden tube or a joint.</p>
+<script>const photos=PHOTOS
+const el=id=>document.getElementById(id)
+let idx=0,close=true
+function draw(){
+const {img,lines,id}=photos[idx];const target=document.querySelector('img')
+if(target.dataset.id!=id){target.src='data:image/jpeg;base64,'+img;target.dataset.id=id}
+const line=(a,b,c,w,d='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+d+'"/>'
+let s=''
+for(const [i,key,color] of [[0,'guess','#62afff'],[1,'actual','#57f5d8']]){
+if(!el(key).checked)continue
+const pts=[lines[0][i],lines[0][i+1],lines[2][i+1],lines[2][i]]
+s+='<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" opacity=".22" fill="'+color+'"/>'
+s+=line(lines[4][i],lines[4][i+1],color,2,i===0?'6 5':'')
+}
+el('yellow').disabled=id!==3078
+if(id===3078&&el('yellow').checked)s+=line([56.39,88.63],[25.28,225.91],'#ffda27',2.5)+line([21.78,251.97],[247.73,292.01],'#ffda27',2.5)
+document.querySelector('svg').innerHTML=s
+el('stage').style.transform=close?'scale(2.2) translate(0,-7.5%)':'none'
+el('zoom').hidden=id!==3078;el('zoom').textContent=close?'Full frame':'Marked area'
+el('note').textContent=['The yellow guide rises toward the left more gently than the straight projection. The loom hides the junction.','This view shows the adjacent run. The engine and orange component block the left corner.','The near end meets the raised green strip. The hoses cover the continuation.','The wider exhaust view looks across the dipstick and hoses. The proposed corner is out of view.'][idx]
+document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===idx))
+}
+photos.forEach(({id},i)=>{const b=document.createElement('button');b.textContent='IMG_'+id;b.onclick=()=>{idx=i;close=!i;draw()};document.querySelector('nav').append(b)})
+el('zoom').onclick=()=>{close=!close;draw()};document.querySelectorAll('input').forEach(e=>e.onchange=draw);draw()</script></html>

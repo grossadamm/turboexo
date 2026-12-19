@@ -1,0 +1,9 @@
+# TurboExo exhaust and wall integration
+
+Use photo-wall/PhotoCorridor.glb as the latest combined reference and photo-wall/Inspect.html as the standalone five-camera viewer. The GLB uses vehicle X,Z,−Y in metres. Import in place with no extra registration. Cameras.json contains camera positions in those axes and metres, unit forward and up vectors and centered pinhole focal lengths at 900 × 675. Original JPEGs are embedded in the viewer. Their hashes refer to the originals on Fleet.
+
+GreenWall.glb in photo-wall contains seven green layers. Use all seven together when replacing the earlier three-node upright. Four additions are GreenTube, GreenSheet, GreenLip and GreenJoin. GreenFace has two extra boundary splits. Retain the green group as inferred. Its 16 mm section is provisional, close to 5/8 inch. The rail is cropped at Y 46 mm. Sizes.csv contains alternatives. Use the 3077 and 3078 overlays for the marked area.
+
+Compare by node before importing. Do not stack the standalone GLBs or previous study revisions. ShieldFit and ShieldFill are the side skin. Observed, Bridge, FoilObserved and FoilBridge form one sheet. Foil is a color split. Preserve supported faces and distinguish the inferred portions. Toe and Tunnel are local context cuts from the earlier shell. Keep the master cockpit outside this crop. The flex route and hidden clamp sleeve, welds and transitions are estimated. StudReplacement supersedes StudSpan. The clamp in the combined GLB includes the seated channel. See flex-wall/README.md and joins.txt.
+
+Keep the original master scan unchanged. Validate layer counts, transforms, joins and viewer controls after integration. Preserve existing master work on unrelated components. The local checks are geometry checks, not fabrication or physical clearance certification.

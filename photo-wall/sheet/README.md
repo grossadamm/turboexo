@@ -1,0 +1,3 @@
+Import InferredRailSheet at identity in viewer metres (X,Z,-Y), double-sided. Display only with InferredRailRevised and the existing green wall. Hide with other rail alternatives. This is an optional photo-based surface behind the hoses in IMG_3078. The sheet interpolates between the existing panel and the back inner edges of the proposed 16 mm tube. The straight upper boundary is a display cutoff. Depth, attachment, thickness and physical clearance are unknown. The comparison crop does not cover this gap.
+
+Run build.py with PhotoCorridor.glb and revised/RailCorner.glb in the parent study directory. support.py also uses the local anglecrop.py output. checks.txt records the exported geometry checks.
