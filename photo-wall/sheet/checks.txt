@@ -1,0 +1,9 @@
+Exported sheet, triangles 412 area mm² 12849
+80 exact panel edges, 3 exact rail edges, 1 free top crop
+Minimum forward normal component 0.5810903119936521
+Corners in vehicle mm [[ 243.79272759   46.00000009 -196.4404732 ]
+ [ 245.43465674  -25.1703728  -195.61561942]
+ [ 247.41648138 -102.81517357 -197.9714483 ]
+ [ 241.59455299  -66.68121368 -113.14629018]
+ [ 258.25369358   46.00000009  -79.00000364]]
+Local comparison crop candidates 0 within 12 mm of sheet 0
