@@ -1,6 +1,6 @@
-# TurboExo · CAD inspection 17 · 18 December 2026
+# TurboExo · CAD inspection 17b · 18 December 2026
 
-Open **Inspect.html** locally in a desktop browser. The 140-layer Master assembly 17 payload is embedded unchanged. The interactive copy adds CAD tools, 481 reference curves and 67 selectable STEP files. Keep the folder together for local download links. Vehicle mm use +X forward, +Y toward the driver, +Z up. No dimensions come from photos.
+Open **Inspect.html** locally in a desktop browser. The 140-layer Master assembly 17 payload is embedded unchanged. The interactive copy adds CAD tools, 496 reference curves and 75 selectable STEP files. Keep the folder together for local download links. Vehicle mm use +X forward, +Y toward the driver, +Z up. No dimensions come from photos.
 
 ## Inspect and measure
 
@@ -12,13 +12,13 @@ Open **Inspect.html** locally in a desktop browser. The 140-layer Master assembl
 
 ## CAD files and evidence
 
-Import **Assembly/fit.step** for 33 fitted sources, **Assembly/measured.step** for 10 direct engine reference traces, and **Assembly/inferred.step** separately for 19 extrapolations and alternatives. These are compounds in the same coordinates. Inferred includes competing hose trials and untrimmed panel patches, so never treat the compound as one physical installation. Five mixed files stay separate. Three combine existing references, and floor/ contains the full Study 11 floor and curved strip converted from scanner mm. Only 69.64% of the main floor passed its original proximity test.
+Import **Assembly/fit.step** for 37 fitted sources, **Assembly/measured.step** for 10 direct engine reference traces, and **Assembly/inferred.step** separately for 23 extrapolations and alternatives. These are compounds in the same coordinates. Inferred includes competing hose trials and untrimmed panel patches, so never treat the compound as one physical installation. Five mixed files stay separate. Three combine existing references, and floor/ contains the full Study 11 floor and curved strip converted from scanner mm. Only 69.64% of the main floor passed its original proximity test.
 
 Register.csv lists the master and CAD entries. Master distance columns describe proximity to points. Selected CAD checks use the distinct metrics named in each row. Blank cells have no comparable statistic. For source details see each folder's README and numeric reports.
 
 - **dash** retains individual head normals and the nonrectangular pattern. Use jacket sections for the opening. The head-center plane crosses the column axis near X −212. The +3 mm curves are trial allowances only.
 - **pipes** covers the intake lip, bend, two charge traces and two straight extension trials. The interference results apply only to straight extensions along the installed mouth axis.
-- **hardware** covers the sensor barrel, stud, plug top and inferred V-band. **engine** checks the BP-4W and reclocked TD04L-13T. There is no verified shaft axis or hidden gas passage.
+- **hardware** corrects the superseded plug face and adds both bungs, the plug flange, two sensor barrels, stud, and separate inferred backs and hexes. **engine** checks the BP-4W and reclocked TD04L-13T. There is no verified shaft axis or hidden gas passage.
 - **running** covers the visible upper-arm folds, exterior sleeve arcs and spring segment. No pivot bores were inferred from sleeve diameters.
 - **body** covers exterior faces and projected opening profiles. Inspect local deviations before relying on clearance.
 - **footwell** includes fitted sheet patches, pedal orientation planes and three measured heel bores. Scan support boundaries are not physical trim lines. The fourth bore is hidden. **floor** documents the main sheet transform.

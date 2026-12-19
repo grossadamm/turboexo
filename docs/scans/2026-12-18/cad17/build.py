@@ -37,9 +37,8 @@ for folder in names:
   data['models'].append(entry)
   rows.append(['17',folder,f.stem,tier,str(f),len(shape.Faces()),'','',str(d/'README.md'),sha(f)])
 metrics={
-'Clamp stud':'radial holdout median 0.057 / P90 0.147',
-'Sensor barrel':'straight radial holdout median 0.044 / P90 0.173',
-'Plug face reference':'vertical inlier gate 0.45',
+'Plug face reference':'face median 0.052 / independent refit offset 0.050',
+**{name:'gated radial median %.3f / P90 %.3f'%tuple(item['median_p90_mm']) for name,item in json.loads(Path('hardware/validation.json').read_text()).items() if 'median_p90_mm' in item},
 'Head references':'local face P95 0.159–0.205 / center plane max 0.293',
 'charge_pipe_0':'fitted center smoothing max shift 1.39',
 'charge_pipe_1':'fitted center smoothing max shift 0.97',
@@ -66,7 +65,7 @@ subprocess.run([str(modules/'.bin/esbuild'),'viewer/app.js','--bundle','--minify
 base=(m/'Inspect.html').read_bytes()
 idx=base.index(b'<script type="application/octet-stream" id="data">')
 end=base.index(b'";</script><script>',idx)+len(b'";</script><script>')
-header=base[:idx].decode().replace('MASTER 17','CAD 17').replace('Master assembly','CAD inspection 17').replace('<section><small>FRONT BRACKETS', (v/'controls.html').read_text()+'<section><small>FRONT BRACKETS')
+header=(m/'Source/view.html').read_text().split('<script type="application/octet-stream"')[0].replace('MASTER 17','CAD 17b').replace('Master assembly','CAD inspection 17').replace('<section><small>FRONT BRACKETS', (v/'controls.html').read_text()+'<section><small>FRONT BRACKETS')
 assert 'id="cad"' in header
 with open('Inspect.tmp','wb') as h:
  h.write(header.encode());h.write(base[idx:end]);h.write(b'const cadData=');h.write(json.dumps(data,separators=(',',':'),allow_nan=False).encode());h.write(b';\n');h.write((v/'bundle.js').read_bytes());h.write(b'</script></html>')

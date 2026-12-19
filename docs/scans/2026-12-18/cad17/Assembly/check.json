@@ -36,8 +36,12 @@
       "pipes/charge_pipe_1.step",
       "pipes/intake_elbow.step",
       "hardware/Clamp stud.step",
+      "hardware/Plug bung.step",
       "hardware/Plug face reference.step",
+      "hardware/Plug flange.step",
       "hardware/Sensor barrel.step",
+      "hardware/Sensor bung.step",
+      "hardware/Sensor rear barrel.step",
       "running/Driver sleeve patches.step",
       "running/Driver spring fitted segment.step",
       "running/Upper arm visible bands.step",
@@ -63,8 +67,8 @@
       "footwell/Footwell measured-fit.step"
     ],
     "faces_edges_solids": [
-      70,
-      1995,
+      74,
+      1970,
       1
     ],
     "bounds_mm": [
@@ -81,6 +85,10 @@
       "dash/Trial sections.step",
       "pipes/intake_trial_225.step",
       "pipes/intake_trial_250.step",
+      "hardware/Inferred circumferences.step",
+      "hardware/Plug inferred hex.step",
+      "hardware/Sensor inferred hex.step",
+      "hardware/Stud nut inferred hex.step",
       "hardware/V-band inferred envelope.step",
       "body/Upper brow continuity profile.step",
       "body/Upper brow continuity.step",
@@ -99,8 +107,8 @@
       "footwell/Footwell inferred.step"
     ],
     "faces_edges_solids": [
-      129,
-      1860,
+      153,
+      1938,
       2
     ],
     "bounds_mm": [
