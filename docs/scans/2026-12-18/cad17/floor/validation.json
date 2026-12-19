@@ -1,0 +1,12 @@
+{
+  "Footwell": {
+    "max_corner_error_mm": 1.0207656854554307e-06,
+    "faces": 32,
+    "area_mm2": 499506.64067841653
+  },
+  "Curved strip": {
+    "max_corner_error_mm": 7.080104996456778e-07,
+    "faces": 1,
+    "area_mm2": 3755.0009791136226
+  }
+}

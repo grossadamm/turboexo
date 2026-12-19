@@ -1,0 +1,4 @@
+Master payload matches byte for byte ('4309fce94286521cc9e2912cdae11c6fdd28b8969068c49514a4154d1752cf05', 279702873)
+140 master layers 67 STEP files Counter({'fit': 33, 'inferred': 19, 'measured': 10, 'mixed': 5})
+481 reference curves Counter({'inferred': 194, 'fit': 176, 'measured': 111})
+Assembly membership, register hashes and evidence links verified

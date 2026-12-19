@@ -1,0 +1,615 @@
+{
+ "frame": {
+  "orthonormality_error": 2.427144041305951e-09,
+  "source": "Master assembly 15/Source/base11.py"
+ },
+ "scan_crops": {
+  "turbo": {
+   "points": 1040690,
+   "box_mm": [
+    [
+     380,
+     220,
+     -300
+    ],
+    [
+     740,
+     450,
+     -80
+    ]
+   ],
+   "by_source": [
+    981309,
+    0,
+    59381,
+    0
+   ]
+  },
+  "head": {
+   "points": 2842913,
+   "box_mm": [
+    [
+     380,
+     -40,
+     -95
+    ],
+    [
+     790,
+     140,
+     -20
+    ]
+   ],
+   "by_source": [
+    1182217,
+    1515854,
+    144842,
+    0
+   ]
+  }
+ },
+ "cover_frame": {
+  "orthonormality_error": 8.416394248200731e-10,
+  "pitch_down_deg": 4.065,
+  "yaw_to_driver_deg": 0.626
+ },
+ "cover_crowns": {
+  "passenger": {
+   "samples": 28,
+   "x_span_mm": [
+    400.0,
+    690.0
+   ],
+   "angle_to_cover_forward_deg": 0.034,
+   "line_resid_rms_y_z_mm": [
+    0.368,
+    0.084
+   ],
+   "scan_crest_minus_line_mm": {
+    "stations": 30,
+    "median": -0.056,
+    "p10_p90": [
+     -0.396,
+     0.065
+    ]
+   }
+  },
+  "driver": {
+   "samples": 13,
+   "x_span_mm": [
+    400.0,
+    690.0
+   ],
+   "angle_to_cover_forward_deg": 0.031,
+   "line_resid_rms_y_z_mm": [
+    0.428,
+    0.039
+   ],
+   "scan_crest_minus_line_mm": {
+    "stations": 30,
+    "median": 0.025,
+    "p10_p90": [
+     -0.919,
+     0.125
+    ]
+   }
+  }
+ },
+ "cop_tabs": {
+  "tabs": [
+   {
+    "name": "COP_tab_opening_1",
+    "center": [
+     468.83,
+     57.65,
+     -50.6
+    ],
+    "radius_mm": 3.838,
+    "documented_fit_rms_mm": 0.255,
+    "ring_points": 5622,
+    "ring_median_z_minus_documented_mm": 0.089,
+    "hole_to_ring_density_ratio": 0.0
+   },
+   {
+    "name": "COP_tab_opening_2",
+    "center": [
+     560.12,
+     56.8,
+     -56.9
+    ],
+    "radius_mm": 3.894,
+    "documented_fit_rms_mm": 0.537,
+    "ring_points": 5069,
+    "ring_median_z_minus_documented_mm": 0.123,
+    "hole_to_ring_density_ratio": 0.0
+   },
+   {
+    "name": "COP_tab_opening_3",
+    "center": [
+     650.52,
+     56.59,
+     -62.9
+    ],
+    "radius_mm": 4.0,
+    "documented_fit_rms_mm": 0.698,
+    "ring_points": 5662,
+    "ring_median_z_minus_documented_mm": 0.062,
+    "hole_to_ring_density_ratio": 0.0
+   },
+   {
+    "name": "COP_tab_opening_4",
+    "center": [
+     743.74,
+     58.74,
+     -70.49
+    ],
+    "radius_mm": 3.924,
+    "documented_fit_rms_mm": 0.199,
+    "ring_points": 5643,
+    "ring_median_z_minus_documented_mm": -0.043,
+    "hole_to_ring_density_ratio": 0.0
+   }
+  ],
+  "spacing_mm": [
+   91.5,
+   90.6,
+   93.56
+  ],
+  "row_pitch_down_deg": 4.105,
+  "row_angle_to_cover_forward_deg": 0.433,
+  "row_line_resid_max_mm": 1.139,
+  "cover_local_xyz_mm": [
+   [
+    -75.97,
+    8.97,
+    -4.18
+   ],
+   [
+    15.51,
+    7.13,
+    -3.98
+   ],
+   [
+    106.11,
+    5.93,
+    -3.55
+   ],
+   [
+    199.65,
+    7.05,
+    -4.52
+   ]
+  ],
+  "normal_note": "circle normals use the cover up axis; tab plane normals were not published"
+ },
+ "block08": {
+  "reference_csv_reproduced_max_abs_mm": 0.005,
+  "bore_pitch_assumed_mm": 91.0,
+  "cop_tab_mean_spacing_mm": 91.89,
+  "cop_tab_minus_bore_local_x_mm": [
+   27.53,
+   28.01,
+   27.61,
+   30.15
+  ],
+  "note": "deck, bores and crank axis are a layout hypothesis; no lower casting surface or crank pulley was scanned"
+ },
+ "turbo_necks": {
+  "documented": {
+   "p454": [
+    454.0,
+    320.93,
+    -189.31
+   ],
+   "p675": [
+    675.0,
+    329.57,
+    -243.44
+   ],
+   "direction": [
+    0.97058,
+    0.03798,
+    -0.23776
+   ],
+   "od_mm": [
+    59.38,
+    61.56
+   ]
+  },
+  "refit_common": {
+   "p454": [
+    454.0,
+    320.91,
+    -189.26
+   ],
+   "p675": [
+    675.0,
+    329.59,
+    -243.37
+   ],
+   "direction": [
+    0.97061,
+    0.03813,
+    -0.23761
+   ],
+   "od_mm": [
+    59.32,
+    61.43
+   ],
+   "points": [
+    9494,
+    2765
+   ],
+   "abs_radial_median_p90_mm": [
+    [
+     0.1,
+     0.213
+    ],
+    [
+     0.068,
+     0.204
+    ]
+   ],
+   "angle_to_documented_deg": 0.012,
+   "offset_from_documented_mm": [
+    0.045,
+    0.079
+   ],
+   "direction_change_for_plus_minus_1mm_windows_deg": [
+    0.034,
+    0.055
+   ]
+  },
+  "refit_independent": [
+   {
+    "direction": [
+     0.98255,
+     0.01946,
+     -0.18496
+    ],
+    "od_mm": 58.85,
+    "points": 9499,
+    "abs_radial_median_p90_mm": [
+     0.035,
+     0.089
+    ],
+    "angle_to_common_deg": 3.27
+   },
+   {
+    "direction": [
+     0.96517,
+     -0.02164,
+     -0.26071
+    ],
+    "od_mm": 62.53,
+    "points": 2764,
+    "abs_radial_median_p90_mm": [
+     0.049,
+     0.138
+    ],
+    "angle_to_common_deg": 3.69
+   }
+  ],
+  "independent_axes_differ_deg": 5.04
+ },
+ "shoulder_axis": {
+  "points": 10432,
+  "axial_span_mm": 16.6,
+  "azimuth_span_deg": 97.5,
+  "direction": [
+   0.897,
+   -0.1281,
+   -0.4231
+  ],
+  "hit_bound": true,
+  "resolved": false,
+  "angle_to_hybrid_axis_deg": 15.91,
+  "angle_to_neck_datum_deg": 14.91,
+  "offset_from_hybrid_axis_at_C_mm": 19.64,
+  "normal_line_miss_median_p90_mm": [
+   6.942,
+   17.747
+  ],
+  "half_sample_spread_max_deg_mm": [
+   18.96,
+   0.36
+  ]
+ },
+ "axis_candidates": {
+  "hybrid_vs_neck_datum_deg": 2.54,
+  "hybrid_origin_off_neck_datum_mm": 4.08,
+  "refit_neck_vs_hybrid_deg": 2.54,
+  "discharge_to_hybrid_axis_deg": 91.88,
+  "discharge_to_neck_datum_deg": 94.07
+ },
+ "hybrid15": {
+  "glb_vs_scanner_ply_bounds_max_diff_mm": 0.0,
+  "parts": [
+   "Adapter",
+   "Bolts",
+   "Bracket",
+   "Can",
+   "Center",
+   "Compressor",
+   "Flange",
+   "Lever",
+   "Linkage",
+   "Turbine"
+  ],
+  "constrained_area_fraction": 0.13,
+  "model_to_scan": {
+   "AdapterConstrained": {
+    "area_mm2": 3583,
+    "model_to_scan_median_p90_mm": [
+     0.72,
+     2.116
+    ],
+    "pct_within_1mm": 62.3
+   },
+   "AdapterInferred": {
+    "area_mm2": 26169,
+    "model_to_scan_median_p90_mm": [
+     13.326,
+     41.488
+    ],
+    "pct_within_1mm": 0.5
+   },
+   "BoltsInferred": {
+    "area_mm2": 7705,
+    "model_to_scan_median_p90_mm": [
+     6.047,
+     58.762
+    ],
+    "pct_within_1mm": 13.6
+   },
+   "BracketConstrained": {
+    "area_mm2": 2842,
+    "model_to_scan_median_p90_mm": [
+     0.467,
+     1.1
+    ],
+    "pct_within_1mm": 87.1
+   },
+   "BracketInferred": {
+    "area_mm2": 12114,
+    "model_to_scan_median_p90_mm": [
+     3.625,
+     6.759
+    ],
+    "pct_within_1mm": 8.8
+   },
+   "CanConstrained": {
+    "area_mm2": 2749,
+    "model_to_scan_median_p90_mm": [
+     0.168,
+     0.344
+    ],
+    "pct_within_1mm": 98.3
+   },
+   "CanInferred": {
+    "area_mm2": 11831,
+    "model_to_scan_median_p90_mm": [
+     1.877,
+     11.311
+    ],
+    "pct_within_1mm": 39.5
+   },
+   "CenterConstrained": {
+    "area_mm2": 1209,
+    "model_to_scan_median_p90_mm": [
+     0.181,
+     0.572
+    ],
+    "pct_within_1mm": 99.0
+   },
+   "CenterInferred": {
+    "area_mm2": 11929,
+    "model_to_scan_median_p90_mm": [
+     14.085,
+     44.792
+    ],
+    "pct_within_1mm": 1.6
+   },
+   "CompressorConstrained": {
+    "area_mm2": 4903,
+    "model_to_scan_median_p90_mm": [
+     0.45,
+     1.76
+    ],
+    "pct_within_1mm": 75.6
+   },
+   "CompressorInferred": {
+    "area_mm2": 45901,
+    "model_to_scan_median_p90_mm": [
+     16.806,
+     48.383
+    ],
+    "pct_within_1mm": 1.1
+   },
+   "FlangeConstrained": {
+    "area_mm2": 2241,
+    "model_to_scan_median_p90_mm": [
+     0.187,
+     0.835
+    ],
+    "pct_within_1mm": 93.0
+   },
+   "FlangeInferred": {
+    "area_mm2": 28636,
+    "model_to_scan_median_p90_mm": [
+     20.061,
+     50.151
+    ],
+    "pct_within_1mm": 1.7
+   },
+   "LeverInferred": {
+    "area_mm2": 4591,
+    "model_to_scan_median_p90_mm": [
+     5.943,
+     9.87
+    ],
+    "pct_within_1mm": 5.8
+   },
+   "LinkageConstrained": {
+    "area_mm2": 551,
+    "model_to_scan_median_p90_mm": [
+     0.347,
+     1.114
+    ],
+    "pct_within_1mm": 87.9
+   },
+   "LinkageInferred": {
+    "area_mm2": 3490,
+    "model_to_scan_median_p90_mm": [
+     1.876,
+     4.304
+    ],
+    "pct_within_1mm": 25.0
+   },
+   "TurbineConstrained": {
+    "area_mm2": 13113,
+    "model_to_scan_median_p90_mm": [
+     0.201,
+     0.714
+    ],
+    "pct_within_1mm": 94.8
+   },
+   "TurbineInferred": {
+    "area_mm2": 57133,
+    "model_to_scan_median_p90_mm": [
+     17.028,
+     49.645
+    ],
+    "pct_within_1mm": 1.9
+   }
+  },
+  "residual_registration": {
+   "All": {
+    "n": 60000,
+    "gate_mm": 2.0,
+    "before_median_p90_mm": [
+     0.131,
+     0.944
+    ],
+    "before_rms_mm": 0.522,
+    "after_median_p90_mm": [
+     0.137,
+     0.907
+    ],
+    "after_rms_mm": 0.509,
+    "scan_to_model_shift_mm": [
+     0.066,
+     0.004,
+     0.039
+    ],
+    "shift_norm_mm": 0.076,
+    "rotation_deg": 0.056,
+    "weakest_to_strongest_constraint": 0.2103,
+    "under_constrained": false,
+    "centroid": [
+     578.5,
+     330.8,
+     -153.6
+    ]
+   },
+   "Compressor": {
+    "n": 15138,
+    "gate_mm": 2.0,
+    "before_median_p90_mm": [
+     0.143,
+     0.631
+    ],
+    "before_rms_mm": 0.38,
+    "after_median_p90_mm": [
+     0.142,
+     0.541
+    ],
+    "after_rms_mm": 0.339,
+    "scan_to_model_shift_mm": [
+     -0.093,
+     -0.207,
+     -0.073
+    ],
+    "shift_norm_mm": 0.239,
+    "rotation_deg": 0.557,
+    "weakest_to_strongest_constraint": 0.0266,
+    "under_constrained": false,
+    "centroid": [
+     662.8,
+     336.6,
+     -202.4
+    ]
+   },
+   "Turbine": {
+    "n": 60000,
+    "gate_mm": 2.0,
+    "before_median_p90_mm": [
+     0.104,
+     0.577
+    ],
+    "before_rms_mm": 0.393,
+    "after_median_p90_mm": [
+     0.096,
+     0.521
+    ],
+    "after_rms_mm": 0.374,
+    "scan_to_model_shift_mm": [
+     -0.085,
+     0.037,
+     0.104
+    ],
+    "shift_norm_mm": 0.139,
+    "rotation_deg": 0.159,
+    "weakest_to_strongest_constraint": 0.0672,
+    "under_constrained": false,
+    "centroid": [
+     566.5,
+     307.4,
+     -148.2
+    ]
+   },
+   "Center": {
+    "n": 9400,
+    "gate_mm": 2.0,
+    "before_median_p90_mm": [
+     0.067,
+     0.688
+    ],
+    "before_rms_mm": 0.412,
+    "after_median_p90_mm": [
+     0.102,
+     0.413
+    ],
+    "after_rms_mm": 0.345,
+    "scan_to_model_shift_mm": [
+     -0.141,
+     -2.389,
+     -0.578
+    ],
+    "shift_norm_mm": 2.462,
+    "rotation_deg": 5.032,
+    "weakest_to_strongest_constraint": 0.0,
+    "under_constrained": true,
+    "centroid": [
+     606.2,
+     320.6,
+     -196.5
+    ]
+   }
+  },
+  "note": "the model was built from these same scans; small residual moves show internal consistency, not dimensional accuracy"
+ },
+ "outputs": {
+  "lines": 43,
+  "features": 37,
+  "by_tier": {
+   "fit": 16,
+   "measured": 10,
+   "inferred": 11
+  }
+ },
+ "step": {
+  "files": 37,
+  "combined": "step/Engine references.step",
+  "reimport_bbox_max_diff_mm": 1.3287149158713873e-10
+ }
+}
