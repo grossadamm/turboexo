@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TurboExo · Master 16 mounted cluster</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui;color:var(--foreground,#8292a1)}
+nav,footer{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;font-size:13px;padding:7px 11px;background:var(--secondary,#253443);color:var(--secondary-foreground,#eee);border:1px solid var(--border,#425369);border-radius:7px;cursor:pointer}
+button[aria-pressed=true]{background:#f7b467;color:#231a10;border-color:#f7b467}
+canvas{width:100%;height:465px;display:block;touch-action:none;cursor:grab;border-radius:10px;background:#101a26}
+canvas:active{cursor:grabbing}label{margin-right:10px;font-size:13px}input{accent-color:#c98139;vertical-align:middle}small{font-size:12px;line-height:1.7;color:var(--muted-foreground,#8595a3)}
+</style>
+<nav><button>Mounted</button><button>Front</button><button>Driver side</button><button>Passenger side</button><button>Driver tab</button><button>Passenger tab</button><button>Wide</button><button>Roof end</button><button>Tube clamp</button><button>Full fascia</button></nav>
+<canvas aria-label="Closed cluster on Master 16 cockpit scan"></canvas>
+<footer><label><input id="clamp" type="checkbox" checked> Example P-clamp</label><label><input id="scan" type="checkbox" checked> Master 16 scan</label><label><input id="part" type="checkbox" checked> Holder</label><label><input id="lcd" type="checkbox" checked> Screen & trim</label><label><input id="shim" type="checkbox" checked> 1 mm spacers</label><label><input id="tips" type="checkbox"> <span style="color:#ff526c">●</span> Possible support marks</label></footer>
+<small>Drag to orbit · Detail views cut away foreground scan · Shift-drag to pan · Scroll or pinch to zoom · Select a view to reset</small>
+<script>
+const canvas=document.querySelector('canvas'),g=canvas.getContext('webgl2',{antialias:false});
+if(!g)throw Error('WebGL 2 is required');
+const prog=g.createProgram();
+function shader(type,code){
+ const s=g.createShader(type);g.shaderSource(s,'#version 300 es\n'+code);g.compileShader(s);
+ if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s));g.attachShader(prog,s);
+}
+shader(g.VERTEX_SHADER,`layout(location=0) in vec3 vert;
+ uniform mat3 camera; uniform vec3 target; uniform vec2 scale;out vec3 p;
+ void main(){gl_PointSize=6.;p=camera*(vert-target);gl_Position=vec4(p.xy*scale,-p.z/1800.,1.);}`);
+shader(g.FRAGMENT_SHADER,`precision highp float; in vec3 p;uniform vec3 color;uniform float cut;out vec4 result;
+ void main(){if(color.r>.99 && color.g<.2){result=vec4(color,1.);return;}vec3 n=normalize(cross(dFdx(p),dFdy(p)));if(n.z<0.)n=-n;
+ float diffuse=max(0.,dot(n,normalize(vec3(-.4,.78,.55))));
+ float edge=pow(1.-abs(n.z),3.);
+ if(p.z>cut)discard;result=vec4(color*(.45+.47*diffuse+.15*n.z)+.07*edge,1.);}`);
+g.linkProgram(prog);g.useProgram(prog);g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);
+const loc=k=>g.getUniformLocation(prog,k);
+const data=PAYLOAD;
+function decode(s){const raw=atob(s),b=new Uint8Array(raw.length);for(let i=0;i<b.length;i++)b[i]=raw.charCodeAt(i);return b}
+const groups=data.map(([name,hex,v,f],i)=>{
+ const vao=g.createVertexArray();g.bindVertexArray(vao);
+ function buffer(t,a){g.bindBuffer(t,g.createBuffer());g.bufferData(t,a,g.STATIC_DRAW)}
+ buffer(g.ARRAY_BUFFER,decode(v));g.vertexAttribPointer(0,3,g.FLOAT,false,0,0);g.enableVertexAttribArray(0);
+ const indices=decode(f);buffer(g.ELEMENT_ARRAY_BUFFER,indices);
+ return {vao,n:f?indices.length/4:decode(v).length/12,color:hex.match(/../g).map(c=>parseInt(c,16)/255),toggle:document.getElementById(!f?'tips':name.startsWith("Clamp ")?'clamp':i<2?'scan':i===2?'part':name.endsWith('spacer')?'shim':'lcd')};
+});
+const views=[
+ [.22,.28,[-367,27,230],244],[0,.28,[-367,15,227],350],
+ [-1.57,.02,[-367,20,225],355],[1.57,.02,[-367,20,225],355],
+ [-.29,-.32,[-466,-10,213],94],[.29,-.32,[-269,-14,215],94],
+ [.74,.54,[-300,-45,100],830],[-2.28,1.02,[-365,50,128],410],[-1.87,-.22,[-472,0,19],108],[-.003,-.045,[-366,64,240],193]];
+let current,yaw,pitch,target,span,mat,px;
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=2;
+ if(!w||!h)return;
+ if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=w*d;canvas.height=h*d}
+ g.viewport(0,0,canvas.width,canvas.height);g.clearColor(.064,.10,.147,1);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
+ const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),s=Math.sin(pitch);
+ mat=[a,-b*s,b*c,0,c,s,-b,-a*s,a*c];px=Math.min(w/1.17,h)/span;
+ g.uniformMatrix3fv(loc('camera'),false,mat);g.uniform2f(loc('scale'),2*px/w,2*px/h);g.uniform3fv(loc('target'),target);
+ for(const obj of groups)if(obj.toggle.checked){g.uniform1f(loc("cut"),(current===4||current===5||current===8||current===9)&&obj.toggle.id==="scan"?(current===9?-48:current===8?4:38):1800);g.bindVertexArray(obj.vao);g.uniform3fv(loc('color'),obj.color);if(obj.toggle.id==="tips")g.drawArrays(g.POINTS,0,obj.n);else g.drawElements(g.TRIANGLES,obj.n,g.UNSIGNED_INT,0)}
+}
+const buttons=[...document.querySelectorAll('button')];
+function pose(i){current=i;[yaw,pitch,target,span]=views[i];target=target.slice();buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));draw()}
+buttons.forEach((b,i)=>b.onclick=()=>pose(i));document.querySelectorAll('input').forEach(x=>x.onchange=draw);
+const pointers=new Map(),clamp=x=>Math.min(1700,Math.max(35,x));
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e)};
+canvas.onpointerup=canvas.onpointercancel=e=>pointers.delete(e.pointerId);
+canvas.onpointermove=e=>{
+ const old=pointers.get(e.pointerId);if(!old)return;
+ const dx=e.clientX-old.clientX,dy=e.clientY-old.clientY;pointers.set(e.pointerId,e);
+ if(pointers.size===2){const other=[...pointers.values()].find(x=>x!==e),dist=x=>Math.hypot(x.clientX-other.clientX,x.clientY-other.clientY);span=clamp(span*dist(old)/Math.max(1,dist(e)))}
+ else if(e.shiftKey||e.buttons===2)target=target.map((v,i)=>v+(-dx*mat[3*i]+dy*mat[3*i+1])/px);
+ else {yaw-=dx*.009;pitch=Math.max(-1.56,Math.min(1.56,pitch+dy*.009))}
+ draw()
+};
+canvas.oncontextmenu=e=>e.preventDefault();
+canvas.onwheel=e=>{e.preventDefault();span=clamp(span*Math.exp(e.deltaY*.001));draw()};
+pose(9);new ResizeObserver(draw).observe(canvas);
+</script></html>

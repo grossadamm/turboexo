@@ -1,0 +1,70 @@
+Transforming over 1000 vertices to C_CONTIGUOUS.
+Transforming over 1000 elements to C_CONTIGUOUS.
+216576 DOFs
+Fixed footprint: 104 nodes
+Fixed footprint: 102 nodes
+Unnormalized contact integral 100.11 mm²
+Unnormalized contact integral 108.54 mm²
+Unnormalized contact integral 79.64 mm²
+Unnormalized contact integral 17.78 mm²
+Unnormalized contact integral 17.75 mm²
+Unnormalized contact integral 17.78 mm²
+Unnormalized contact integral 17.10 mm²
+Unnormalized contact integral 17.78 mm²
+Unnormalized contact integral 17.75 mm²
+Unnormalized contact integral 17.78 mm²
+Unnormalized contact integral 17.10 mm²
+Assembling stiffness
+Solving 215958 DOFs, 7385508 matrix entries
+{
+  "driver_facing_lip": {
+    "weighted_load_patch_displacement_mm": 0.8658330442943549,
+    "max_mesh_displacement_mm": 0.9558178920244149,
+    "relative_equilibrium_error": 1.8285848412323895e-09,
+    "reaction_plus_force_N": [
+      3.4786808988940265e-09,
+      9.340839213223262e-11,
+      -2.6863222757356198e-09
+    ]
+  },
+  "roof_forward_edge": {
+    "weighted_load_patch_displacement_mm": 0.4263009214193585,
+    "max_mesh_displacement_mm": 0.5170684027451129,
+    "relative_equilibrium_error": 1.313227110118427e-09,
+    "reaction_plus_force_N": [
+      -3.289714722853887e-09,
+      -8.855427502396651e-11,
+      1.976797392444496e-09
+    ]
+  },
+  "roof_passenger_corner": {
+    "weighted_load_patch_displacement_mm": 0.36701794010361366,
+    "max_mesh_displacement_mm": 0.5456466025870074,
+    "relative_equilibrium_error": 2.3199195111289068e-10,
+    "reaction_plus_force_N": [
+      2.0135848544100554e-10,
+      -2.135800425406842e-10,
+      5.921148016341249e-10
+    ]
+  },
+  "display_down": {
+    "weighted_load_patch_displacement_mm": 0.04476574764641755,
+    "max_mesh_displacement_mm": 0.16993273717156754,
+    "relative_equilibrium_error": 2.57444140495829e-10,
+    "reaction_plus_force_N": [
+      1.6677947911603042e-10,
+      1.919187031518277e-11,
+      -3.4133584847495513e-10
+    ]
+  },
+  "display_push": {
+    "weighted_load_patch_displacement_mm": 0.097377129712277,
+    "max_mesh_displacement_mm": 0.25231881894656727,
+    "relative_equilibrium_error": 2.654275448313946e-09,
+    "reaction_plus_force_N": [
+      4.4800252396726137e-10,
+      -7.6081849154086e-11,
+      -5.424869442549607e-10
+    ]
+  }
+}
