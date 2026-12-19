@@ -1,0 +1,5 @@
+TurboExo | 18 December 2026
+Vehicle.ply is the full mesh in the common Revo Scan marker frame, millimetres. Vehicle.glb is a simplified, recentered Y-up viewing copy in metres. The PNGs show the full mesh.
+Aligned points.ply preserves all four raw_preview.ply clouds with normals, in the same frame and units as Vehicle.ply. Source order, point counts, transforms and zero-based marker correspondences are in Registration.json. No scanner frame datasets were reprocessed.
+The three global scans share a byte-identical marker framework. The independent under scan was rigidly fitted with 31 shared markers. Median residual 0.093 mm, maximum 0.251 mm. These are fit residuals, not a dimensional accuracy guarantee. The markers-only project supplies no vehicle surfaces.
+The mesh uses local oriented point splats on a 1.5 mm grid, surface nets and removal of components smaller than 50 vertices. It has gaps and disconnected patches. No manual panel flattening or global hole filling. Fine detail, markers and local scan artifacts may remain. Verify critical dimensions on the vehicle.

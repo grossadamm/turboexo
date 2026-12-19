@@ -1,5 +1,9 @@
 # TurboExo scan record • 18 December 2026
 
+**Current release** — [Master assembly 30 and recovery instructions](master30/README.md)
+
+## Historical Master 15 notes
+
 The local dataset is in `~/Documents/TurboExo scans 2026-12-18`. Open `Master assembly 15/Inspect.html` and choose **Wall** to isolate the six additions. **Footwell** shows the earlier reconstruction. **Body** isolates the separately registered installed nose. The WRX viewer had the same embedded geometry when checked.
 
 ## What is preserved

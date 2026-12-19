@@ -1,0 +1,4 @@
+data/** -text
+data/*.zip filter=lfs diff=lfs merge=lfs -text
+data/**/*.ply filter=lfs diff=lfs merge=lfs -text
+Register.csv -filter diff merge -text

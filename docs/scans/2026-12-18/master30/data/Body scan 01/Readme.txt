@@ -1,0 +1,5 @@
+TurboExo • installed nose • 18 December 2026
+body/ is an unmodified copy of Downloads/body. SHA256SUMS is relative to body/.
+A second verified copy was placed in the RevoScan6 Projects folder under the source thumbnail's project ID 01a408dd-0476-4e03-b3ab-6a3db357dfb6. The source .revox thumbnail retains the original computer's absolute path. No app database was changed.
+Body aligned.ply contains all 3,240,446 raw_preview.ply points and rotated normals registered to the common bigscan frame in mm. Registration.json contains the rigid transform and zero-based marker matches. 22 pairs, median 0.208 mm, maximum 0.507 mm. These residuals measure marker fit only. The front beyond the matched marker group is extrapolated.
+Body surface mm.ply is a separate open surface reconstruction at 1.1 mm grid spacing with components below 50 vertices removed. Includes visible equipment through the opening. No panel thickness, no gap filling or inference of unscanned inside surfaces. The earlier Vehicle.ply and Aligned points.ply remain unchanged.
