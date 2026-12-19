@@ -1,0 +1,6 @@
+119 active meshes, unchanged non-hardware nodes and original buffer
+181 active meshes, unchanged non-hardware nodes and original buffer
+270822 installed scan samples, maximum quantization 0.01 mm per axis
+180 master layers 75 STEP files Counter({'fit': 37, 'inferred': 23, 'measured': 10, 'mixed': 5})
+496 reference curves Counter({'inferred': 197, 'fit': 188, 'measured': 111})
+Assembly membership, register hashes and evidence links verified
