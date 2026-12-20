@@ -2,6 +2,12 @@
 
 Preserved 19 December 2026 from the 18 December scan project. Git tag `turboexo-master30-20261218`.
 
+## Open the viewer directly
+
+[Download Inspect.html](Inspect.html) and open it locally in a browser. In a Git LFS checkout of main, open the file directly from this folder. If you see a small text pointer, run `git lfs pull --include="docs/scans/2026-12-18/master30/Inspect.html"` from the repository root.
+
+The standalone viewer matches the archived copy byte for byte. For linked reports, separate model exports or the original release tag, extract the full archive below.
+
 ## Restore the viewer
 
 On the laptop the working viewer is in `~/Documents/TurboExo scans 2026-12-18/Master assembly 30/Inspect.html`. Keep the original project intact. For recovery, use this directory from the tagged checkout with Git LFS objects present, or the standalone `release` directory on claude-fleet under `~/Documents/TurboExo-archive-2026-12-18-M30`. The Fleet copy has real files and needs no Git server.
