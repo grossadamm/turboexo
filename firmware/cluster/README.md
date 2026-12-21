@@ -112,11 +112,17 @@ builds.
 
 ## Controls and startup
 
-At startup a light passes over the stationary green Exocet, both wings
-and the TurboExo wordmark. The front wing depicts the planned addition.
-The top of the cage blends into the saved Arctic view. Street and Track
-sweep the tach to the end of the scale and back. Tuning transitions into
-the trace view. The sequence lasts 2.55 seconds. It uses LVGL drawing commands
+At startup a scan plane travels from nose to tail and builds the green
+Exocet behind it while the view circles from the front quarter toward the
+right side. The car is a 3D line model in `ui/startup_model.hpp`, written by
+`tools/generate_startup_model.py`. Its nose, mouth, intercooler, front frame
+and track width were read from the [18 December scans](../../docs/scans/2026-12-18/master30/README.md).
+The side rails, cage, rear body, seat, wheels and rear wing are proportioned from the
+[photos](../../photos/received-2026-12-18/README.md) and are not measurements.
+The front wing depicts the planned addition. Edit the generator and rerun
+it to change the car. The near-side cage rail blends into the saved Arctic
+view. Street and Track sweep the tach to the end of the scale and back.
+Tuning transitions into the trace view. The sequence lasts 2.55 seconds. It uses LVGL drawing commands
 and the existing display buffers. The sweep never enters telemetry, history, or logs.
 
 The ECU reset prompt stays visible on the live build. Local fuel and oil

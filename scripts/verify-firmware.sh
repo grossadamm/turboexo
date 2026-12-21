@@ -49,6 +49,7 @@ if [[ ! -f "$LVGL_SOURCE_DIR/CMakeLists.txt" ]]; then
   exit 1
 fi
 run_step replay-source python3 "$PROJECT/tools/generate_replay.py" --check
+run_step startup-model python3 "$PROJECT/tools/generate_startup_model.py" --check
 run_step docs python3 "$PROJECT/tools/check_docs.py"
 run_step core-configure cmake -S "$PROJECT/tests" -B "$OUT/core" -G Ninja -DCLUSTER_SANITIZE=ON
 run_step core-build cmake --build "$OUT/core" --parallel 4
