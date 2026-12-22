@@ -22,6 +22,7 @@ std::array<uint16_t, width * rows> partial_buffer{};
 std::array<uint16_t, pixels> full_buffer{};
 size_t flushes = 0;
 int max_rows = 0;
+int first_row = height, last_row = -1;
 void flush(lv_display_t *display, const lv_area_t *area, uint8_t *data) {
   const auto *src = reinterpret_cast<const uint16_t *>(data);
   const int w = area->x2 - area->x1 + 1;
@@ -37,6 +38,8 @@ void flush(lv_display_t *display, const lv_area_t *area, uint8_t *data) {
                 frame.data() + (area->y1 + y) * width + area->x1);
   ++flushes;
   max_rows = std::max(max_rows, h);
+  first_row = std::min(first_row, static_cast<int>(area->y1));
+  last_row = std::max(last_row, static_cast<int>(area->y2));
   lv_display_flush_ready(display);
 }
 void save(const std::filesystem::path &path) {
@@ -202,6 +205,8 @@ std::vector<std::vector<uint16_t>> render(bool partial, const char *out) {
     fixture(fixtures[0], v, h);
     const auto redrawn = [&](uint64_t now) {
       flushes = 0;
+      first_row = height;
+      last_row = -1;
       dashboard.update(v, h, now);
       lv_refr_now(display);
       return flushes != 0;
@@ -215,13 +220,121 @@ std::vector<std::vector<uint16_t>> render(bool partial, const char *out) {
     // Every reading ages out together.
     correct = correct && redrawn(100000 + kTelemetryStaleMs) &&
               !redrawn(100001 + kTelemetryStaleMs);
+    if (partial) {
+      // A moving tach leaves the gauge strip alone, and a bar that is still
+      // easing toward its reading leaves the tach alone.
+      fixture(fixtures[0], v, h);
+      dashboard.update(reset, h, 100000);
+      redrawn(100000);
+      v.telemetry.set(Metric::Rpm, 3000, Quality::Valid, 100010);
+      correct = correct && redrawn(100010) && redrawn(100050) && last_row < 566;
+      redrawn(102000);
+      const auto rpm = v.telemetry.get(Metric::Rpm);
+      v.telemetry = replay_sample(31705, 102000);
+      v.telemetry.get(Metric::Rpm) = rpm;
+      v.telemetry.get(Metric::Rpm).observed_ms = 102000;
+      redrawn(102000);
+      v.telemetry.get(Metric::CoolantF).value += 40;
+      correct = correct && redrawn(102000) && redrawn(102020) &&
+                first_row >= 566;
+    }
     // Traces scroll with the clock even when no reading changes.
     fixture(fixtures[2], v, h);
     dashboard.update(reset, h, 100000);
-    correct = correct && redrawn(100000) && !redrawn(100000) && redrawn(100001);
+    correct = correct && redrawn(100000) && !redrawn(100000) &&
+              redrawn(100001) && (!partial || (first_row >= 287 && last_row <= 593));
+    // The warm-up note beside the AFR target follows engine state alone.
+    v.telemetry.link = LinkState::Live;
+    v.telemetry.target_echo_possible = v.telemetry.synchronized = true;
+    v.telemetry.engine_flags = 1;
+    redrawn(100001);
+    v.telemetry.synchronized = false;
+    correct = correct && redrawn(100001) && !redrawn(100001);
+    v.telemetry.synchronized = true;
+    v.telemetry.engine_flags = 3;
+    redrawn(100001);
+    correct = correct && !redrawn(100001);
+    v.telemetry.engine_flags = 1;
+    correct = correct && redrawn(100001);
     if (!correct) {
-      std::fprintf(stderr, "unchanged frame redrawn, or a change not drawn\n");
+      std::fprintf(stderr, "unchanged part redrawn, or a change not drawn\n");
       std::exit(1);
+    }
+  }
+  // Redrawing only the parts that changed must leave the same picture as
+  // repainting everything, whatever changes and in whatever order.
+  if (partial) {
+    uint32_t seed = 1;
+    const auto random = [&seed](uint32_t bound) {
+      seed = seed * 1664525u + 1013904223u;
+      return (seed >> 8) % bound;
+    };
+    std::vector<uint16_t> incremental(pixels);
+    for (auto mode : {Mode::Street, Mode::Track, Mode::Tuning}) {
+      ViewState v, reset;
+      History h;
+      fixture({"", mode, Scenario::Peak}, v, h);
+      uint64_t now = 100000;
+      dashboard.update(reset, h, now);
+      for (int step = 0; step < 500; ++step) {
+        const uint32_t change = random(16);
+        auto &s = v.telemetry;
+        if (change < 6) {
+          // A new sample: every reading is current and some have moved.
+          // The tach trail outlasts the needle, so RPM often holds still.
+          for (auto &r : s.values)
+            r.observed_ms = now;
+          if (random(4) == 0)
+            s.get(Metric::Rpm).value = float(random(8001));
+          s.values[random(kMetricCount)].value = float(random(3000)) / 10 - 20;
+          h.append_recorded({now, s.get(Metric::Rpm).value,
+                             float(random(181)), float(random(101)),
+                             static_cast<uint8_t>(random(8))},
+                            now);
+        } else if (change == 6)
+          s.values[random(kMetricCount)].quality =
+              static_cast<Quality>(random(4));
+        else if (change == 7)
+          s.protection_flags = random(2) ? 0 : random(256);
+        else if (change == 8) {
+          const uint32_t field = random(3);
+          if (field == 0)
+            v.logging_active = !v.logging_active;
+          else if (field == 1)
+            v.logging_fault = !v.logging_fault;
+          else
+            v.log_dropped = !v.log_dropped;
+        } else if (change == 9)
+          v.peripheral_faults = random(2) ? 0 : random(16);
+        else if (change == 10)
+          s.link = random(4) ? LinkState::Live
+                             : static_cast<LinkState>(random(7));
+        else if (change == 11)
+          v.replay_paused = !v.replay_paused;
+        else if (change == 12) {
+          const uint32_t field = random(3);
+          if (field == 0)
+            s.engine_flags ^= 1 + random(2);
+          else if (field == 1)
+            s.synchronized = !s.synchronized;
+          else
+            s.target_echo_possible = !s.target_echo_possible;
+        } else if (change == 13)
+          now += kTelemetryStaleMs;
+        now += 16;
+        dashboard.update(v, h, now);
+        lv_refr_now(display);
+        std::copy(frame.begin(), frame.end(), incremental.begin());
+        lv_obj_invalidate(lv_screen_active());
+        lv_refr_now(display);
+        if (!std::equal(frame.begin(), frame.end(), incremental.begin())) {
+          std::fprintf(stderr,
+                       "mode %d step %d change %u: partial redraw differs "
+                       "from a full repaint\n",
+                       static_cast<int>(mode), step, change);
+          std::exit(1);
+        }
+      }
     }
   }
   // Exercise the actual invalidation path across the animated intro, not just

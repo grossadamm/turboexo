@@ -26,6 +26,11 @@ inline bool protected_channel(Metric m, uint8_t flags) {
   }
 }
 
+// The gauge-strip channels. Only these have an eased bar.
+constexpr Metric kBarMetrics[] = {Metric::OilPsi, Metric::CoolantF,
+                                  Metric::FuelPercent, Metric::OilTempF,
+                                  Metric::BoostPsi};
+
 // Only geometry is animated. Labels and protection always use the new snapshot.
 // One presentation-time update supplies every partial tile of a frame.
 class InstrumentMotion {
@@ -52,8 +57,7 @@ public:
     had_rpm_ = available;
 
     const float smooth = 1.f - std::exp(-dt / 53.f);
-    for (auto m : {Metric::OilPsi, Metric::CoolantF, Metric::FuelPercent,
-                   Metric::OilTempF, Metric::BoostPsi}) {
+    for (auto m : kBarMetrics) {
       const auto &r = s.get(m);
       auto &bar = bars_[metric_index(m)];
       if (!fresh(r, now)) {

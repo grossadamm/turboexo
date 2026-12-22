@@ -25,9 +25,11 @@ study's scripted sweep and warning are excluded from firmware.
   and a separate bounded queue owns SD writes.
 - `ui/` is the shared native renderer. `host/` provides deterministic captures
   and the optional SDL window; generated licensed assets are in `assets/`.
-  An update that would paint the same pixels as the frame on the panel is not
-  rendered. `same_picture` in `ui/dashboard.cpp` must compare every input the
-  drawing code reads.
+  Only the parts of the screen whose picture changed are rendered again: the
+  gauge strip separately from the tach and numbers on Street and Track, and
+  the scrolling traces separately from the numbers on Tuning. The `same_…`
+  tests in `ui/dashboard.cpp` decide this, so each must compare every input
+  the drawing code reads for its part.
 
 ## Delivered device
 
@@ -76,8 +78,9 @@ sdkconfig paths. It never flashes hardware. Evidence is written under
 output location. `CLUSTER_IDF_PATH` and `CLUSTER_IDF_TOOLS_PATH` can override the
 pinned tool installation locations, not the required version.
 
-The host gate compares 100-row RGB565 tiles with full frames and checks the
-LVGL heap high-water mark. To save those fixtures after the gate, run
+The host gate compares 100-row RGB565 tiles with full frames, compares partial
+redraws with full repaints across random state changes, and checks the LVGL heap
+high-water mark. To save those fixtures after the gate, run
 
 ```sh
 out=.artifacts/firmware/verify

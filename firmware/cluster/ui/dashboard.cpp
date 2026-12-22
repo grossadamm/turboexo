@@ -515,14 +515,27 @@ void tuning(lv_layer_t *l, const ViewState &v, const History &h, uint64_t now) {
     text(l, xx[i], 710, 240, out, &cluster_text_34);
   }
 }
-// True when draw_event would paint the same pixels for both states. Anything
-// the drawing code starts to read must also be compared here.
-bool same_picture(const ViewState &a, const InstrumentMotion &a_motion,
-                  const History &a_history, uint64_t a_now, const ViewState &b,
-                  const InstrumentMotion &b_motion, const History &b_history,
+// The screen is redrawn in parts. Each test below is true when draw_event
+// would paint the same pixels in its part for both states, so anything the
+// drawing code starts to read must be added to the test for the part it
+// draws in. The host render test compares partial redraws with full ones.
+constexpr lv_area_t kUpperArea{0, 0, 1279, 565};
+constexpr lv_area_t kGaugeArea{0, 566, 1279, 799};
+constexpr lv_area_t kTraceArea{242, 287, 1228, 593};
+
+bool same_reading(const Reading &a, uint64_t a_now, const Reading &b,
                   uint64_t b_now) {
+  const bool shown = fresh(a, a_now);
+  return a.quality == b.quality && shown == fresh(b, b_now) &&
+         (!shown || a.value == b.value);
+}
+// The header, the tach and every number: all of Tuning except its traces,
+// and all of Street and Track above the gauge strip.
+bool same_readouts(const ViewState &a, const InstrumentMotion &a_motion,
+                   uint64_t a_now, const ViewState &b,
+                   const InstrumentMotion &b_motion, uint64_t b_now) {
   const auto &s = a.telemetry, &t = b.telemetry;
-  if (a.mode != b.mode || a.replay_paused != b.replay_paused ||
+  if (a.replay_paused != b.replay_paused ||
       a.peripheral_faults != b.peripheral_faults ||
       a.logging_active != b.logging_active ||
       a.logging_fault != b.logging_fault ||
@@ -530,26 +543,37 @@ bool same_picture(const ViewState &a, const InstrumentMotion &a_motion,
       s.engine_flags != t.engine_flags ||
       s.protection_flags != t.protection_flags ||
       s.synchronized != t.synchronized ||
-      s.target_echo_possible != t.target_echo_possible ||
-      a_motion.available != b_motion.available ||
-      a_motion.rpm != b_motion.rpm || a_motion.trail != b_motion.trail)
+      s.target_echo_possible != t.target_echo_possible)
     return false;
-  for (size_t i = 0; i < kMetricCount; i++) {
-    const auto &r = s.values[i], &q = t.values[i];
-    const bool shown = fresh(r, a_now);
-    if (r.quality != q.quality || shown != fresh(q, b_now) ||
-        (shown && r.value != q.value) ||
-        a_motion.value(Metric(i)) != b_motion.value(Metric(i)))
+  // Tuning has no tach.
+  if (a.mode != Mode::Tuning &&
+      (a_motion.available != b_motion.available ||
+       a_motion.rpm != b_motion.rpm || a_motion.trail != b_motion.trail))
+    return false;
+  for (size_t i = 0; i < kMetricCount; i++)
+    if (!same_reading(s.values[i], a_now, t.values[i], b_now))
       return false;
-  }
-  if (a.mode != Mode::Tuning)
-    return true;
-  // The traces scroll with the clock.
-  if (a_history.size() != b_history.size() ||
-      (a_history.size() != 0 && a_now != b_now))
+  return true;
+}
+// The four gauges along the bottom of Street and Track.
+bool same_gauges(const Snapshot &s, const InstrumentMotion &s_motion,
+                 uint64_t s_now, const Snapshot &t,
+                 const InstrumentMotion &t_motion, uint64_t t_now) {
+  if (s.link != t.link || s.protection_flags != t.protection_flags)
     return false;
-  for (size_t i = 0; i < a_history.size(); i++) {
-    const auto &p = a_history.at(i), &q = b_history.at(i);
+  for (auto m : kBarMetrics)
+    if (!same_reading(s.get(m), s_now, t.get(m), t_now) ||
+        s_motion.value(m) != t_motion.value(m))
+      return false;
+  return true;
+}
+// The Tuning traces, which scroll with the clock.
+bool same_traces(const History &a, uint64_t a_now, const History &b,
+                 uint64_t b_now) {
+  if (a.size() != b.size() || (a.size() != 0 && a_now != b_now))
+    return false;
+  for (size_t i = 0; i < a.size(); i++) {
+    const auto &p = a.at(i), &q = b.at(i);
     if (p.time_ms != q.time_ms || p.rpm != q.rpm || p.map_kpa != q.map_kpa ||
         p.tps_percent != q.tps_percent || p.valid_mask != q.valid_mask)
       return false;
@@ -572,16 +596,30 @@ void Dashboard::update(const ViewState &v, const History &h, uint64_t now,
   const uint32_t startup_ms = startup_.step(v, wall_ms);
   const InstrumentMotion shown = motion_;
   motion_.update(v, now, wrapped);
-  // A frame identical to the one on the panel is not rendered again.
-  const bool unchanged =
-      startup_ms == startup_ms_ &&
-      same_picture(view_, shown, history_, now_, v, motion_, h, now);
+  // Only the parts whose picture changed are rendered again. The intro and
+  // a mode change repaint everything.
+  const bool all = startup_ms != startup_ms_ || v.mode != view_.mode;
+  const bool readouts =
+      all || !same_readouts(view_, shown, now_, v, motion_, now);
+  const bool tuning_mode = v.mode == Mode::Tuning;
+  const bool lower =
+      all || (tuning_mode ? !same_traces(history_, now_, h, now)
+                          : !same_gauges(view_.telemetry, shown, now_,
+                                         v.telemetry, motion_, now));
   startup_ms_ = startup_ms;
   view_ = v;
   history_ = h;
   now_ = now;
-  if (root_ && !unchanged)
+  if (!root_)
+    return;
+  if (all || (tuning_mode && readouts)) {
     lv_obj_invalidate(root_);
+    return;
+  }
+  if (readouts)
+    lv_obj_invalidate_area(root_, &kUpperArea);
+  if (lower)
+    lv_obj_invalidate_area(root_, tuning_mode ? &kTraceArea : &kGaugeArea);
 }
 void Dashboard::draw_event(lv_event_t *e) {
   auto *self = static_cast<Dashboard *>(lv_event_get_user_data(e));

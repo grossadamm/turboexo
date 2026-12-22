@@ -763,6 +763,35 @@ void test_calibration()
     CHECK(!calibration_valid(knots, 3, 100, 0));
 }
 
+void test_averaged_reading()
+{
+    constexpr float kTimeConstantMs = 15000;
+    const float one_time_constant = 1 - std::exp(-1.0f);
+    // The first reading is shown as measured.
+    Reading average = averaged_reading({}, {40, Quality::Valid, 1000}, kTimeConstantMs);
+    near(average.value, 40);
+    CHECK(average.observed_ms == 1000);
+    // A step is 63% complete after one time constant, in one sample or many.
+    const Reading stepped = averaged_reading(average, {80, Quality::Valid, 16000}, kTimeConstantMs);
+    near(stepped.value, 40 + 40 * one_time_constant, 0.01f);
+    CHECK(stepped.quality == Quality::Valid && stepped.observed_ms == 16000);
+    for (uint64_t time = 1200; time <= 16000; time += 200) {
+        average = averaged_reading(average, {80, Quality::Valid, time}, kTimeConstantMs);
+    }
+    near(average.value, stepped.value, 0.01f);
+    // A second of slosh 20 either side of the level moves the gauge under 1.5.
+    average = {50, Quality::Valid, 0};
+    for (uint64_t time = 200; time <= 60000; time += 200) {
+        const float slosh = (time / 1000) % 2 ? 20.0f : -20.0f;
+        average = averaged_reading(average, {50 + slosh, Quality::Valid, time}, kTimeConstantMs);
+        CHECK(std::abs(average.value - 50) < 1.5f);
+    }
+    // A missing reading is not held over, and the next one starts again.
+    average = averaged_reading(average, {}, kTimeConstantMs);
+    CHECK(!average.present());
+    near(averaged_reading(average, {10, Quality::Valid, 61000}, kTimeConstantMs).value, 10);
+}
+
 void test_oil_overrange()
 {
     ClientConfig config;
@@ -855,6 +884,7 @@ int main()
     test_history();
     test_controls();
     test_calibration();
+    test_averaged_reading();
     test_oil_overrange();
     test_independent_observation_logging();
     test_exact_replay_history_and_endpoint();

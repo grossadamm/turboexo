@@ -49,4 +49,14 @@ Reading calibrated_reading(const CalibrationKnot* knots, size_t count,
     return {value, Quality::Valid, now_ms};
 }
 
+Reading averaged_reading(const Reading& previous, Reading sample, float time_constant_ms)
+{
+    if (sample.present() && previous.present() && sample.observed_ms >= previous.observed_ms) {
+        const float elapsed_ms = static_cast<float>(sample.observed_ms - previous.observed_ms);
+        sample.value = previous.value + (sample.value - previous.value) *
+                                        (1 - std::exp(-elapsed_ms / time_constant_ms));
+    }
+    return sample;
+}
+
 } // namespace cluster

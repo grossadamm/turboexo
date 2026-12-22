@@ -2,7 +2,6 @@
 
 #include <array>
 #include <cerrno>
-#include <cmath>
 #include <cstdlib>
 
 #include "cluster/calibration.hpp"
@@ -128,16 +127,11 @@ void run_adc(void*)
     Reading fuel_average{};
     while (true) {
         LocalSensors next{};
-        next.fuel = sample_channel(fuel_profile, 0, next.fault);
         // The first reading, and the first after a failed or out-of-range
         // one, is shown as measured.
-        if (next.fuel.present() && fuel_average.present()) {
-            const float elapsed_ms = static_cast<float>(next.fuel.observed_ms -
-                                                        fuel_average.observed_ms);
-            next.fuel.value = fuel_average.value + (next.fuel.value - fuel_average.value) *
-                                                   (1 - std::exp(-elapsed_ms / kFuelAverageMs));
-        }
-        fuel_average = next.fuel;
+        fuel_average = averaged_reading(fuel_average, sample_channel(fuel_profile, 0, next.fault),
+                                        kFuelAverageMs);
+        next.fuel = fuel_average;
         next.oil_temp = sample_channel(oil_temp_profile, 1, next.fault);
         if (next.fault != previous_fault) {
             if (next.fault) {

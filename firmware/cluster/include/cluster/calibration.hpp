@@ -17,5 +17,8 @@ bool calibration_valid(const CalibrationKnot* knots, size_t count,
 Reading calibrated_reading(const CalibrationKnot* knots, size_t count,
                            int32_t raw_counts, float min_value, float max_value,
                            uint64_t now_ms);
+// Moves `previous` toward `sample` by the time between them. A missing
+// sample is returned as it is, and the sample after one is not averaged.
+Reading averaged_reading(const Reading& previous, Reading sample, float time_constant_ms);
 
 } // namespace cluster
