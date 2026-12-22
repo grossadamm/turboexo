@@ -1,0 +1,30 @@
+{
+  "unique_pads": 71,
+  "min_keepout_gap_mm": 1.08,
+  "populations": [
+    {
+      "R9": false,
+      "R10": false,
+      "jumpers": 31,
+      "max_conductors": 2
+    },
+    {
+      "R9": false,
+      "R10": true,
+      "jumpers": 33,
+      "max_conductors": 2
+    },
+    {
+      "R9": true,
+      "R10": false,
+      "jumpers": 33,
+      "max_conductors": 2
+    },
+    {
+      "R9": true,
+      "R10": true,
+      "jumpers": 35,
+      "max_conductors": 2
+    }
+  ]
+}

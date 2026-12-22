@@ -1,0 +1,15 @@
+{
+  "structural": "PASS",
+  "fitted_components": 80,
+  "DNP_positions": 21,
+  "conditional_positions": 2,
+  "MAX_source_abs_V_at_24V_fault": 8.010670223407802,
+  "negative_fault_margin_V_with_5uA_leakage": 0.35599644325886526,
+  "divider_upper_resistor_W_conservative": 0.012838464089715342,
+  "fuel_bias_resistor_W_at_negative24": 0.6465555555555556,
+  "backup_Zener_current_A_at_5_355V": 0.018833333333333334,
+  "opto_series_resistor_W_at_negative24": 0.5818181818181818,
+  "opto_contact_series_allowance_ohm_at_1mA_25C": 156.70000000000027,
+  "opto_collector_load_A_at_VCE0_4": 0.00024864024864024864,
+  "limits": "DC arithmetic with documented assumptions; no guaranteed transient response, temperature/PCB/hardware qualification"
+}

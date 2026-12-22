@@ -1,0 +1,1361 @@
+[
+  {
+    "id": "V",
+    "type": "rail",
+    "net": "3V3",
+    "polyline": [
+      [
+        3,
+        18
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        30,
+        2
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "D2.A",
+        "pad": [
+          3,
+          18
+        ]
+      },
+      {
+        "terminal": "V_LEG",
+        "pad": [
+          3,
+          14
+        ]
+      },
+      {
+        "terminal": "D3.A",
+        "pad": [
+          3,
+          13
+        ]
+      },
+      {
+        "terminal": "D1.A",
+        "pad": [
+          3,
+          8
+        ]
+      },
+      {
+        "terminal": "V_CORNER",
+        "pad": [
+          3,
+          2
+        ]
+      },
+      {
+        "terminal": "V_TOP",
+        "pad": [
+          10,
+          2
+        ]
+      },
+      {
+        "terminal": "R14.1",
+        "pad": [
+          18,
+          2
+        ]
+      },
+      {
+        "terminal": "C1.1",
+        "pad": [
+          24,
+          2
+        ]
+      },
+      {
+        "terminal": "U1.VDD",
+        "pad": [
+          26,
+          2
+        ]
+      },
+      {
+        "terminal": "P1.3V3",
+        "pad": [
+          27,
+          2
+        ]
+      },
+      {
+        "terminal": "R9.1",
+        "pad": [
+          28,
+          2
+        ]
+      },
+      {
+        "terminal": "V_TIP",
+        "pad": [
+          29,
+          2
+        ]
+      },
+      {
+        "terminal": "R10.1",
+        "pad": [
+          30,
+          2
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": null
+  },
+  {
+    "id": "G1",
+    "type": "rail",
+    "net": "GND",
+    "polyline": [
+      [
+        22,
+        7
+      ],
+      [
+        22,
+        22
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "GND_T",
+        "pad": [
+          22,
+          7
+        ]
+      },
+      {
+        "terminal": "R11.2",
+        "pad": [
+          22,
+          8
+        ]
+      },
+      {
+        "terminal": "C2.2",
+        "pad": [
+          22,
+          10
+        ]
+      },
+      {
+        "terminal": "J11.2",
+        "pad": [
+          22,
+          12
+        ]
+      },
+      {
+        "terminal": "R12.2",
+        "pad": [
+          22,
+          13
+        ]
+      },
+      {
+        "terminal": "C3.2",
+        "pad": [
+          22,
+          15
+        ]
+      },
+      {
+        "terminal": "J12.2",
+        "pad": [
+          22,
+          17
+        ]
+      },
+      {
+        "terminal": "R13.2",
+        "pad": [
+          22,
+          18
+        ]
+      },
+      {
+        "terminal": "C4.2",
+        "pad": [
+          22,
+          20
+        ]
+      },
+      {
+        "terminal": "R15.2",
+        "pad": [
+          22,
+          22
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": null
+  },
+  {
+    "id": "G2",
+    "type": "rail",
+    "net": "GND",
+    "polyline": [
+      [
+        18,
+        6
+      ],
+      [
+        20,
+        6
+      ],
+      [
+        20,
+        7
+      ],
+      [
+        25,
+        7
+      ],
+      [
+        25,
+        6
+      ],
+      [
+        24,
+        6
+      ],
+      [
+        24,
+        3
+      ],
+      [
+        26,
+        3
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "R14.2",
+        "pad": [
+          18,
+          6
+        ]
+      },
+      {
+        "terminal": "P1.GND",
+        "pad": [
+          20,
+          6
+        ]
+      },
+      {
+        "terminal": "GND_T",
+        "pad": [
+          22,
+          7
+        ]
+      },
+      {
+        "terminal": "ADDR_JOIN",
+        "pad": [
+          25,
+          6
+        ]
+      },
+      {
+        "terminal": "C1.2",
+        "pad": [
+          24,
+          4
+        ]
+      },
+      {
+        "terminal": "U1.GND",
+        "pad": [
+          26,
+          3
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": null
+  },
+  {
+    "id": "B01",
+    "type": "lead_bridge",
+    "net": "FUEL_BIAS",
+    "polyline": [
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "D1.K",
+        "pad": [
+          7,
+          8
+        ]
+      },
+      {
+        "terminal": "R1.1",
+        "pad": [
+          8,
+          8
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "D1.K"
+  },
+  {
+    "id": "B02",
+    "type": "lead_bridge",
+    "net": "FUEL",
+    "polyline": [
+      [
+        12,
+        8
+      ],
+      [
+        13,
+        8
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "R1.2",
+        "pad": [
+          12,
+          8
+        ]
+      },
+      {
+        "terminal": "R2.1",
+        "pad": [
+          13,
+          8
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "R2.1"
+  },
+  {
+    "id": "B03",
+    "type": "lead_bridge",
+    "net": "FUEL",
+    "polyline": [
+      [
+        12,
+        7
+      ],
+      [
+        12,
+        8
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "J2.1",
+        "pad": [
+          12,
+          7
+        ]
+      },
+      {
+        "terminal": "R1.2",
+        "pad": [
+          12,
+          8
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "R1.2"
+  },
+  {
+    "id": "B04",
+    "type": "lead_bridge",
+    "net": "ADC0",
+    "polyline": [
+      [
+        17,
+        8
+      ],
+      [
+        18,
+        8
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "R2.2",
+        "pad": [
+          17,
+          8
+        ]
+      },
+      {
+        "terminal": "R11.1",
+        "pad": [
+          18,
+          8
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "R2.2"
+  },
+  {
+    "id": "B05",
+    "type": "lead_bridge",
+    "net": "ADC0",
+    "polyline": [
+      [
+        18,
+        8
+      ],
+      [
+        19,
+        9
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "R11.1",
+        "pad": [
+          18,
+          8
+        ]
+      },
+      {
+        "terminal": "ADC0_JOIN",
+        "pad": [
+          19,
+          9
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "R11.1"
+  },
+  {
+    "id": "B06",
+    "type": "lead_bridge",
+    "net": "ADC0",
+    "polyline": [
+      [
+        20,
+        10
+      ],
+      [
+        19,
+        9
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "C2.1",
+        "pad": [
+          20,
+          10
+        ]
+      },
+      {
+        "terminal": "ADC0_JOIN",
+        "pad": [
+          19,
+          9
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "C2.1"
+  },
+  {
+    "id": "B07",
+    "type": "lead_bridge",
+    "net": "OIL_BIAS",
+    "polyline": [
+      [
+        7,
+        13
+      ],
+      [
+        8,
+        13
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "D3.K",
+        "pad": [
+          7,
+          13
+        ]
+      },
+      {
+        "terminal": "R8.1",
+        "pad": [
+          8,
+          13
+        ]
+      }
+    ],
+    "fit": "oil_bias",
+    "tail": "D3.K"
+  },
+  {
+    "id": "B08",
+    "type": "lead_bridge",
+    "net": "OIL",
+    "polyline": [
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        13
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "R8.2",
+        "pad": [
+          12,
+          13
+        ]
+      },
+      {
+        "terminal": "R3.1",
+        "pad": [
+          13,
+          13
+        ]
+      }
+    ],
+    "fit": "oil_bias",
+    "tail": "R8.2"
+  },
+  {
+    "id": "B09",
+    "type": "lead_bridge",
+    "net": "OIL",
+    "polyline": [
+      [
+        13,
+        12
+      ],
+      [
+        13,
+        13
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "J3.1",
+        "pad": [
+          13,
+          12
+        ]
+      },
+      {
+        "terminal": "R3.1",
+        "pad": [
+          13,
+          13
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "R3.1"
+  },
+  {
+    "id": "B10",
+    "type": "lead_bridge",
+    "net": "ADC1",
+    "polyline": [
+      [
+        17,
+        13
+      ],
+      [
+        18,
+        13
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "R3.2",
+        "pad": [
+          17,
+          13
+        ]
+      },
+      {
+        "terminal": "R12.1",
+        "pad": [
+          18,
+          13
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "R3.2"
+  },
+  {
+    "id": "B11",
+    "type": "lead_bridge",
+    "net": "ADC1",
+    "polyline": [
+      [
+        18,
+        13
+      ],
+      [
+        19,
+        14
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "R12.1",
+        "pad": [
+          18,
+          13
+        ]
+      },
+      {
+        "terminal": "ADC1_JOIN",
+        "pad": [
+          19,
+          14
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "R12.1"
+  },
+  {
+    "id": "B12",
+    "type": "lead_bridge",
+    "net": "ADC1",
+    "polyline": [
+      [
+        20,
+        15
+      ],
+      [
+        19,
+        14
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "C3.1",
+        "pad": [
+          20,
+          15
+        ]
+      },
+      {
+        "terminal": "ADC1_JOIN",
+        "pad": [
+          19,
+          14
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "C3.1"
+  },
+  {
+    "id": "B13",
+    "type": "lead_bridge",
+    "net": "BRAKE_BIAS",
+    "polyline": [
+      [
+        7,
+        18
+      ],
+      [
+        8,
+        18
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "D2.K",
+        "pad": [
+          7,
+          18
+        ]
+      },
+      {
+        "terminal": "R7.1",
+        "pad": [
+          8,
+          18
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "D2.K"
+  },
+  {
+    "id": "B14",
+    "type": "lead_bridge",
+    "net": "BRAKE_SW",
+    "polyline": [
+      [
+        12,
+        18
+      ],
+      [
+        13,
+        18
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "R7.2",
+        "pad": [
+          12,
+          18
+        ]
+      },
+      {
+        "terminal": "R4.1",
+        "pad": [
+          13,
+          18
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "R4.1"
+  },
+  {
+    "id": "B15",
+    "type": "lead_bridge",
+    "net": "BRAKE_SW",
+    "polyline": [
+      [
+        12,
+        17
+      ],
+      [
+        12,
+        18
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "J4.1",
+        "pad": [
+          12,
+          17
+        ]
+      },
+      {
+        "terminal": "R7.2",
+        "pad": [
+          12,
+          18
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "R7.2"
+  },
+  {
+    "id": "B16",
+    "type": "lead_bridge",
+    "net": "ADC2",
+    "polyline": [
+      [
+        17,
+        18
+      ],
+      [
+        18,
+        18
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "R4.2",
+        "pad": [
+          17,
+          18
+        ]
+      },
+      {
+        "terminal": "R13.1",
+        "pad": [
+          18,
+          18
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "R4.2"
+  },
+  {
+    "id": "B17",
+    "type": "lead_bridge",
+    "net": "ADC2",
+    "polyline": [
+      [
+        18,
+        18
+      ],
+      [
+        19,
+        19
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "R13.1",
+        "pad": [
+          18,
+          18
+        ]
+      },
+      {
+        "terminal": "ADC2_JOIN",
+        "pad": [
+          19,
+          19
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "R13.1"
+  },
+  {
+    "id": "B18",
+    "type": "lead_bridge",
+    "net": "ADC2",
+    "polyline": [
+      [
+        20,
+        20
+      ],
+      [
+        19,
+        19
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "C4.1",
+        "pad": [
+          20,
+          20
+        ]
+      },
+      {
+        "terminal": "ADC2_JOIN",
+        "pad": [
+          19,
+          19
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "C4.1"
+  },
+  {
+    "id": "B19",
+    "type": "lead_bridge",
+    "net": "MODE_SW",
+    "polyline": [
+      [
+        23,
+        12
+      ],
+      [
+        23,
+        13
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "J11.1",
+        "pad": [
+          23,
+          12
+        ]
+      },
+      {
+        "terminal": "R5.2",
+        "pad": [
+          23,
+          13
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "R5.2"
+  },
+  {
+    "id": "B20",
+    "type": "lead_bridge",
+    "net": "MODE",
+    "polyline": [
+      [
+        27,
+        13
+      ],
+      [
+        28,
+        13
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "R5.1",
+        "pad": [
+          27,
+          13
+        ]
+      },
+      {
+        "terminal": "P1.MODE",
+        "pad": [
+          28,
+          13
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "R5.1"
+  },
+  {
+    "id": "B21",
+    "type": "lead_bridge",
+    "net": "SPARE_SW",
+    "polyline": [
+      [
+        23,
+        17
+      ],
+      [
+        23,
+        18
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "J12.1",
+        "pad": [
+          23,
+          17
+        ]
+      },
+      {
+        "terminal": "R6.2",
+        "pad": [
+          23,
+          18
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "R6.2"
+  },
+  {
+    "id": "B22",
+    "type": "lead_bridge",
+    "net": "SPARE",
+    "polyline": [
+      [
+        27,
+        18
+      ],
+      [
+        28,
+        18
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "R6.1",
+        "pad": [
+          27,
+          18
+        ]
+      },
+      {
+        "terminal": "P1.SPARE",
+        "pad": [
+          28,
+          18
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": "R6.1"
+  },
+  {
+    "id": "B23",
+    "type": "lead_bridge",
+    "net": "GND",
+    "polyline": [
+      [
+        26,
+        6
+      ],
+      [
+        25,
+        6
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "U1.ADDR",
+        "pad": [
+          26,
+          6
+        ]
+      },
+      {
+        "terminal": "ADDR_JOIN",
+        "pad": [
+          25,
+          6
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": null
+  },
+  {
+    "id": "B24",
+    "type": "lead_bridge",
+    "net": "SDA",
+    "polyline": [
+      [
+        26,
+        5
+      ],
+      [
+        27,
+        5
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "U1.SDA",
+        "pad": [
+          26,
+          5
+        ]
+      },
+      {
+        "terminal": "P1.SDA",
+        "pad": [
+          27,
+          5
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": null
+  },
+  {
+    "id": "B25",
+    "type": "lead_bridge",
+    "net": "SCL",
+    "polyline": [
+      [
+        26,
+        4
+      ],
+      [
+        27,
+        4
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "U1.SCL",
+        "pad": [
+          26,
+          4
+        ]
+      },
+      {
+        "terminal": "P1.SCL",
+        "pad": [
+          27,
+          4
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": null
+  },
+  {
+    "id": "B26",
+    "type": "lead_bridge",
+    "net": "SDA",
+    "polyline": [
+      [
+        28,
+        6
+      ],
+      [
+        27,
+        5
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "R9.2",
+        "pad": [
+          28,
+          6
+        ]
+      },
+      {
+        "terminal": "P1.SDA",
+        "pad": [
+          27,
+          5
+        ]
+      }
+    ],
+    "fit": "R9",
+    "tail": "R9.2"
+  },
+  {
+    "id": "W1",
+    "type": "insulated",
+    "net": "ADC0",
+    "polyline": [
+      [
+        19,
+        9
+      ],
+      [
+        22,
+        9
+      ],
+      [
+        23.4,
+        8
+      ],
+      [
+        26,
+        8
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "ADC0_JOIN",
+        "pad": [
+          19,
+          9
+        ]
+      },
+      {
+        "terminal": "U1.A0",
+        "pad": [
+          26,
+          8
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": null
+  },
+  {
+    "id": "W2",
+    "type": "insulated",
+    "net": "ADC1",
+    "polyline": [
+      [
+        19,
+        14
+      ],
+      [
+        23.9,
+        14
+      ],
+      [
+        23.9,
+        9.85
+      ],
+      [
+        25.15,
+        9
+      ],
+      [
+        26,
+        9
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "ADC1_JOIN",
+        "pad": [
+          19,
+          14
+        ]
+      },
+      {
+        "terminal": "U1.A1",
+        "pad": [
+          26,
+          9
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": null
+  },
+  {
+    "id": "W3",
+    "type": "insulated",
+    "net": "ADC2",
+    "polyline": [
+      [
+        19,
+        19
+      ],
+      [
+        24.65,
+        19
+      ],
+      [
+        24.65,
+        10.55
+      ],
+      [
+        26,
+        10
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "ADC2_JOIN",
+        "pad": [
+          19,
+          19
+        ]
+      },
+      {
+        "terminal": "U1.A2",
+        "pad": [
+          26,
+          10
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": null
+  },
+  {
+    "id": "W4",
+    "type": "insulated",
+    "net": "BRAKE_RETURN",
+    "polyline": [
+      [
+        13,
+        17
+      ],
+      [
+        14,
+        16.1
+      ],
+      [
+        23.5,
+        16.1
+      ],
+      [
+        25.5,
+        18.5
+      ],
+      [
+        26,
+        22
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "J4.2",
+        "pad": [
+          13,
+          17
+        ]
+      },
+      {
+        "terminal": "R15.1",
+        "pad": [
+          26,
+          22
+        ]
+      }
+    ],
+    "fit": "base",
+    "tail": null
+  },
+  {
+    "id": "W5",
+    "type": "insulated",
+    "net": "SCL",
+    "polyline": [
+      [
+        27,
+        4
+      ],
+      [
+        29.2,
+        4.35
+      ],
+      [
+        29.35,
+        5.2
+      ],
+      [
+        30,
+        6
+      ]
+    ],
+    "solder_points": [
+      {
+        "terminal": "P1.SCL",
+        "pad": [
+          27,
+          4
+        ]
+      },
+      {
+        "terminal": "R10.2",
+        "pad": [
+          30,
+          6
+        ]
+      }
+    ],
+    "fit": "R10",
+    "tail": null
+  }
+]

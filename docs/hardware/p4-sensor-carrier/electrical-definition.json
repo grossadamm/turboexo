@@ -1,0 +1,355 @@
+{
+  "revision": "D2",
+  "components": {
+    "P1": {
+      "value": "3V3 OUTPUT pad plus H4 wires",
+      "pins": {
+        "3V3": "3V3",
+        "GND": "GND",
+        "SDA": "SDA",
+        "SCL": "SCL",
+        "NC": "NC",
+        "MODE": "MODE",
+        "SPARE": "SPARE"
+      },
+      "fitted": true
+    },
+    "U1": {
+      "value": "ADS1115 direct plug-in 1x10 female socket",
+      "pins": {
+        "VDD": "3V3",
+        "GND": "GND",
+        "SCL": "SCL",
+        "SDA": "SDA",
+        "ADDR": "GND",
+        "ALRT": "NC",
+        "A0": "ADC0",
+        "A1": "ADC1",
+        "A2": "ADC2",
+        "A3": "NC"
+      },
+      "fitted": true
+    },
+    "J2": {
+      "value": "FUEL / pin2 NC",
+      "pins": {
+        "1": "FUEL",
+        "2": "NC"
+      },
+      "fitted": true
+    },
+    "J3": {
+      "value": "OIL (leave unplugged)",
+      "pins": {
+        "1": "OIL",
+        "2": "NC"
+      },
+      "fitted": true
+    },
+    "J4": {
+      "value": "BRAKE FLUID",
+      "pins": {
+        "1": "BRAKE_SW",
+        "2": "BRAKE_RETURN"
+      },
+      "fitted": true
+    },
+    "J11": {
+      "value": "MODE BUTTON",
+      "pins": {
+        "1": "MODE_SW",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "J12": {
+      "value": "SPARE BUTTON",
+      "pins": {
+        "1": "SPARE_SW",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "D1": {
+      "value": "1N4148-TAP Vishay axial",
+      "pins": {
+        "A": "3V3",
+        "K": "FUEL_BIAS"
+      },
+      "fitted": true
+    },
+    "D2": {
+      "value": "1N4148-TAP Vishay axial",
+      "pins": {
+        "A": "3V3",
+        "K": "BRAKE_BIAS"
+      },
+      "fitted": true
+    },
+    "D3": {
+      "value": "1N4148-TAP Vishay axial",
+      "pins": {
+        "A": "3V3",
+        "K": "OIL_BIAS"
+      },
+      "fitted": true
+    },
+    "R1": {
+      "value": "1k \u22650.25W",
+      "pins": {
+        "1": "FUEL_BIAS",
+        "2": "FUEL"
+      },
+      "fitted": true
+    },
+    "R2": {
+      "value": "100k 1% metal-film",
+      "pins": {
+        "1": "FUEL",
+        "2": "ADC0"
+      },
+      "fitted": true
+    },
+    "R3": {
+      "value": "100k 1% metal-film",
+      "pins": {
+        "1": "OIL",
+        "2": "ADC1"
+      },
+      "fitted": true
+    },
+    "R4": {
+      "value": "100k 1% metal-film",
+      "pins": {
+        "1": "BRAKE_SW",
+        "2": "ADC2"
+      },
+      "fitted": true
+    },
+    "R5": {
+      "value": "1k \u22650.25W",
+      "pins": {
+        "1": "MODE",
+        "2": "MODE_SW"
+      },
+      "fitted": true
+    },
+    "R6": {
+      "value": "1k \u22650.25W",
+      "pins": {
+        "1": "SPARE",
+        "2": "SPARE_SW"
+      },
+      "fitted": true
+    },
+    "R7": {
+      "value": "10k \u22650.25W",
+      "pins": {
+        "1": "BRAKE_BIAS",
+        "2": "BRAKE_SW"
+      },
+      "fitted": true
+    },
+    "R8": {
+      "value": "2.20k 1% \u22650.25W \u2014 provisional oil bias",
+      "pins": {
+        "1": "OIL_BIAS",
+        "2": "OIL"
+      },
+      "fitted": true
+    },
+    "R9": {
+      "value": "4.7k",
+      "pins": {
+        "1": "3V3",
+        "2": "SDA"
+      },
+      "fitted": true
+    },
+    "R10": {
+      "value": "4.7k",
+      "pins": {
+        "1": "3V3",
+        "2": "SCL"
+      },
+      "fitted": true
+    },
+    "R11": {
+      "value": "1.50k 1% metal-film",
+      "pins": {
+        "1": "ADC0",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "C2": {
+      "value": "100nF \u226510V",
+      "pins": {
+        "1": "ADC0",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "R12": {
+      "value": "1.50k 1% metal-film",
+      "pins": {
+        "1": "ADC1",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "C3": {
+      "value": "100nF \u226510V",
+      "pins": {
+        "1": "ADC1",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "R13": {
+      "value": "1.50k 1% metal-film",
+      "pins": {
+        "1": "ADC2",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "C4": {
+      "value": "100nF \u226510V",
+      "pins": {
+        "1": "ADC2",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "R14": {
+      "value": "330R 1% metal-film",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "R15": {
+      "value": "2.20k 1% metal-film",
+      "pins": {
+        "1": "BRAKE_RETURN",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "C1": {
+      "value": "100nF \u226510V",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "fitted": true
+    }
+  },
+  "host_connection": {
+    "revision": "PAD-H4-1",
+    "P1.3V3": {
+      "source": "labelled 3V3 OUTPUT solder pad",
+      "kind": "solder_pad"
+    },
+    "P1.GND": {
+      "connector": "H4",
+      "pin": 3,
+      "signal": "GND"
+    },
+    "P1.SDA": {
+      "connector": "H4",
+      "pin": 25,
+      "signal": "GPIO15"
+    },
+    "P1.SCL": {
+      "connector": "H4",
+      "pin": 26,
+      "signal": "GPIO16"
+    },
+    "P1.MODE": {
+      "connector": "H4",
+      "pin": 21,
+      "signal": "GPIO19"
+    },
+    "P1.SPARE": {
+      "connector": "H4",
+      "pin": 20,
+      "signal": "GPIO26"
+    },
+    "P1.NC": {
+      "source": "unconnected"
+    },
+    "not_used": [
+      "gen4-Breakout",
+      "4DFFC-150",
+      "user FFC connector"
+    ]
+  },
+  "external_ground_plan": {
+    "revision": "SG2",
+    "required_supply": "regulated non-isolated vehicle 12V-to-5V USB-C; input negative and USB electrical GND common",
+    "connections": [
+      [
+        "VEHICLE_GROUND",
+        "SENDER_EXISTING_GROUND"
+      ],
+      [
+        "VEHICLE_GROUND",
+        "USB_SUPPLY_INPUT_NEG"
+      ],
+      [
+        "USB_SUPPLY_INPUT_NEG",
+        "USB_SUPPLY_OUTPUT_GND"
+      ],
+      [
+        "USB_SUPPLY_OUTPUT_GND",
+        "P4_USB_ELECTRICAL_GND"
+      ],
+      [
+        "P4_USB_ELECTRICAL_GND",
+        "P4_GND"
+      ],
+      [
+        "P4_GND",
+        "H4_PIN3_GND"
+      ],
+      [
+        "H4_PIN3_GND",
+        "P1.GND"
+      ],
+      [
+        "P1.GND",
+        "CARRIER_GND_BUS"
+      ],
+      [
+        "CARRIER_GND_BUS",
+        "U1.GND"
+      ]
+    ],
+    "no_added_connection": [
+      "J2.2",
+      "J3.2"
+    ],
+    "heavy_load_returns": "existing separate vehicle power-ground paths; never carrier, sensor-interface or USB wiring",
+    "status": "specified installation, not evidence actual supply installed or measured"
+  },
+  "limits": "Calculated positive 0..+16V field-signal envelope with intact ground; no negative-fault/load-dump qualification",
+  "protection_calculation": {
+    "field_positive_V": 16,
+    "brake_carrier_return_A_max": 0.007424142662325398,
+    "R15_W_max": 0.11878628259720637,
+    "bleed_W_at_3_465V_125C_corner": 0.0371399696816574,
+    "resistor_reference_temperature_C": 20,
+    "divider_1pct_ADC_V_max": 0.24115803611401285,
+    "settled_off_rail_V_max": 0.211595,
+    "bleed_W_at_3_465V_initial_tolerance": 0.03675,
+    "ADC_V_max_with_100ppm_at_minus20_to70C": 0.24354484250967792,
+    "off_rail_V_max_with_100ppm_at_minus20_to70C": 0.21346909560301508,
+    "ADC_V_max_with_resistor_body_to125C": 0.24619734121260672,
+    "off_rail_V_max_with_resistor_body_to125C": 0.21554955841460333,
+    "scope": "ADC/bias branches plus R15-limited carrier brake return. Fuel return remains in vehicle, not carrier. External vehicle fault currents and transient qualification excluded."
+  },
+  "purpose": "Approved electrical definition; placement optimization must preserve these component pin nets and values."
+}

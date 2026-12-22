@@ -1,0 +1,36 @@
+{
+  "units": "mm",
+  "watertight": true,
+  "connected_solids": 1,
+  "bounds_mm": [
+    [
+      -30.0,
+      -48.0,
+      0.0
+    ],
+    [
+      30.0,
+      48.0,
+      12.5
+    ]
+  ],
+  "volume_mm3": 15800.241979409539,
+  "triangles": 4304,
+  "board_mm": [
+    50,
+    70,
+    1.6
+  ],
+  "board_mount_spacing_mm": [
+    46.4,
+    66
+  ],
+  "board_underside_z_mm": 12.5,
+  "clearance_above_base_mm": 9.5,
+  "board_screw_clearance_diameter_mm": 2.6,
+  "nut_pocket_across_flats_mm": 4.4,
+  "external_mount_spacing_mm": [
+    40,
+    86
+  ]
+}

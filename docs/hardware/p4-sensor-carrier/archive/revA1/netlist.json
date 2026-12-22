@@ -1,0 +1,217 @@
+{
+  "revision": "A1",
+  "date": "2026-11-19",
+  "status": "HOLD: bench-only; no vehicle connection or solder release",
+  "host_power": {
+    "J5.1": "4D user FFC pin 20 (3.3V)",
+    "J5.2": "4D user FFC pin 21 (GND)"
+  },
+  "components": {
+    "J1": {
+      "value": "H4 mating female 2x15",
+      "pins": {
+        "1": "NC",
+        "2": "NC",
+        "3": "GND",
+        "4": "GND",
+        "5": "NC",
+        "6": "NC",
+        "7": "NC",
+        "8": "NC",
+        "9": "NC",
+        "10": "NC",
+        "11": "NC",
+        "12": "NC",
+        "13": "NC",
+        "14": "NC",
+        "15": "NC",
+        "16": "NC",
+        "17": "NC",
+        "18": "NC",
+        "19": "REPLAY",
+        "20": "NC",
+        "21": "MODE",
+        "22": "BRIGHTNESS",
+        "23": "P4_TX",
+        "24": "P4_RX",
+        "25": "SDA",
+        "26": "SCL",
+        "27": "NC",
+        "28": "BRAKE_IN",
+        "29": "NC",
+        "30": "NC"
+      },
+      "fitted": true
+    },
+    "J6": {
+      "value": "2x3 access header, 3.3V logic only",
+      "pins": {
+        "1": "P4_TX",
+        "2": "P4_RX",
+        "3": "MODE",
+        "4": "BRIGHTNESS",
+        "5": "REPLAY",
+        "6": "GND"
+      },
+      "fitted": true
+    },
+    "J5": {
+      "value": "Host FFC power breakout lead",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "U1": {
+      "value": "ADS1115 breakout, label-based pins",
+      "pins": {
+        "VDD": "HOST_3V3",
+        "GND": "GND",
+        "SDA": "SDA",
+        "SCL": "SCL",
+        "ADDR": "GND",
+        "ALRT": "NC",
+        "A0": "FUEL_ADC",
+        "A1": "OIL_ADC",
+        "A2": "GND",
+        "A3": "GND"
+      },
+      "fitted": true
+    },
+    "J2": {
+      "value": "2-pin sensor connector",
+      "pins": {
+        "1": "FUEL",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "J3": {
+      "value": "2-pin sensor connector",
+      "pins": {
+        "1": "OIL",
+        "2": "NC"
+      },
+      "fitted": true
+    },
+    "J4": {
+      "value": "2-pin sensor connector",
+      "pins": {
+        "1": "BRAKE_SW",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "R1": {
+      "value": "1k",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "FUEL"
+      },
+      "fitted": true
+    },
+    "R2": {
+      "value": "1k",
+      "pins": {
+        "1": "FUEL",
+        "2": "FUEL_ADC"
+      },
+      "fitted": true
+    },
+    "R3": {
+      "value": "TBD oil bias",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "OIL"
+      },
+      "fitted": false
+    },
+    "R4": {
+      "value": "1k",
+      "pins": {
+        "1": "OIL",
+        "2": "OIL_ADC"
+      },
+      "fitted": true
+    },
+    "R5": {
+      "value": "10k",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "BRAKE_IN"
+      },
+      "fitted": true
+    },
+    "R6": {
+      "value": "1k",
+      "pins": {
+        "1": "BRAKE_IN",
+        "2": "BRAKE_SW"
+      },
+      "fitted": true
+    },
+    "R7": {
+      "value": "4.7k",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "SDA"
+      },
+      "fitted": "conditional"
+    },
+    "R8": {
+      "value": "4.7k",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "SCL"
+      },
+      "fitted": "conditional"
+    },
+    "C1": {
+      "value": "100n",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "C2": {
+      "value": "1u",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "C3": {
+      "value": "100n",
+      "pins": {
+        "1": "FUEL_ADC",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "C4": {
+      "value": "100n",
+      "pins": {
+        "1": "OIL_ADC",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "C5": {
+      "value": "100n",
+      "pins": {
+        "1": "BRAKE_IN",
+        "2": "GND"
+      },
+      "fitted": true
+    }
+  },
+  "notes": [
+    "NC endpoints are individually unconnected, not a shared net.",
+    "J1 pin N mates to H4 pin N; not a solder-side physical view.",
+    "R3 not fitted; J3 unplugged and oil channel disabled; J3.2 NC, no added engine ground wire.",
+    "R7/R8 fit only if breakout does not already provide suitable pull-ups."
+  ]
+}

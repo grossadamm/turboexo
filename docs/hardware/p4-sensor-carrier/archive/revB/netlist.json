@@ -1,0 +1,909 @@
+{
+  "revision": "B",
+  "status": "electrical design; bench/physical release recorded in REVIEW.md",
+  "host_power": {
+    "J5.1": "user FFC20 host3.3V",
+    "J5.2": "user FFC21 GND",
+    "J1.1/J1.2": "H4 externally supplied5V bus tap, never external feed"
+  },
+  "limits": {
+    "analog_normal": "0..5V; A0 passive fuel with independent bias",
+    "vehicle_digital_normal": "isolated dry contact to return, not 12V logic",
+    "signal_fault_design_target": "one connector signal at a time +/-24V DC relative to intact return; bench qualification required",
+    "host_3v3": "3.135..3.465V nominal target",
+    "host_5v": "4.75..5.25V wetting design requirement"
+  },
+  "components": {
+    "J1": {
+      "value": "H4 cable connection 2x15 male",
+      "pins": {
+        "1": "HOST_5V",
+        "2": "HOST_5V",
+        "3": "GND",
+        "4": "GND",
+        "5": "NC",
+        "6": "NC",
+        "7": "NC",
+        "8": "NC",
+        "9": "NC",
+        "10": "NC",
+        "11": "NC",
+        "12": "NC",
+        "13": "NC",
+        "14": "NC",
+        "15": "NC",
+        "16": "NC",
+        "17": "DIG1",
+        "18": "DIG2",
+        "19": "REPLAY",
+        "20": "SPARE_BTN",
+        "21": "MODE",
+        "22": "BRIGHTNESS",
+        "23": "P4_TX",
+        "24": "P4_RX",
+        "25": "SDA",
+        "26": "SCL",
+        "27": "NC",
+        "28": "BRAKE",
+        "29": "NC",
+        "30": "NC"
+      },
+      "fitted": true
+    },
+    "J5": {
+      "value": "HOST 3.3V supply from user FFC",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "J6": {
+      "value": "UART 3.3V-side access ONLY",
+      "pins": {
+        "1": "P4_TX",
+        "2": "P4_RX",
+        "3": "GND"
+      },
+      "fitted": true
+    },
+    "U1": {
+      "value": "ADS1115 breakout",
+      "pins": {
+        "VDD": "HOST_3V3",
+        "GND": "GND",
+        "ADDR": "GND",
+        "SDA": "SDA",
+        "SCL": "SCL",
+        "ALRT": "NC",
+        "A0": "ADC0",
+        "A1": "ADC1",
+        "A2": "ADC2",
+        "A3": "ADC3"
+      },
+      "fitted": true
+    },
+    "U2": {
+      "value": "MAX4712ESE+ SOIC16",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "COM0",
+        "3": "SENSE0",
+        "4": "GND",
+        "5": "GND",
+        "6": "SENSE3",
+        "7": "COM3",
+        "8": "HOST_3V3",
+        "9": "HOST_3V3",
+        "10": "COM2",
+        "11": "SENSE2",
+        "12": "NC",
+        "13": "HOST_3V3",
+        "14": "SENSE1",
+        "15": "COM1",
+        "16": "HOST_3V3"
+      },
+      "fitted": true
+    },
+    "R_BLEED3": {
+      "value": "680R 0.25W",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "R_BLEED5": {
+      "value": "10k 0.25W",
+      "pins": {
+        "1": "HOST_5V",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "C_U1": {
+      "value": "100n",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "C_U2": {
+      "value": "100n",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "C_BULK": {
+      "value": "1u",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "R_SDA": {
+      "value": "4.7k",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "SDA"
+      },
+      "fitted": "conditional"
+    },
+    "R_SCL": {
+      "value": "4.7k",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "SCL"
+      },
+      "fitted": "conditional"
+    },
+    "J2": {
+      "value": "FUEL",
+      "pins": {
+        "1": "RAW0",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "RA0": {
+      "value": "20.0k 0.1% 0.25W",
+      "pins": {
+        "1": "RAW0",
+        "2": "SENSE0"
+      },
+      "fitted": true
+    },
+    "RB0": {
+      "value": "10.0k 0.1% 0.25W",
+      "pins": {
+        "1": "SENSE0",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "CA0": {
+      "value": "100n X7R 25V",
+      "pins": {
+        "1": "SENSE0",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "RC0": {
+      "value": "1.00k 1%",
+      "pins": {
+        "1": "COM0",
+        "2": "ADC0"
+      },
+      "fitted": true
+    },
+    "RD0": {
+      "value": "1M 1%",
+      "pins": {
+        "1": "ADC0",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "DB0": {
+      "value": "BAS116",
+      "pins": {
+        "A": "HOST_3V3",
+        "K": "FEED0"
+      },
+      "fitted": true
+    },
+    "RF0": {
+      "value": "100R 1% 0.5W",
+      "pins": {
+        "1": "FEED0",
+        "2": "BIAS0"
+      },
+      "fitted": true
+    },
+    "UB0": {
+      "value": "TLVH431AILPR TO92",
+      "pins": {
+        "1": "BIAS0",
+        "2": "GND",
+        "3": "REF0"
+      },
+      "fitted": true
+    },
+    "RR0": {
+      "value": "33k 1%",
+      "pins": {
+        "1": "BIAS0",
+        "2": "REF0"
+      },
+      "fitted": true
+    },
+    "DN0": {
+      "value": "BAT54",
+      "pins": {
+        "A": "GND",
+        "K": "BIAS0"
+      },
+      "fitted": true
+    },
+    "DZ0": {
+      "value": "1N5231B",
+      "pins": {
+        "A": "GND",
+        "K": "BIAS0"
+      },
+      "fitted": true
+    },
+    "RE0": {
+      "value": "1.00k 1% 2W flameproof",
+      "pins": {
+        "1": "BIAS0",
+        "2": "RAW0"
+      },
+      "fitted": true
+    },
+    "J3": {
+      "value": "OIL_TEMP",
+      "pins": {
+        "1": "RAW1",
+        "2": "NC"
+      },
+      "fitted": true
+    },
+    "RA1": {
+      "value": "20.0k 0.1% 0.25W",
+      "pins": {
+        "1": "RAW1",
+        "2": "SENSE1"
+      },
+      "fitted": true
+    },
+    "RB1": {
+      "value": "10.0k 0.1% 0.25W",
+      "pins": {
+        "1": "SENSE1",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "CA1": {
+      "value": "100n X7R 25V",
+      "pins": {
+        "1": "SENSE1",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "RC1": {
+      "value": "1.00k 1%",
+      "pins": {
+        "1": "COM1",
+        "2": "ADC1"
+      },
+      "fitted": true
+    },
+    "RD1": {
+      "value": "1M 1%",
+      "pins": {
+        "1": "ADC1",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "DB1": {
+      "value": "BAS116",
+      "pins": {
+        "A": "HOST_3V3",
+        "K": "FEED1"
+      },
+      "fitted": false
+    },
+    "RF1": {
+      "value": "100R 1% 0.5W",
+      "pins": {
+        "1": "FEED1",
+        "2": "BIAS1"
+      },
+      "fitted": false
+    },
+    "UB1": {
+      "value": "TLVH431AILPR TO92",
+      "pins": {
+        "1": "BIAS1",
+        "2": "GND",
+        "3": "REF1"
+      },
+      "fitted": false
+    },
+    "RR1": {
+      "value": "33k 1%",
+      "pins": {
+        "1": "BIAS1",
+        "2": "REF1"
+      },
+      "fitted": false
+    },
+    "DN1": {
+      "value": "BAT54",
+      "pins": {
+        "A": "GND",
+        "K": "BIAS1"
+      },
+      "fitted": false
+    },
+    "DZ1": {
+      "value": "1N5231B",
+      "pins": {
+        "A": "GND",
+        "K": "BIAS1"
+      },
+      "fitted": false
+    },
+    "RE1": {
+      "value": "1.00k 1% 2W flameproof",
+      "pins": {
+        "1": "BIAS1",
+        "2": "RAW1"
+      },
+      "fitted": false
+    },
+    "J7": {
+      "value": "ANALOG_SPARE1",
+      "pins": {
+        "1": "RAW2",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "RA2": {
+      "value": "20.0k 0.1% 0.25W",
+      "pins": {
+        "1": "RAW2",
+        "2": "SENSE2"
+      },
+      "fitted": true
+    },
+    "RB2": {
+      "value": "10.0k 0.1% 0.25W",
+      "pins": {
+        "1": "SENSE2",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "CA2": {
+      "value": "100n X7R 25V",
+      "pins": {
+        "1": "SENSE2",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "RC2": {
+      "value": "1.00k 1%",
+      "pins": {
+        "1": "COM2",
+        "2": "ADC2"
+      },
+      "fitted": true
+    },
+    "RD2": {
+      "value": "1M 1%",
+      "pins": {
+        "1": "ADC2",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "DB2": {
+      "value": "BAS116",
+      "pins": {
+        "A": "HOST_3V3",
+        "K": "FEED2"
+      },
+      "fitted": false
+    },
+    "RF2": {
+      "value": "100R 1% 0.5W",
+      "pins": {
+        "1": "FEED2",
+        "2": "BIAS2"
+      },
+      "fitted": false
+    },
+    "UB2": {
+      "value": "TLVH431AILPR TO92",
+      "pins": {
+        "1": "BIAS2",
+        "2": "GND",
+        "3": "REF2"
+      },
+      "fitted": false
+    },
+    "RR2": {
+      "value": "33k 1%",
+      "pins": {
+        "1": "BIAS2",
+        "2": "REF2"
+      },
+      "fitted": false
+    },
+    "DN2": {
+      "value": "BAT54",
+      "pins": {
+        "A": "GND",
+        "K": "BIAS2"
+      },
+      "fitted": false
+    },
+    "DZ2": {
+      "value": "1N5231B",
+      "pins": {
+        "A": "GND",
+        "K": "BIAS2"
+      },
+      "fitted": false
+    },
+    "RE2": {
+      "value": "1.00k 1% 2W flameproof",
+      "pins": {
+        "1": "BIAS2",
+        "2": "RAW2"
+      },
+      "fitted": false
+    },
+    "J8": {
+      "value": "ANALOG_SPARE2",
+      "pins": {
+        "1": "RAW3",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "RA3": {
+      "value": "20.0k 0.1% 0.25W",
+      "pins": {
+        "1": "RAW3",
+        "2": "SENSE3"
+      },
+      "fitted": true
+    },
+    "RB3": {
+      "value": "10.0k 0.1% 0.25W",
+      "pins": {
+        "1": "SENSE3",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "CA3": {
+      "value": "100n X7R 25V",
+      "pins": {
+        "1": "SENSE3",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "RC3": {
+      "value": "1.00k 1%",
+      "pins": {
+        "1": "COM3",
+        "2": "ADC3"
+      },
+      "fitted": true
+    },
+    "RD3": {
+      "value": "1M 1%",
+      "pins": {
+        "1": "ADC3",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "DB3": {
+      "value": "BAS116",
+      "pins": {
+        "A": "HOST_3V3",
+        "K": "FEED3"
+      },
+      "fitted": false
+    },
+    "RF3": {
+      "value": "100R 1% 0.5W",
+      "pins": {
+        "1": "FEED3",
+        "2": "BIAS3"
+      },
+      "fitted": false
+    },
+    "UB3": {
+      "value": "TLVH431AILPR TO92",
+      "pins": {
+        "1": "BIAS3",
+        "2": "GND",
+        "3": "REF3"
+      },
+      "fitted": false
+    },
+    "RR3": {
+      "value": "33k 1%",
+      "pins": {
+        "1": "BIAS3",
+        "2": "REF3"
+      },
+      "fitted": false
+    },
+    "DN3": {
+      "value": "BAT54",
+      "pins": {
+        "A": "GND",
+        "K": "BIAS3"
+      },
+      "fitted": false
+    },
+    "DZ3": {
+      "value": "1N5231B",
+      "pins": {
+        "A": "GND",
+        "K": "BIAS3"
+      },
+      "fitted": false
+    },
+    "RE3": {
+      "value": "1.00k 1% 2W flameproof",
+      "pins": {
+        "1": "BIAS3",
+        "2": "RAW3"
+      },
+      "fitted": false
+    },
+    "J4": {
+      "value": "dry contact ONLY",
+      "pins": {
+        "1": "SW0",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "DS0": {
+      "value": "BAS116",
+      "pins": {
+        "A": "HOST_5V",
+        "K": "WET0"
+      },
+      "fitted": true
+    },
+    "RS0": {
+      "value": "330R 1% 0.5W",
+      "pins": {
+        "1": "WET0",
+        "2": "LED0"
+      },
+      "fitted": true
+    },
+    "UO0": {
+      "value": "TLP383 GB rank SO6L",
+      "pins": {
+        "1": "LED0",
+        "3": "X0",
+        "4": "GND",
+        "6": "BRAKE"
+      },
+      "fitted": true
+    },
+    "DR0": {
+      "value": "BAS116",
+      "pins": {
+        "A": "X0",
+        "K": "LED0"
+      },
+      "fitted": true
+    },
+    "DG0": {
+      "value": "BAT54",
+      "pins": {
+        "A": "GND",
+        "K": "X0"
+      },
+      "fitted": true
+    },
+    "RT0": {
+      "value": "1.00k 1% 2W flameproof",
+      "pins": {
+        "1": "X0",
+        "2": "TERM0"
+      },
+      "fitted": true
+    },
+    "DT0": {
+      "value": "BAS116",
+      "pins": {
+        "A": "TERM0",
+        "K": "SW0"
+      },
+      "fitted": true
+    },
+    "RP0": {
+      "value": "13k 1%",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "BRAKE"
+      },
+      "fitted": true
+    },
+    "J9": {
+      "value": "dry contact ONLY",
+      "pins": {
+        "1": "SW1",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "DS1": {
+      "value": "BAS116",
+      "pins": {
+        "A": "HOST_5V",
+        "K": "WET1"
+      },
+      "fitted": true
+    },
+    "RS1": {
+      "value": "330R 1% 0.5W",
+      "pins": {
+        "1": "WET1",
+        "2": "LED1"
+      },
+      "fitted": true
+    },
+    "UO1": {
+      "value": "TLP383 GB rank SO6L",
+      "pins": {
+        "1": "LED1",
+        "3": "X1",
+        "4": "GND",
+        "6": "DIG1"
+      },
+      "fitted": true
+    },
+    "DR1": {
+      "value": "BAS116",
+      "pins": {
+        "A": "X1",
+        "K": "LED1"
+      },
+      "fitted": true
+    },
+    "DG1": {
+      "value": "BAT54",
+      "pins": {
+        "A": "GND",
+        "K": "X1"
+      },
+      "fitted": true
+    },
+    "RT1": {
+      "value": "1.00k 1% 2W flameproof",
+      "pins": {
+        "1": "X1",
+        "2": "TERM1"
+      },
+      "fitted": true
+    },
+    "DT1": {
+      "value": "BAS116",
+      "pins": {
+        "A": "TERM1",
+        "K": "SW1"
+      },
+      "fitted": true
+    },
+    "RP1": {
+      "value": "13k 1%",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "DIG1"
+      },
+      "fitted": true
+    },
+    "J10": {
+      "value": "dry contact ONLY",
+      "pins": {
+        "1": "SW2",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "DS2": {
+      "value": "BAS116",
+      "pins": {
+        "A": "HOST_5V",
+        "K": "WET2"
+      },
+      "fitted": true
+    },
+    "RS2": {
+      "value": "330R 1% 0.5W",
+      "pins": {
+        "1": "WET2",
+        "2": "LED2"
+      },
+      "fitted": true
+    },
+    "UO2": {
+      "value": "TLP383 GB rank SO6L",
+      "pins": {
+        "1": "LED2",
+        "3": "X2",
+        "4": "GND",
+        "6": "DIG2"
+      },
+      "fitted": true
+    },
+    "DR2": {
+      "value": "BAS116",
+      "pins": {
+        "A": "X2",
+        "K": "LED2"
+      },
+      "fitted": true
+    },
+    "DG2": {
+      "value": "BAT54",
+      "pins": {
+        "A": "GND",
+        "K": "X2"
+      },
+      "fitted": true
+    },
+    "RT2": {
+      "value": "1.00k 1% 2W flameproof",
+      "pins": {
+        "1": "X2",
+        "2": "TERM2"
+      },
+      "fitted": true
+    },
+    "DT2": {
+      "value": "BAS116",
+      "pins": {
+        "A": "TERM2",
+        "K": "SW2"
+      },
+      "fitted": true
+    },
+    "RP2": {
+      "value": "13k 1%",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "DIG2"
+      },
+      "fitted": true
+    },
+    "J11": {
+      "value": "local dash button, no vehicle voltage",
+      "pins": {
+        "1": "BTN0",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "RL0": {
+      "value": "10k 1%",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "MODE"
+      },
+      "fitted": true
+    },
+    "RK0": {
+      "value": "1k 1%",
+      "pins": {
+        "1": "MODE",
+        "2": "BTN0"
+      },
+      "fitted": true
+    },
+    "J12": {
+      "value": "local dash button, no vehicle voltage",
+      "pins": {
+        "1": "BTN1",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "RL1": {
+      "value": "10k 1%",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "SPARE_BTN"
+      },
+      "fitted": true
+    },
+    "RK1": {
+      "value": "1k 1%",
+      "pins": {
+        "1": "SPARE_BTN",
+        "2": "BTN1"
+      },
+      "fitted": true
+    },
+    "J13": {
+      "value": "local dash button, no vehicle voltage",
+      "pins": {
+        "1": "BTN2",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "RL2": {
+      "value": "10k 1%",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "BRIGHTNESS"
+      },
+      "fitted": true
+    },
+    "RK2": {
+      "value": "1k 1%",
+      "pins": {
+        "1": "BRIGHTNESS",
+        "2": "BTN2"
+      },
+      "fitted": true
+    },
+    "J14": {
+      "value": "local dash button, no vehicle voltage",
+      "pins": {
+        "1": "BTN3",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "RL3": {
+      "value": "10k 1%",
+      "pins": {
+        "1": "HOST_3V3",
+        "2": "REPLAY"
+      },
+      "fitted": true
+    },
+    "RK3": {
+      "value": "1k 1%",
+      "pins": {
+        "1": "REPLAY",
+        "2": "BTN3"
+      },
+      "fitted": true
+    }
+  },
+  "notes": [
+    "NC pins individually unconnected.",
+    "Only bias cell0 fitted; complete other bias cells DNP.",
+    "BAS116/BAT54 pin1=A,pin3=K,pin2=NC.",
+    "Oil pin2 NC, oil unplugged until ground/curve established."
+  ]
+}

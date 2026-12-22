@@ -1,0 +1,145 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}svg{display:block;width:100%;height:auto}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 1230" role="img" aria-label="P4 sensor carrier Rev A electrical schematic">
+<style>svg{background:var(--background,#fff);color:var(--foreground,#152330)}text{fill:currentColor;font-family:Arial,sans-serif;font-size:17px}.title{font-size:26px;font-weight:bold}.head{font-size:21px;font-weight:bold}.small{font-size:15px}.wire{stroke:currentColor;stroke-width:2;fill:none}.box{fill:var(--card,#f6f8fa);stroke:var(--border,#b4bdc8);stroke-width:1.5}.res{fill:var(--background,#fff);stroke:currentColor;stroke-width:2}.dot{fill:currentColor}</style>
+<text x="20" y="38" class="title">ESP32-P4 sensor carrier · Rev A1</text>
+<text x="20" y="65" class="small">HOLD: bench-only draft. No vehicle hookup or solder release. See REVIEW.md.</text>
+<rect class="box" x="20" y="85" width="900" height="226" rx="8"/>
+<text x="40" y="115" class="head">Host connection and ADC</text>
+<text x="40" y="147" class="">J1 female socket → P4 H4</text>
+<text x="40" y="176" class="small">25: SDA → GPIO15   |   26: SCL → GPIO16</text>
+<text x="40" y="202" class="small">28: BRAKE_IN → GPIO14   |   3, 4: GND</text>
+<text x="40" y="228" class="small">J6 pins 1–6: P4_TX, P4_RX, MODE,</text>
+<text x="40" y="254" class="small">BRIGHTNESS, REPLAY, GND (3.3 V logic)</text>
+<text x="40" y="281" class="small">J6 maps H4: 23, 24, 21, 22, 19, 3/4</text>
+<text x="470" y="147" class="">U1 ADS1115 breakout (use printed pin labels)</text>
+<text x="470" y="176" class="small">VDD: HOST_3V3   |   GND, ADDR: GND</text>
+<text x="470" y="202" class="small">SDA: SDA   |   SCL: SCL   |   ALRT: NC</text>
+<text x="470" y="228" class="small">A0: FUEL_ADC   |   A1: OIL_ADC</text>
+<text x="470" y="254" class="small">A2, A3: GND</text>
+<text x="470" y="281" class="small">Address 0x48 · single-shot · ±4.096 V · 128 SPS</text>
+<rect class="box" x="20" y="326" width="900" height="180" rx="8"/>
+<text x="40" y="356" class="head">Shared 3.3 V supply and I²C pull-ups</text>
+<text x="40" y="386" class="">Host user FFC/20 → J5/1 → HOST_3V3</text>
+<text x="40" y="412" class="">Host user FFC/21 → J5/2 → GND</text>
+<text x="40" y="442" class="">C1 100 nF + C2 1 µF: HOST_3V3 to GND</text>
+<text x="40" y="477" class="small">No independent supply. H4’s 5 V pins are unused.</text>
+<text x="540" y="386" class="">HOST_3V3</text>
+<path class="wire" d="M640 395 L640 416"/>
+<path class="wire" d="M640 416 L680 416"/>
+<path class="wire" d="M680 416 L695 416"/>
+<rect class="res" x="695" y="407" width="64" height="18"/>
+<path class="wire" d="M759 416 L775 416"/>
+<text x="688" y="397" class="">R7 4.7k</text>
+<path class="wire" d="M775 416 L820 416"/>
+<text x="830" y="422" class="">SDA</text>
+<path class="wire" d="M640 416 L640 463"/>
+<path class="wire" d="M640 463 L680 463"/>
+<path class="wire" d="M680 463 L695 463"/>
+<rect class="res" x="695" y="454" width="64" height="18"/>
+<path class="wire" d="M759 463 L775 463"/>
+<text x="688" y="444" class="">R8 4.7k</text>
+<path class="wire" d="M775 463 L820 463"/>
+<text x="830" y="469" class="">SCL</text>
+<text x="540" y="495" class="small">R7/R8 only if needed; inspect breakout pulls.</text>
+<rect class="box" x="20" y="521" width="900" height="216" rx="8"/>
+<text x="40" y="551" class="head">Fuel level · original sender, old gauge disconnected</text>
+<text x="40" y="603" class="">HOST_3V3</text>
+<path class="wire" d="M155 597 L190 597"/>
+<path class="wire" d="M190 597 L205 597"/>
+<rect class="res" x="205" y="588" width="64" height="18"/>
+<path class="wire" d="M269 597 L285 597"/>
+<text x="198" y="578" class="">R1 1k</text>
+<path class="wire" d="M285 597 L370 597"/>
+<circle class="dot" cx="370" cy="597" r="4"/>
+<text x="330" y="579" class="">FUEL</text>
+<path class="wire" d="M370 597 L490 597"/>
+<path class="wire" d="M490 597 L505 597"/>
+<rect class="res" x="505" y="588" width="64" height="18"/>
+<path class="wire" d="M569 597 L585 597"/>
+<text x="498" y="578" class="">R2 1k</text>
+<path class="wire" d="M585 597 L690 597"/>
+<circle class="dot" cx="690" cy="597" r="4"/>
+<path class="wire" d="M690 597 L775 597"/>
+<text x="785" y="603" class="">A0</text>
+<path class="wire" d="M690 597 L690 620"/>
+<path class="wire" d="M677 620 L703 620"/>
+<path class="wire" d="M677 628 L703 628"/>
+<path class="wire" d="M690 628 L690 654"/>
+<path class="wire" d="M677 654 L703 654"/>
+<path class="wire" d="M682 660 L698 660"/>
+<path class="wire" d="M687 666 L693 666"/>
+<text x="710" y="632" class="">C3 100n</text>
+<path class="wire" d="M370 597 L370 643"/>
+<circle class="res" cx="370" cy="647" r="4"/>
+<text x="385" y="653" class="">J2/1</text>
+<text x="40" y="670" class="">J2/1: signal ← FUEL</text>
+<text x="40" y="696" class="">J2/2: GND → dedicated sender return</text>
+<text x="40" y="722" class="small">Sender connects J2/1 to J2/2. Calibrate actual fuel quantities; 1k bias is retained.</text>
+<rect class="box" x="20" y="752" width="900" height="216" rx="8"/>
+<text x="40" y="782" class="head">Oil temperature · Dweekiy single-stud sender</text>
+<text x="40" y="834" class="">HOST_3V3</text>
+<path class="wire" d="M155 828 L190 828"/>
+<path class="wire" d="M190 828 L205 828"/>
+<rect class="res" x="205" y="819" width="64" height="18"/>
+<path class="wire" d="M269 828 L285 828"/>
+<text x="198" y="809" class="">R3 EMPTY</text>
+<path class="wire" d="M285 828 L370 828"/>
+<circle class="dot" cx="370" cy="828" r="4"/>
+<text x="330" y="810" class="">OIL</text>
+<path class="wire" d="M370 828 L490 828"/>
+<path class="wire" d="M490 828 L505 828"/>
+<rect class="res" x="505" y="819" width="64" height="18"/>
+<path class="wire" d="M569 828 L585 828"/>
+<text x="498" y="809" class="">R4 1k</text>
+<path class="wire" d="M585 828 L690 828"/>
+<circle class="dot" cx="690" cy="828" r="4"/>
+<path class="wire" d="M690 828 L775 828"/>
+<text x="785" y="834" class="">A1</text>
+<path class="wire" d="M690 828 L690 851"/>
+<path class="wire" d="M677 851 L703 851"/>
+<path class="wire" d="M677 859 L703 859"/>
+<path class="wire" d="M690 859 L690 885"/>
+<path class="wire" d="M677 885 L703 885"/>
+<path class="wire" d="M682 891 L698 891"/>
+<path class="wire" d="M687 897 L693 897"/>
+<text x="710" y="863" class="">C4 100n</text>
+<path class="wire" d="M370 828 L370 874"/>
+<circle class="res" cx="370" cy="878" r="4"/>
+<text x="385" y="884" class="">J3/1</text>
+<text x="40" y="901" class="">J3/1: signal ← OIL</text>
+<text x="40" y="927" class="">J3/2: NC — no engine-ground wire</text>
+<text x="40" y="953" class="small">R3 socket empty; J3 unplugged until characterized. Sender return is its metal body.</text>
+<rect class="box" x="20" y="983" width="900" height="204" rx="8"/>
+<text x="40" y="1014" class="head">Brake-fluid reservoir switch · isolated dry contact</text>
+<text x="40" y="1068" class="">HOST_3V3</text>
+<path class="wire" d="M155 1062 L190 1062"/>
+<path class="wire" d="M190 1062 L205 1062"/>
+<rect class="res" x="205" y="1053" width="64" height="18"/>
+<path class="wire" d="M269 1062 L285 1062"/>
+<text x="198" y="1043" class="">R5 10k</text>
+<path class="wire" d="M285 1062 L400 1062"/>
+<circle class="dot" cx="400" cy="1062" r="4"/>
+<text x="325" y="1042" class="">BRAKE_IN</text>
+<path class="wire" d="M400 1062 L510 1062"/>
+<path class="wire" d="M510 1062 L525 1062"/>
+<rect class="res" x="525" y="1053" width="64" height="18"/>
+<path class="wire" d="M589 1062 L605 1062"/>
+<text x="518" y="1043" class="">R6 1k</text>
+<path class="wire" d="M605 1062 L720 1062"/>
+<text x="730" y="1068" class="">J4/1: switch</text>
+<path class="wire" d="M400 1062 L400 1085"/>
+<path class="wire" d="M387 1085 L413 1085"/>
+<path class="wire" d="M387 1093 L413 1093"/>
+<path class="wire" d="M400 1093 L400 1119"/>
+<path class="wire" d="M387 1119 L413 1119"/>
+<path class="wire" d="M392 1125 L408 1125"/>
+<path class="wire" d="M397 1131 L403 1131"/>
+<text x="420" y="1097" class="">C5 100n</text>
+<path class="wire" d="M400 1062 L400 1080"/>
+<text x="40" y="1110" class="">BRAKE_IN → H4/28 (GPIO14)</text>
+<text x="40" y="1136" class="">Closed: 0.30 V = low fluid</text>
+<text x="40" y="1162" class="small">Open: 3.3 V; broken wire also reads open</text>
+<text x="640" y="1110" class="small">Switch other contact → J4/2 GND</text>
+<text x="640" y="1136" class="small">GPIO internal pulls OFF</text>
+<text x="640" y="1162" class="small">Firmware debounce: 50 ms</text>
+<text x="20" y="1215" class="small">RC filtering only; no 12 V input tolerance. Mechanical layout and powered tests remain open.</text>
+</svg></body></html>

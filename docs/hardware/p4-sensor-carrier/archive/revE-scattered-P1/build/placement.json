@@ -1,0 +1,3881 @@
+{
+  "revision": "E",
+  "electrical_revision": "D2",
+  "board": {
+    "columns": 30,
+    "rows": 22,
+    "pitch_mm": 2.54,
+    "minimum_board_mm": [
+      80,
+      60
+    ],
+    "pad_max_diameter_mm": 2.2
+  },
+  "coordinate_system": "All route, joint and box coordinates use component face. The solder face mirrors column x as 31-x.",
+  "components": {
+    "P1": {
+      "value": "3V3 OUTPUT pad plus H4 wires",
+      "pins": {
+        "3V3": "3V3",
+        "GND": "GND",
+        "SDA": "SDA",
+        "SCL": "SCL",
+        "NC": "NC",
+        "MODE": "MODE",
+        "SPARE": "SPARE"
+      },
+      "fitted": true
+    },
+    "U1": {
+      "value": "ADS1115 direct plug-in 1x10 female socket",
+      "pins": {
+        "VDD": "3V3",
+        "GND": "GND",
+        "SCL": "SCL",
+        "SDA": "SDA",
+        "ADDR": "GND",
+        "ALRT": "NC",
+        "A0": "ADC0",
+        "A1": "ADC1",
+        "A2": "ADC2",
+        "A3": "NC"
+      },
+      "fitted": true
+    },
+    "J2": {
+      "value": "FUEL / pin2 NC",
+      "pins": {
+        "1": "FUEL",
+        "2": "NC"
+      },
+      "fitted": true
+    },
+    "J3": {
+      "value": "OIL (leave unplugged)",
+      "pins": {
+        "1": "OIL",
+        "2": "NC"
+      },
+      "fitted": true
+    },
+    "J4": {
+      "value": "BRAKE FLUID",
+      "pins": {
+        "1": "BRAKE_SW",
+        "2": "BRAKE_RETURN"
+      },
+      "fitted": true
+    },
+    "J11": {
+      "value": "MODE BUTTON",
+      "pins": {
+        "1": "MODE_SW",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "J12": {
+      "value": "SPARE BUTTON",
+      "pins": {
+        "1": "SPARE_SW",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "D1": {
+      "value": "1N4148-TAP Vishay axial",
+      "pins": {
+        "A": "3V3",
+        "K": "FUEL_BIAS"
+      },
+      "fitted": true
+    },
+    "D2": {
+      "value": "1N4148-TAP Vishay axial",
+      "pins": {
+        "A": "3V3",
+        "K": "BRAKE_BIAS"
+      },
+      "fitted": true
+    },
+    "D3": {
+      "value": "1N4148-TAP Vishay axial",
+      "pins": {
+        "A": "3V3",
+        "K": "OIL_BIAS"
+      },
+      "fitted": false
+    },
+    "R1": {
+      "value": "1k \u22650.25W",
+      "pins": {
+        "1": "FUEL_BIAS",
+        "2": "FUEL"
+      },
+      "fitted": true
+    },
+    "R2": {
+      "value": "100k 1% metal-film",
+      "pins": {
+        "1": "FUEL",
+        "2": "ADC0"
+      },
+      "fitted": true
+    },
+    "R3": {
+      "value": "100k 1% metal-film",
+      "pins": {
+        "1": "OIL",
+        "2": "ADC1"
+      },
+      "fitted": true
+    },
+    "R4": {
+      "value": "100k 1% metal-film",
+      "pins": {
+        "1": "BRAKE_SW",
+        "2": "ADC2"
+      },
+      "fitted": true
+    },
+    "R5": {
+      "value": "1k \u22650.25W",
+      "pins": {
+        "1": "MODE",
+        "2": "MODE_SW"
+      },
+      "fitted": true
+    },
+    "R6": {
+      "value": "1k \u22650.25W",
+      "pins": {
+        "1": "SPARE",
+        "2": "SPARE_SW"
+      },
+      "fitted": true
+    },
+    "R7": {
+      "value": "10k \u22650.25W",
+      "pins": {
+        "1": "BRAKE_BIAS",
+        "2": "BRAKE_SW"
+      },
+      "fitted": true
+    },
+    "R8": {
+      "value": "oil bias TBD \u2014 EMPTY",
+      "pins": {
+        "1": "OIL_BIAS",
+        "2": "OIL"
+      },
+      "fitted": false
+    },
+    "R9": {
+      "value": "4.7k only if needed",
+      "pins": {
+        "1": "3V3",
+        "2": "SDA"
+      },
+      "fitted": "conditional"
+    },
+    "R10": {
+      "value": "4.7k only if needed",
+      "pins": {
+        "1": "3V3",
+        "2": "SCL"
+      },
+      "fitted": "conditional"
+    },
+    "R11": {
+      "value": "1.50k 1% metal-film",
+      "pins": {
+        "1": "ADC0",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "C2": {
+      "value": "100nF \u226510V",
+      "pins": {
+        "1": "ADC0",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "R12": {
+      "value": "1.50k 1% metal-film",
+      "pins": {
+        "1": "ADC1",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "C3": {
+      "value": "100nF \u226510V",
+      "pins": {
+        "1": "ADC1",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "R13": {
+      "value": "1.50k 1% metal-film",
+      "pins": {
+        "1": "ADC2",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "C4": {
+      "value": "100nF \u226510V",
+      "pins": {
+        "1": "ADC2",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "R14": {
+      "value": "330R 1% metal-film",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "R15": {
+      "value": "2.20k 1% metal-film",
+      "pins": {
+        "1": "BRAKE_RETURN",
+        "2": "GND"
+      },
+      "fitted": true
+    },
+    "C1": {
+      "value": "100nF \u226510V",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "fitted": true
+    }
+  },
+  "pads": {
+    "P1.3V3": [
+      27,
+      2
+    ],
+    "P1.GND": [
+      20,
+      6
+    ],
+    "P1.SDA": [
+      27,
+      5
+    ],
+    "P1.SCL": [
+      27,
+      4
+    ],
+    "P1.NC": [
+      28,
+      14
+    ],
+    "P1.MODE": [
+      28,
+      13
+    ],
+    "P1.SPARE": [
+      28,
+      18
+    ],
+    "U1.VDD": [
+      26,
+      2
+    ],
+    "U1.GND": [
+      26,
+      3
+    ],
+    "U1.SCL": [
+      26,
+      4
+    ],
+    "U1.SDA": [
+      26,
+      5
+    ],
+    "U1.ADDR": [
+      26,
+      6
+    ],
+    "U1.ALRT": [
+      26,
+      7
+    ],
+    "U1.A0": [
+      26,
+      8
+    ],
+    "U1.A1": [
+      26,
+      9
+    ],
+    "U1.A2": [
+      26,
+      10
+    ],
+    "U1.A3": [
+      26,
+      11
+    ],
+    "J2.1": [
+      12,
+      7
+    ],
+    "J2.2": [
+      13,
+      7
+    ],
+    "J3.1": [
+      13,
+      12
+    ],
+    "J3.2": [
+      12,
+      12
+    ],
+    "J4.1": [
+      12,
+      17
+    ],
+    "J4.2": [
+      13,
+      17
+    ],
+    "J11.1": [
+      23,
+      12
+    ],
+    "J11.2": [
+      22,
+      12
+    ],
+    "J12.1": [
+      23,
+      17
+    ],
+    "J12.2": [
+      22,
+      17
+    ],
+    "D1.A": [
+      3,
+      8
+    ],
+    "D1.K": [
+      7,
+      8
+    ],
+    "D2.A": [
+      3,
+      18
+    ],
+    "D2.K": [
+      7,
+      18
+    ],
+    "D3.A": [
+      3,
+      13
+    ],
+    "D3.K": [
+      7,
+      13
+    ],
+    "R1.1": [
+      8,
+      8
+    ],
+    "R1.2": [
+      12,
+      8
+    ],
+    "R2.1": [
+      13,
+      8
+    ],
+    "R2.2": [
+      17,
+      8
+    ],
+    "R3.1": [
+      13,
+      13
+    ],
+    "R3.2": [
+      17,
+      13
+    ],
+    "R4.1": [
+      13,
+      18
+    ],
+    "R4.2": [
+      17,
+      18
+    ],
+    "R5.1": [
+      27,
+      13
+    ],
+    "R5.2": [
+      23,
+      13
+    ],
+    "R6.1": [
+      27,
+      18
+    ],
+    "R6.2": [
+      23,
+      18
+    ],
+    "R7.1": [
+      8,
+      18
+    ],
+    "R7.2": [
+      12,
+      18
+    ],
+    "R8.1": [
+      8,
+      13
+    ],
+    "R8.2": [
+      12,
+      13
+    ],
+    "R9.1": [
+      28,
+      2
+    ],
+    "R9.2": [
+      28,
+      6
+    ],
+    "R10.1": [
+      30,
+      2
+    ],
+    "R10.2": [
+      30,
+      6
+    ],
+    "R11.1": [
+      18,
+      8
+    ],
+    "R11.2": [
+      22,
+      8
+    ],
+    "R12.1": [
+      18,
+      13
+    ],
+    "R12.2": [
+      22,
+      13
+    ],
+    "R13.1": [
+      18,
+      18
+    ],
+    "R13.2": [
+      22,
+      18
+    ],
+    "R14.1": [
+      18,
+      2
+    ],
+    "R14.2": [
+      18,
+      6
+    ],
+    "R15.1": [
+      26,
+      22
+    ],
+    "R15.2": [
+      22,
+      22
+    ],
+    "C1.1": [
+      24,
+      2
+    ],
+    "C1.2": [
+      24,
+      4
+    ],
+    "C2.1": [
+      20,
+      10
+    ],
+    "C2.2": [
+      22,
+      10
+    ],
+    "C3.1": [
+      20,
+      15
+    ],
+    "C3.2": [
+      22,
+      15
+    ],
+    "C4.1": [
+      20,
+      20
+    ],
+    "C4.2": [
+      22,
+      20
+    ]
+  },
+  "pins": {
+    "P1.3V3": {
+      "pad": [
+        27,
+        2
+      ],
+      "solder_face_pad": [
+        4,
+        2
+      ],
+      "net": "3V3",
+      "connection_form": "external_pigtail",
+      "fitted": true
+    },
+    "P1.GND": {
+      "pad": [
+        20,
+        6
+      ],
+      "solder_face_pad": [
+        11,
+        6
+      ],
+      "net": "GND",
+      "connection_form": "external_pigtail",
+      "fitted": true
+    },
+    "P1.SDA": {
+      "pad": [
+        27,
+        5
+      ],
+      "solder_face_pad": [
+        4,
+        5
+      ],
+      "net": "SDA",
+      "connection_form": "external_pigtail",
+      "fitted": true
+    },
+    "P1.SCL": {
+      "pad": [
+        27,
+        4
+      ],
+      "solder_face_pad": [
+        4,
+        4
+      ],
+      "net": "SCL",
+      "connection_form": "external_pigtail",
+      "fitted": true
+    },
+    "P1.NC": {
+      "pad": [
+        28,
+        14
+      ],
+      "solder_face_pad": [
+        3,
+        14
+      ],
+      "net": "NC",
+      "connection_form": "empty",
+      "fitted": true
+    },
+    "P1.MODE": {
+      "pad": [
+        28,
+        13
+      ],
+      "solder_face_pad": [
+        3,
+        13
+      ],
+      "net": "MODE",
+      "connection_form": "external_pigtail",
+      "fitted": true
+    },
+    "P1.SPARE": {
+      "pad": [
+        28,
+        18
+      ],
+      "solder_face_pad": [
+        3,
+        18
+      ],
+      "net": "SPARE",
+      "connection_form": "external_pigtail",
+      "fitted": true
+    },
+    "U1.VDD": {
+      "pad": [
+        26,
+        2
+      ],
+      "solder_face_pad": [
+        5,
+        2
+      ],
+      "net": "3V3",
+      "connection_form": "female_socket_contact",
+      "fitted": true
+    },
+    "U1.GND": {
+      "pad": [
+        26,
+        3
+      ],
+      "solder_face_pad": [
+        5,
+        3
+      ],
+      "net": "GND",
+      "connection_form": "female_socket_contact",
+      "fitted": true
+    },
+    "U1.SCL": {
+      "pad": [
+        26,
+        4
+      ],
+      "solder_face_pad": [
+        5,
+        4
+      ],
+      "net": "SCL",
+      "connection_form": "female_socket_contact",
+      "fitted": true
+    },
+    "U1.SDA": {
+      "pad": [
+        26,
+        5
+      ],
+      "solder_face_pad": [
+        5,
+        5
+      ],
+      "net": "SDA",
+      "connection_form": "female_socket_contact",
+      "fitted": true
+    },
+    "U1.ADDR": {
+      "pad": [
+        26,
+        6
+      ],
+      "solder_face_pad": [
+        5,
+        6
+      ],
+      "net": "GND",
+      "connection_form": "female_socket_contact",
+      "fitted": true
+    },
+    "U1.ALRT": {
+      "pad": [
+        26,
+        7
+      ],
+      "solder_face_pad": [
+        5,
+        7
+      ],
+      "net": "NC",
+      "connection_form": "female_socket_contact",
+      "fitted": true
+    },
+    "U1.A0": {
+      "pad": [
+        26,
+        8
+      ],
+      "solder_face_pad": [
+        5,
+        8
+      ],
+      "net": "ADC0",
+      "connection_form": "female_socket_contact",
+      "fitted": true
+    },
+    "U1.A1": {
+      "pad": [
+        26,
+        9
+      ],
+      "solder_face_pad": [
+        5,
+        9
+      ],
+      "net": "ADC1",
+      "connection_form": "female_socket_contact",
+      "fitted": true
+    },
+    "U1.A2": {
+      "pad": [
+        26,
+        10
+      ],
+      "solder_face_pad": [
+        5,
+        10
+      ],
+      "net": "ADC2",
+      "connection_form": "female_socket_contact",
+      "fitted": true
+    },
+    "U1.A3": {
+      "pad": [
+        26,
+        11
+      ],
+      "solder_face_pad": [
+        5,
+        11
+      ],
+      "net": "NC",
+      "connection_form": "female_socket_contact",
+      "fitted": true
+    },
+    "J2.1": {
+      "pad": [
+        12,
+        7
+      ],
+      "solder_face_pad": [
+        19,
+        7
+      ],
+      "net": "FUEL",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "J2.2": {
+      "pad": [
+        13,
+        7
+      ],
+      "solder_face_pad": [
+        18,
+        7
+      ],
+      "net": "NC",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "J3.1": {
+      "pad": [
+        13,
+        12
+      ],
+      "solder_face_pad": [
+        18,
+        12
+      ],
+      "net": "OIL",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "J3.2": {
+      "pad": [
+        12,
+        12
+      ],
+      "solder_face_pad": [
+        19,
+        12
+      ],
+      "net": "NC",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "J4.1": {
+      "pad": [
+        12,
+        17
+      ],
+      "solder_face_pad": [
+        19,
+        17
+      ],
+      "net": "BRAKE_SW",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "J4.2": {
+      "pad": [
+        13,
+        17
+      ],
+      "solder_face_pad": [
+        18,
+        17
+      ],
+      "net": "BRAKE_RETURN",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "J11.1": {
+      "pad": [
+        23,
+        12
+      ],
+      "solder_face_pad": [
+        8,
+        12
+      ],
+      "net": "MODE_SW",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "J11.2": {
+      "pad": [
+        22,
+        12
+      ],
+      "solder_face_pad": [
+        9,
+        12
+      ],
+      "net": "GND",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "J12.1": {
+      "pad": [
+        23,
+        17
+      ],
+      "solder_face_pad": [
+        8,
+        17
+      ],
+      "net": "SPARE_SW",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "J12.2": {
+      "pad": [
+        22,
+        17
+      ],
+      "solder_face_pad": [
+        9,
+        17
+      ],
+      "net": "GND",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "D1.A": {
+      "pad": [
+        3,
+        8
+      ],
+      "solder_face_pad": [
+        28,
+        8
+      ],
+      "net": "3V3",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "D1.K": {
+      "pad": [
+        7,
+        8
+      ],
+      "solder_face_pad": [
+        24,
+        8
+      ],
+      "net": "FUEL_BIAS",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "D2.A": {
+      "pad": [
+        3,
+        18
+      ],
+      "solder_face_pad": [
+        28,
+        18
+      ],
+      "net": "3V3",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "D2.K": {
+      "pad": [
+        7,
+        18
+      ],
+      "solder_face_pad": [
+        24,
+        18
+      ],
+      "net": "BRAKE_BIAS",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "D3.A": {
+      "pad": [
+        3,
+        13
+      ],
+      "solder_face_pad": [
+        28,
+        13
+      ],
+      "net": "3V3",
+      "connection_form": "component_lead",
+      "fitted": false
+    },
+    "D3.K": {
+      "pad": [
+        7,
+        13
+      ],
+      "solder_face_pad": [
+        24,
+        13
+      ],
+      "net": "OIL_BIAS",
+      "connection_form": "component_lead",
+      "fitted": false
+    },
+    "R1.1": {
+      "pad": [
+        8,
+        8
+      ],
+      "solder_face_pad": [
+        23,
+        8
+      ],
+      "net": "FUEL_BIAS",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R1.2": {
+      "pad": [
+        12,
+        8
+      ],
+      "solder_face_pad": [
+        19,
+        8
+      ],
+      "net": "FUEL",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R2.1": {
+      "pad": [
+        13,
+        8
+      ],
+      "solder_face_pad": [
+        18,
+        8
+      ],
+      "net": "FUEL",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R2.2": {
+      "pad": [
+        17,
+        8
+      ],
+      "solder_face_pad": [
+        14,
+        8
+      ],
+      "net": "ADC0",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R3.1": {
+      "pad": [
+        13,
+        13
+      ],
+      "solder_face_pad": [
+        18,
+        13
+      ],
+      "net": "OIL",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R3.2": {
+      "pad": [
+        17,
+        13
+      ],
+      "solder_face_pad": [
+        14,
+        13
+      ],
+      "net": "ADC1",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R4.1": {
+      "pad": [
+        13,
+        18
+      ],
+      "solder_face_pad": [
+        18,
+        18
+      ],
+      "net": "BRAKE_SW",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R4.2": {
+      "pad": [
+        17,
+        18
+      ],
+      "solder_face_pad": [
+        14,
+        18
+      ],
+      "net": "ADC2",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R5.1": {
+      "pad": [
+        27,
+        13
+      ],
+      "solder_face_pad": [
+        4,
+        13
+      ],
+      "net": "MODE",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R5.2": {
+      "pad": [
+        23,
+        13
+      ],
+      "solder_face_pad": [
+        8,
+        13
+      ],
+      "net": "MODE_SW",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R6.1": {
+      "pad": [
+        27,
+        18
+      ],
+      "solder_face_pad": [
+        4,
+        18
+      ],
+      "net": "SPARE",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R6.2": {
+      "pad": [
+        23,
+        18
+      ],
+      "solder_face_pad": [
+        8,
+        18
+      ],
+      "net": "SPARE_SW",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R7.1": {
+      "pad": [
+        8,
+        18
+      ],
+      "solder_face_pad": [
+        23,
+        18
+      ],
+      "net": "BRAKE_BIAS",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R7.2": {
+      "pad": [
+        12,
+        18
+      ],
+      "solder_face_pad": [
+        19,
+        18
+      ],
+      "net": "BRAKE_SW",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R8.1": {
+      "pad": [
+        8,
+        13
+      ],
+      "solder_face_pad": [
+        23,
+        13
+      ],
+      "net": "OIL_BIAS",
+      "connection_form": "component_lead",
+      "fitted": false
+    },
+    "R8.2": {
+      "pad": [
+        12,
+        13
+      ],
+      "solder_face_pad": [
+        19,
+        13
+      ],
+      "net": "OIL",
+      "connection_form": "component_lead",
+      "fitted": false
+    },
+    "R9.1": {
+      "pad": [
+        28,
+        2
+      ],
+      "solder_face_pad": [
+        3,
+        2
+      ],
+      "net": "3V3",
+      "connection_form": "component_lead",
+      "fitted": "conditional"
+    },
+    "R9.2": {
+      "pad": [
+        28,
+        6
+      ],
+      "solder_face_pad": [
+        3,
+        6
+      ],
+      "net": "SDA",
+      "connection_form": "component_lead",
+      "fitted": "conditional"
+    },
+    "R10.1": {
+      "pad": [
+        30,
+        2
+      ],
+      "solder_face_pad": [
+        1,
+        2
+      ],
+      "net": "3V3",
+      "connection_form": "component_lead",
+      "fitted": "conditional"
+    },
+    "R10.2": {
+      "pad": [
+        30,
+        6
+      ],
+      "solder_face_pad": [
+        1,
+        6
+      ],
+      "net": "SCL",
+      "connection_form": "component_lead",
+      "fitted": "conditional"
+    },
+    "R11.1": {
+      "pad": [
+        18,
+        8
+      ],
+      "solder_face_pad": [
+        13,
+        8
+      ],
+      "net": "ADC0",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R11.2": {
+      "pad": [
+        22,
+        8
+      ],
+      "solder_face_pad": [
+        9,
+        8
+      ],
+      "net": "GND",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "C2.1": {
+      "pad": [
+        20,
+        10
+      ],
+      "solder_face_pad": [
+        11,
+        10
+      ],
+      "net": "ADC0",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "C2.2": {
+      "pad": [
+        22,
+        10
+      ],
+      "solder_face_pad": [
+        9,
+        10
+      ],
+      "net": "GND",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R12.1": {
+      "pad": [
+        18,
+        13
+      ],
+      "solder_face_pad": [
+        13,
+        13
+      ],
+      "net": "ADC1",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R12.2": {
+      "pad": [
+        22,
+        13
+      ],
+      "solder_face_pad": [
+        9,
+        13
+      ],
+      "net": "GND",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "C3.1": {
+      "pad": [
+        20,
+        15
+      ],
+      "solder_face_pad": [
+        11,
+        15
+      ],
+      "net": "ADC1",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "C3.2": {
+      "pad": [
+        22,
+        15
+      ],
+      "solder_face_pad": [
+        9,
+        15
+      ],
+      "net": "GND",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R13.1": {
+      "pad": [
+        18,
+        18
+      ],
+      "solder_face_pad": [
+        13,
+        18
+      ],
+      "net": "ADC2",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R13.2": {
+      "pad": [
+        22,
+        18
+      ],
+      "solder_face_pad": [
+        9,
+        18
+      ],
+      "net": "GND",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "C4.1": {
+      "pad": [
+        20,
+        20
+      ],
+      "solder_face_pad": [
+        11,
+        20
+      ],
+      "net": "ADC2",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "C4.2": {
+      "pad": [
+        22,
+        20
+      ],
+      "solder_face_pad": [
+        9,
+        20
+      ],
+      "net": "GND",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R14.1": {
+      "pad": [
+        18,
+        2
+      ],
+      "solder_face_pad": [
+        13,
+        2
+      ],
+      "net": "3V3",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R14.2": {
+      "pad": [
+        18,
+        6
+      ],
+      "solder_face_pad": [
+        13,
+        6
+      ],
+      "net": "GND",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R15.1": {
+      "pad": [
+        26,
+        22
+      ],
+      "solder_face_pad": [
+        5,
+        22
+      ],
+      "net": "BRAKE_RETURN",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "R15.2": {
+      "pad": [
+        22,
+        22
+      ],
+      "solder_face_pad": [
+        9,
+        22
+      ],
+      "net": "GND",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "C1.1": {
+      "pad": [
+        24,
+        2
+      ],
+      "solder_face_pad": [
+        7,
+        2
+      ],
+      "net": "3V3",
+      "connection_form": "component_lead",
+      "fitted": true
+    },
+    "C1.2": {
+      "pad": [
+        24,
+        4
+      ],
+      "solder_face_pad": [
+        7,
+        4
+      ],
+      "net": "GND",
+      "connection_form": "component_lead",
+      "fitted": true
+    }
+  },
+  "reserved_joins": {
+    "ADC0_JOIN": [
+      19,
+      9
+    ],
+    "ADC1_JOIN": [
+      19,
+      14
+    ],
+    "ADC2_JOIN": [
+      19,
+      19
+    ],
+    "GND_T": [
+      22,
+      7
+    ],
+    "ADDR_JOIN": [
+      25,
+      6
+    ],
+    "V_CORNER": [
+      3,
+      2
+    ],
+    "V_TOP": [
+      10,
+      2
+    ],
+    "V_LEG": [
+      3,
+      14
+    ],
+    "V_TIP": [
+      29,
+      2
+    ]
+  },
+  "reserved_rail_pads": {
+    "V": [
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        3,
+        13
+      ],
+      [
+        3,
+        14
+      ],
+      [
+        3,
+        15
+      ],
+      [
+        3,
+        16
+      ],
+      [
+        3,
+        17
+      ],
+      [
+        3,
+        18
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        16,
+        2
+      ],
+      [
+        17,
+        2
+      ],
+      [
+        18,
+        2
+      ],
+      [
+        19,
+        2
+      ],
+      [
+        20,
+        2
+      ],
+      [
+        21,
+        2
+      ],
+      [
+        22,
+        2
+      ],
+      [
+        23,
+        2
+      ],
+      [
+        24,
+        2
+      ],
+      [
+        25,
+        2
+      ],
+      [
+        26,
+        2
+      ],
+      [
+        27,
+        2
+      ],
+      [
+        28,
+        2
+      ],
+      [
+        29,
+        2
+      ],
+      [
+        30,
+        2
+      ]
+    ],
+    "G1": [
+      [
+        22,
+        7
+      ],
+      [
+        22,
+        8
+      ],
+      [
+        22,
+        9
+      ],
+      [
+        22,
+        10
+      ],
+      [
+        22,
+        11
+      ],
+      [
+        22,
+        12
+      ],
+      [
+        22,
+        13
+      ],
+      [
+        22,
+        14
+      ],
+      [
+        22,
+        15
+      ],
+      [
+        22,
+        16
+      ],
+      [
+        22,
+        17
+      ],
+      [
+        22,
+        18
+      ],
+      [
+        22,
+        19
+      ],
+      [
+        22,
+        20
+      ],
+      [
+        22,
+        21
+      ],
+      [
+        22,
+        22
+      ]
+    ],
+    "G2": [
+      [
+        18,
+        6
+      ],
+      [
+        19,
+        6
+      ],
+      [
+        20,
+        6
+      ],
+      [
+        20,
+        7
+      ],
+      [
+        21,
+        7
+      ],
+      [
+        22,
+        7
+      ],
+      [
+        23,
+        7
+      ],
+      [
+        24,
+        3
+      ],
+      [
+        24,
+        4
+      ],
+      [
+        24,
+        5
+      ],
+      [
+        24,
+        6
+      ],
+      [
+        24,
+        7
+      ],
+      [
+        25,
+        3
+      ],
+      [
+        25,
+        6
+      ],
+      [
+        25,
+        7
+      ],
+      [
+        26,
+        3
+      ]
+    ]
+  },
+  "boxes": {
+    "P1.3V3": [
+      26.753937007874015,
+      1.7539370078740157,
+      27.246062992125985,
+      2.2460629921259843
+    ],
+    "P1.GND": [
+      19.753937007874015,
+      5.753937007874016,
+      20.246062992125985,
+      6.246062992125984
+    ],
+    "P1.SDA": [
+      26.753937007874015,
+      4.753937007874016,
+      27.246062992125985,
+      5.246062992125984
+    ],
+    "P1.SCL": [
+      26.753937007874015,
+      3.7539370078740157,
+      27.246062992125985,
+      4.246062992125984
+    ],
+    "P1.MODE": [
+      27.753937007874015,
+      12.753937007874015,
+      28.246062992125985,
+      13.246062992125985
+    ],
+    "P1.SPARE": [
+      27.753937007874015,
+      17.753937007874015,
+      28.246062992125985,
+      18.246062992125985
+    ],
+    "U1": [
+      25.409448818897637,
+      1.4,
+      26.590551181102363,
+      11.6
+    ],
+    "J2": [
+      11.5,
+      6.350393700787402,
+      13.5,
+      7.649606299212598
+    ],
+    "J3": [
+      11.5,
+      11.350393700787402,
+      13.5,
+      12.649606299212598
+    ],
+    "J4": [
+      11.5,
+      16.3503937007874,
+      13.5,
+      17.6496062992126
+    ],
+    "J11": [
+      21.5,
+      11.350393700787402,
+      23.5,
+      12.649606299212598
+    ],
+    "J12": [
+      21.5,
+      16.3503937007874,
+      23.5,
+      17.6496062992126
+    ],
+    "D1": [
+      4.163385826771654,
+      7.606299212598425,
+      5.836614173228346,
+      8.393700787401574
+    ],
+    "D2": [
+      4.163385826771654,
+      17.606299212598426,
+      5.836614173228346,
+      18.393700787401574
+    ],
+    "D3": [
+      4.163385826771654,
+      12.606299212598426,
+      5.836614173228346,
+      13.393700787401574
+    ],
+    "R1": [
+      8.720472440944881,
+      7.409448818897638,
+      11.279527559055119,
+      8.590551181102363
+    ],
+    "R2": [
+      13.720472440944881,
+      7.409448818897638,
+      16.27952755905512,
+      8.590551181102363
+    ],
+    "R3": [
+      13.720472440944881,
+      12.409448818897637,
+      16.27952755905512,
+      13.590551181102363
+    ],
+    "R4": [
+      13.720472440944881,
+      17.409448818897637,
+      16.27952755905512,
+      18.590551181102363
+    ],
+    "R5": [
+      23.72047244094488,
+      12.409448818897637,
+      26.27952755905512,
+      13.590551181102363
+    ],
+    "R6": [
+      23.72047244094488,
+      17.409448818897637,
+      26.27952755905512,
+      18.590551181102363
+    ],
+    "R7": [
+      8.720472440944881,
+      17.409448818897637,
+      11.279527559055119,
+      18.590551181102363
+    ],
+    "R8": [
+      8.720472440944881,
+      12.409448818897637,
+      11.279527559055119,
+      13.590551181102363
+    ],
+    "R9": [
+      27.409448818897637,
+      2.720472440944882,
+      28.590551181102363,
+      5.2795275590551185
+    ],
+    "R10": [
+      29.409448818897637,
+      2.720472440944882,
+      30.590551181102363,
+      5.2795275590551185
+    ],
+    "R11": [
+      18.72047244094488,
+      7.409448818897638,
+      21.27952755905512,
+      8.590551181102363
+    ],
+    "R12": [
+      18.72047244094488,
+      12.409448818897637,
+      21.27952755905512,
+      13.590551181102363
+    ],
+    "R13": [
+      18.72047244094488,
+      17.409448818897637,
+      21.27952755905512,
+      18.590551181102363
+    ],
+    "R14": [
+      17.409448818897637,
+      2.720472440944882,
+      18.590551181102363,
+      5.2795275590551185
+    ],
+    "R15": [
+      22.72047244094488,
+      21.409448818897637,
+      25.27952755905512,
+      22.590551181102363
+    ],
+    "C1": [
+      23.212598425196852,
+      1.8188976377952757,
+      24.787401574803148,
+      4.181102362204724
+    ],
+    "C2": [
+      19.818897637795274,
+      9.21259842519685,
+      22.181102362204726,
+      10.78740157480315
+    ],
+    "C3": [
+      19.818897637795274,
+      14.21259842519685,
+      22.181102362204726,
+      15.78740157480315
+    ],
+    "C4": [
+      19.818897637795274,
+      19.212598425196852,
+      22.181102362204726,
+      20.787401574803148
+    ]
+  },
+  "adc_module": {
+    "physical_fit_verified": false,
+    "mounting": "Preserve user-soldered female socket; actual module and nearby pigtail clearance not modeled."
+  },
+  "top_leads": {
+    "D1.A": [
+      2.872047244094488,
+      7.872047244094488,
+      4.291338582677166,
+      8.127952755905511
+    ],
+    "D1.K": [
+      5.708661417322834,
+      7.872047244094488,
+      7.127952755905512,
+      8.127952755905511
+    ],
+    "D2.A": [
+      2.872047244094488,
+      17.87204724409449,
+      4.291338582677166,
+      18.12795275590551
+    ],
+    "D2.K": [
+      5.708661417322834,
+      17.87204724409449,
+      7.127952755905512,
+      18.12795275590551
+    ],
+    "D3.A": [
+      2.872047244094488,
+      12.872047244094489,
+      4.291338582677166,
+      13.127952755905511
+    ],
+    "D3.K": [
+      5.708661417322834,
+      12.872047244094489,
+      7.127952755905512,
+      13.127952755905511
+    ],
+    "R1.1": [
+      7.872047244094488,
+      7.872047244094488,
+      8.848425196850393,
+      8.127952755905511
+    ],
+    "R1.2": [
+      11.151574803149607,
+      7.872047244094488,
+      12.127952755905511,
+      8.127952755905511
+    ],
+    "R2.1": [
+      12.872047244094489,
+      7.872047244094488,
+      13.848425196850393,
+      8.127952755905511
+    ],
+    "R2.2": [
+      16.151574803149607,
+      7.872047244094488,
+      17.12795275590551,
+      8.127952755905511
+    ],
+    "R3.1": [
+      12.872047244094489,
+      12.872047244094489,
+      13.848425196850393,
+      13.127952755905511
+    ],
+    "R3.2": [
+      16.151574803149607,
+      12.872047244094489,
+      17.12795275590551,
+      13.127952755905511
+    ],
+    "R4.1": [
+      12.872047244094489,
+      17.87204724409449,
+      13.848425196850393,
+      18.12795275590551
+    ],
+    "R4.2": [
+      16.151574803149607,
+      17.87204724409449,
+      17.12795275590551,
+      18.12795275590551
+    ],
+    "R5.1": [
+      26.151574803149607,
+      12.872047244094489,
+      27.12795275590551,
+      13.127952755905511
+    ],
+    "R5.2": [
+      22.87204724409449,
+      12.872047244094489,
+      23.848425196850393,
+      13.127952755905511
+    ],
+    "R6.1": [
+      26.151574803149607,
+      17.87204724409449,
+      27.12795275590551,
+      18.12795275590551
+    ],
+    "R6.2": [
+      22.87204724409449,
+      17.87204724409449,
+      23.848425196850393,
+      18.12795275590551
+    ],
+    "R7.1": [
+      7.872047244094488,
+      17.87204724409449,
+      8.848425196850393,
+      18.12795275590551
+    ],
+    "R7.2": [
+      11.151574803149607,
+      17.87204724409449,
+      12.127952755905511,
+      18.12795275590551
+    ],
+    "R8.1": [
+      7.872047244094488,
+      12.872047244094489,
+      8.848425196850393,
+      13.127952755905511
+    ],
+    "R8.2": [
+      11.151574803149607,
+      12.872047244094489,
+      12.127952755905511,
+      13.127952755905511
+    ],
+    "R9.1": [
+      27.87204724409449,
+      1.8720472440944882,
+      28.12795275590551,
+      2.8484251968503935
+    ],
+    "R9.2": [
+      27.87204724409449,
+      5.1515748031496065,
+      28.12795275590551,
+      6.127952755905512
+    ],
+    "R10.1": [
+      29.87204724409449,
+      1.8720472440944882,
+      30.12795275590551,
+      2.8484251968503935
+    ],
+    "R10.2": [
+      29.87204724409449,
+      5.1515748031496065,
+      30.12795275590551,
+      6.127952755905512
+    ],
+    "R11.1": [
+      17.87204724409449,
+      7.872047244094488,
+      18.848425196850393,
+      8.127952755905511
+    ],
+    "R11.2": [
+      21.151574803149607,
+      7.872047244094488,
+      22.12795275590551,
+      8.127952755905511
+    ],
+    "R12.1": [
+      17.87204724409449,
+      12.872047244094489,
+      18.848425196850393,
+      13.127952755905511
+    ],
+    "R12.2": [
+      21.151574803149607,
+      12.872047244094489,
+      22.12795275590551,
+      13.127952755905511
+    ],
+    "R13.1": [
+      17.87204724409449,
+      17.87204724409449,
+      18.848425196850393,
+      18.12795275590551
+    ],
+    "R13.2": [
+      21.151574803149607,
+      17.87204724409449,
+      22.12795275590551,
+      18.12795275590551
+    ],
+    "R14.1": [
+      17.87204724409449,
+      1.8720472440944882,
+      18.12795275590551,
+      2.8484251968503935
+    ],
+    "R14.2": [
+      17.87204724409449,
+      5.1515748031496065,
+      18.12795275590551,
+      6.127952755905512
+    ],
+    "R15.1": [
+      25.151574803149607,
+      21.87204724409449,
+      26.12795275590551,
+      22.12795275590551
+    ],
+    "R15.2": [
+      21.87204724409449,
+      21.87204724409449,
+      22.848425196850393,
+      22.12795275590551
+    ]
+  },
+  "routes": [
+    {
+      "id": "V",
+      "type": "rail",
+      "net": "3V3",
+      "polyline": [
+        [
+          3,
+          18
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          30,
+          2
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "D2.A",
+          "pad": [
+            3,
+            18
+          ]
+        },
+        {
+          "terminal": "V_LEG",
+          "pad": [
+            3,
+            14
+          ]
+        },
+        {
+          "terminal": "D3.A",
+          "pad": [
+            3,
+            13
+          ]
+        },
+        {
+          "terminal": "D1.A",
+          "pad": [
+            3,
+            8
+          ]
+        },
+        {
+          "terminal": "V_CORNER",
+          "pad": [
+            3,
+            2
+          ]
+        },
+        {
+          "terminal": "V_TOP",
+          "pad": [
+            10,
+            2
+          ]
+        },
+        {
+          "terminal": "R14.1",
+          "pad": [
+            18,
+            2
+          ]
+        },
+        {
+          "terminal": "C1.1",
+          "pad": [
+            24,
+            2
+          ]
+        },
+        {
+          "terminal": "U1.VDD",
+          "pad": [
+            26,
+            2
+          ]
+        },
+        {
+          "terminal": "P1.3V3",
+          "pad": [
+            27,
+            2
+          ]
+        },
+        {
+          "terminal": "R9.1",
+          "pad": [
+            28,
+            2
+          ]
+        },
+        {
+          "terminal": "V_TIP",
+          "pad": [
+            29,
+            2
+          ]
+        },
+        {
+          "terminal": "R10.1",
+          "pad": [
+            30,
+            2
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": null
+    },
+    {
+      "id": "G1",
+      "type": "rail",
+      "net": "GND",
+      "polyline": [
+        [
+          22,
+          7
+        ],
+        [
+          22,
+          22
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "GND_T",
+          "pad": [
+            22,
+            7
+          ]
+        },
+        {
+          "terminal": "R11.2",
+          "pad": [
+            22,
+            8
+          ]
+        },
+        {
+          "terminal": "C2.2",
+          "pad": [
+            22,
+            10
+          ]
+        },
+        {
+          "terminal": "J11.2",
+          "pad": [
+            22,
+            12
+          ]
+        },
+        {
+          "terminal": "R12.2",
+          "pad": [
+            22,
+            13
+          ]
+        },
+        {
+          "terminal": "C3.2",
+          "pad": [
+            22,
+            15
+          ]
+        },
+        {
+          "terminal": "J12.2",
+          "pad": [
+            22,
+            17
+          ]
+        },
+        {
+          "terminal": "R13.2",
+          "pad": [
+            22,
+            18
+          ]
+        },
+        {
+          "terminal": "C4.2",
+          "pad": [
+            22,
+            20
+          ]
+        },
+        {
+          "terminal": "R15.2",
+          "pad": [
+            22,
+            22
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": null
+    },
+    {
+      "id": "G2",
+      "type": "rail",
+      "net": "GND",
+      "polyline": [
+        [
+          18,
+          6
+        ],
+        [
+          20,
+          6
+        ],
+        [
+          20,
+          7
+        ],
+        [
+          25,
+          7
+        ],
+        [
+          25,
+          6
+        ],
+        [
+          24,
+          6
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          26,
+          3
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "R14.2",
+          "pad": [
+            18,
+            6
+          ]
+        },
+        {
+          "terminal": "P1.GND",
+          "pad": [
+            20,
+            6
+          ]
+        },
+        {
+          "terminal": "GND_T",
+          "pad": [
+            22,
+            7
+          ]
+        },
+        {
+          "terminal": "ADDR_JOIN",
+          "pad": [
+            25,
+            6
+          ]
+        },
+        {
+          "terminal": "C1.2",
+          "pad": [
+            24,
+            4
+          ]
+        },
+        {
+          "terminal": "U1.GND",
+          "pad": [
+            26,
+            3
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": null
+    },
+    {
+      "id": "B01",
+      "type": "lead_bridge",
+      "net": "FUEL_BIAS",
+      "polyline": [
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "D1.K",
+          "pad": [
+            7,
+            8
+          ]
+        },
+        {
+          "terminal": "R1.1",
+          "pad": [
+            8,
+            8
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "D1.K"
+    },
+    {
+      "id": "B02",
+      "type": "lead_bridge",
+      "net": "FUEL",
+      "polyline": [
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          8
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "R1.2",
+          "pad": [
+            12,
+            8
+          ]
+        },
+        {
+          "terminal": "R2.1",
+          "pad": [
+            13,
+            8
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "R2.1"
+    },
+    {
+      "id": "B03",
+      "type": "lead_bridge",
+      "net": "FUEL",
+      "polyline": [
+        [
+          12,
+          7
+        ],
+        [
+          12,
+          8
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "J2.1",
+          "pad": [
+            12,
+            7
+          ]
+        },
+        {
+          "terminal": "R1.2",
+          "pad": [
+            12,
+            8
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "R1.2"
+    },
+    {
+      "id": "B04",
+      "type": "lead_bridge",
+      "net": "ADC0",
+      "polyline": [
+        [
+          17,
+          8
+        ],
+        [
+          18,
+          8
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "R2.2",
+          "pad": [
+            17,
+            8
+          ]
+        },
+        {
+          "terminal": "R11.1",
+          "pad": [
+            18,
+            8
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "R2.2"
+    },
+    {
+      "id": "B05",
+      "type": "lead_bridge",
+      "net": "ADC0",
+      "polyline": [
+        [
+          18,
+          8
+        ],
+        [
+          19,
+          9
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "R11.1",
+          "pad": [
+            18,
+            8
+          ]
+        },
+        {
+          "terminal": "ADC0_JOIN",
+          "pad": [
+            19,
+            9
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "R11.1"
+    },
+    {
+      "id": "B06",
+      "type": "lead_bridge",
+      "net": "ADC0",
+      "polyline": [
+        [
+          20,
+          10
+        ],
+        [
+          19,
+          9
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "C2.1",
+          "pad": [
+            20,
+            10
+          ]
+        },
+        {
+          "terminal": "ADC0_JOIN",
+          "pad": [
+            19,
+            9
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "C2.1"
+    },
+    {
+      "id": "B07",
+      "type": "lead_bridge",
+      "net": "OIL_BIAS",
+      "polyline": [
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          13
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "D3.K",
+          "pad": [
+            7,
+            13
+          ]
+        },
+        {
+          "terminal": "R8.1",
+          "pad": [
+            8,
+            13
+          ]
+        }
+      ],
+      "fit": "oil_bias",
+      "tail": "D3.K"
+    },
+    {
+      "id": "B08",
+      "type": "lead_bridge",
+      "net": "OIL",
+      "polyline": [
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "R8.2",
+          "pad": [
+            12,
+            13
+          ]
+        },
+        {
+          "terminal": "R3.1",
+          "pad": [
+            13,
+            13
+          ]
+        }
+      ],
+      "fit": "oil_bias",
+      "tail": "R8.2"
+    },
+    {
+      "id": "B09",
+      "type": "lead_bridge",
+      "net": "OIL",
+      "polyline": [
+        [
+          13,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "J3.1",
+          "pad": [
+            13,
+            12
+          ]
+        },
+        {
+          "terminal": "R3.1",
+          "pad": [
+            13,
+            13
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "R3.1"
+    },
+    {
+      "id": "B10",
+      "type": "lead_bridge",
+      "net": "ADC1",
+      "polyline": [
+        [
+          17,
+          13
+        ],
+        [
+          18,
+          13
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "R3.2",
+          "pad": [
+            17,
+            13
+          ]
+        },
+        {
+          "terminal": "R12.1",
+          "pad": [
+            18,
+            13
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "R3.2"
+    },
+    {
+      "id": "B11",
+      "type": "lead_bridge",
+      "net": "ADC1",
+      "polyline": [
+        [
+          18,
+          13
+        ],
+        [
+          19,
+          14
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "R12.1",
+          "pad": [
+            18,
+            13
+          ]
+        },
+        {
+          "terminal": "ADC1_JOIN",
+          "pad": [
+            19,
+            14
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "R12.1"
+    },
+    {
+      "id": "B12",
+      "type": "lead_bridge",
+      "net": "ADC1",
+      "polyline": [
+        [
+          20,
+          15
+        ],
+        [
+          19,
+          14
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "C3.1",
+          "pad": [
+            20,
+            15
+          ]
+        },
+        {
+          "terminal": "ADC1_JOIN",
+          "pad": [
+            19,
+            14
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "C3.1"
+    },
+    {
+      "id": "B13",
+      "type": "lead_bridge",
+      "net": "BRAKE_BIAS",
+      "polyline": [
+        [
+          7,
+          18
+        ],
+        [
+          8,
+          18
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "D2.K",
+          "pad": [
+            7,
+            18
+          ]
+        },
+        {
+          "terminal": "R7.1",
+          "pad": [
+            8,
+            18
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "D2.K"
+    },
+    {
+      "id": "B14",
+      "type": "lead_bridge",
+      "net": "BRAKE_SW",
+      "polyline": [
+        [
+          12,
+          18
+        ],
+        [
+          13,
+          18
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "R7.2",
+          "pad": [
+            12,
+            18
+          ]
+        },
+        {
+          "terminal": "R4.1",
+          "pad": [
+            13,
+            18
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "R4.1"
+    },
+    {
+      "id": "B15",
+      "type": "lead_bridge",
+      "net": "BRAKE_SW",
+      "polyline": [
+        [
+          12,
+          17
+        ],
+        [
+          12,
+          18
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "J4.1",
+          "pad": [
+            12,
+            17
+          ]
+        },
+        {
+          "terminal": "R7.2",
+          "pad": [
+            12,
+            18
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "R7.2"
+    },
+    {
+      "id": "B16",
+      "type": "lead_bridge",
+      "net": "ADC2",
+      "polyline": [
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          18
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "R4.2",
+          "pad": [
+            17,
+            18
+          ]
+        },
+        {
+          "terminal": "R13.1",
+          "pad": [
+            18,
+            18
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "R4.2"
+    },
+    {
+      "id": "B17",
+      "type": "lead_bridge",
+      "net": "ADC2",
+      "polyline": [
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "R13.1",
+          "pad": [
+            18,
+            18
+          ]
+        },
+        {
+          "terminal": "ADC2_JOIN",
+          "pad": [
+            19,
+            19
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "R13.1"
+    },
+    {
+      "id": "B18",
+      "type": "lead_bridge",
+      "net": "ADC2",
+      "polyline": [
+        [
+          20,
+          20
+        ],
+        [
+          19,
+          19
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "C4.1",
+          "pad": [
+            20,
+            20
+          ]
+        },
+        {
+          "terminal": "ADC2_JOIN",
+          "pad": [
+            19,
+            19
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "C4.1"
+    },
+    {
+      "id": "B19",
+      "type": "lead_bridge",
+      "net": "MODE_SW",
+      "polyline": [
+        [
+          23,
+          12
+        ],
+        [
+          23,
+          13
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "J11.1",
+          "pad": [
+            23,
+            12
+          ]
+        },
+        {
+          "terminal": "R5.2",
+          "pad": [
+            23,
+            13
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "R5.2"
+    },
+    {
+      "id": "B20",
+      "type": "lead_bridge",
+      "net": "MODE",
+      "polyline": [
+        [
+          27,
+          13
+        ],
+        [
+          28,
+          13
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "R5.1",
+          "pad": [
+            27,
+            13
+          ]
+        },
+        {
+          "terminal": "P1.MODE",
+          "pad": [
+            28,
+            13
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "R5.1"
+    },
+    {
+      "id": "B21",
+      "type": "lead_bridge",
+      "net": "SPARE_SW",
+      "polyline": [
+        [
+          23,
+          17
+        ],
+        [
+          23,
+          18
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "J12.1",
+          "pad": [
+            23,
+            17
+          ]
+        },
+        {
+          "terminal": "R6.2",
+          "pad": [
+            23,
+            18
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "R6.2"
+    },
+    {
+      "id": "B22",
+      "type": "lead_bridge",
+      "net": "SPARE",
+      "polyline": [
+        [
+          27,
+          18
+        ],
+        [
+          28,
+          18
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "R6.1",
+          "pad": [
+            27,
+            18
+          ]
+        },
+        {
+          "terminal": "P1.SPARE",
+          "pad": [
+            28,
+            18
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": "R6.1"
+    },
+    {
+      "id": "B23",
+      "type": "lead_bridge",
+      "net": "GND",
+      "polyline": [
+        [
+          26,
+          6
+        ],
+        [
+          25,
+          6
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "U1.ADDR",
+          "pad": [
+            26,
+            6
+          ]
+        },
+        {
+          "terminal": "ADDR_JOIN",
+          "pad": [
+            25,
+            6
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": null
+    },
+    {
+      "id": "B24",
+      "type": "lead_bridge",
+      "net": "SDA",
+      "polyline": [
+        [
+          26,
+          5
+        ],
+        [
+          27,
+          5
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "U1.SDA",
+          "pad": [
+            26,
+            5
+          ]
+        },
+        {
+          "terminal": "P1.SDA",
+          "pad": [
+            27,
+            5
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": null
+    },
+    {
+      "id": "B25",
+      "type": "lead_bridge",
+      "net": "SCL",
+      "polyline": [
+        [
+          26,
+          4
+        ],
+        [
+          27,
+          4
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "U1.SCL",
+          "pad": [
+            26,
+            4
+          ]
+        },
+        {
+          "terminal": "P1.SCL",
+          "pad": [
+            27,
+            4
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": null
+    },
+    {
+      "id": "B26",
+      "type": "lead_bridge",
+      "net": "SDA",
+      "polyline": [
+        [
+          28,
+          6
+        ],
+        [
+          27,
+          5
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "R9.2",
+          "pad": [
+            28,
+            6
+          ]
+        },
+        {
+          "terminal": "P1.SDA",
+          "pad": [
+            27,
+            5
+          ]
+        }
+      ],
+      "fit": "R9",
+      "tail": "R9.2"
+    },
+    {
+      "id": "W1",
+      "type": "insulated",
+      "net": "ADC0",
+      "polyline": [
+        [
+          19,
+          9
+        ],
+        [
+          22,
+          9
+        ],
+        [
+          23.4,
+          8
+        ],
+        [
+          26,
+          8
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "ADC0_JOIN",
+          "pad": [
+            19,
+            9
+          ]
+        },
+        {
+          "terminal": "U1.A0",
+          "pad": [
+            26,
+            8
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": null
+    },
+    {
+      "id": "W2",
+      "type": "insulated",
+      "net": "ADC1",
+      "polyline": [
+        [
+          19,
+          14
+        ],
+        [
+          23.9,
+          14
+        ],
+        [
+          23.9,
+          9.85
+        ],
+        [
+          25.15,
+          9
+        ],
+        [
+          26,
+          9
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "ADC1_JOIN",
+          "pad": [
+            19,
+            14
+          ]
+        },
+        {
+          "terminal": "U1.A1",
+          "pad": [
+            26,
+            9
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": null
+    },
+    {
+      "id": "W3",
+      "type": "insulated",
+      "net": "ADC2",
+      "polyline": [
+        [
+          19,
+          19
+        ],
+        [
+          24.65,
+          19
+        ],
+        [
+          24.65,
+          10.55
+        ],
+        [
+          26,
+          10
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "ADC2_JOIN",
+          "pad": [
+            19,
+            19
+          ]
+        },
+        {
+          "terminal": "U1.A2",
+          "pad": [
+            26,
+            10
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": null
+    },
+    {
+      "id": "W4",
+      "type": "insulated",
+      "net": "BRAKE_RETURN",
+      "polyline": [
+        [
+          13,
+          17
+        ],
+        [
+          14,
+          16.1
+        ],
+        [
+          23.5,
+          16.1
+        ],
+        [
+          25.5,
+          18.5
+        ],
+        [
+          26,
+          22
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "J4.2",
+          "pad": [
+            13,
+            17
+          ]
+        },
+        {
+          "terminal": "R15.1",
+          "pad": [
+            26,
+            22
+          ]
+        }
+      ],
+      "fit": "base",
+      "tail": null
+    },
+    {
+      "id": "W5",
+      "type": "insulated",
+      "net": "SCL",
+      "polyline": [
+        [
+          27,
+          4
+        ],
+        [
+          29.2,
+          4.35
+        ],
+        [
+          29.35,
+          5.2
+        ],
+        [
+          30,
+          6
+        ]
+      ],
+      "solder_points": [
+        {
+          "terminal": "P1.SCL",
+          "pad": [
+            27,
+            4
+          ]
+        },
+        {
+          "terminal": "R10.2",
+          "pad": [
+            30,
+            6
+          ]
+        }
+      ],
+      "fit": "R10",
+      "tail": null
+    }
+  ],
+  "host_connection": {
+    "revision": "PAD-H4-1",
+    "P1.3V3": {
+      "source": "labelled 3V3 OUTPUT solder pad",
+      "kind": "solder_pad"
+    },
+    "P1.GND": {
+      "connector": "H4",
+      "pin": 3,
+      "signal": "GND"
+    },
+    "P1.SDA": {
+      "connector": "H4",
+      "pin": 25,
+      "signal": "GPIO15"
+    },
+    "P1.SCL": {
+      "connector": "H4",
+      "pin": 26,
+      "signal": "GPIO16"
+    },
+    "P1.MODE": {
+      "connector": "H4",
+      "pin": 21,
+      "signal": "GPIO19"
+    },
+    "P1.SPARE": {
+      "connector": "H4",
+      "pin": 20,
+      "signal": "GPIO26"
+    },
+    "P1.NC": {
+      "source": "unconnected"
+    },
+    "not_used": [
+      "gen4-Breakout",
+      "4DFFC-150",
+      "user FFC connector"
+    ]
+  },
+  "limits": "Calculated positive 0..+16V field-signal envelope with intact ground; no negative-fault/load-dump qualification",
+  "protection_calculation": {
+    "field_positive_V": 16,
+    "brake_carrier_return_A_max": 0.007424142662325398,
+    "R15_W_max": 0.11878628259720637,
+    "bleed_W_at_3_465V_125C_corner": 0.0371399696816574,
+    "resistor_reference_temperature_C": 20,
+    "divider_1pct_ADC_V_max": 0.24115803611401285,
+    "settled_off_rail_V_max": 0.211595,
+    "bleed_W_at_3_465V_initial_tolerance": 0.03675,
+    "ADC_V_max_with_100ppm_at_minus20_to70C": 0.24354484250967792,
+    "off_rail_V_max_with_100ppm_at_minus20_to70C": 0.21346909560301508,
+    "ADC_V_max_with_resistor_body_to125C": 0.24619734121260672,
+    "off_rail_V_max_with_resistor_body_to125C": 0.21554955841460333,
+    "scope": "ADC/bias branches plus R15-limited carrier brake return. Fuel return remains in vehicle, not carrier. External vehicle fault currents and transient qualification excluded."
+  },
+  "external_ground_plan": {
+    "revision": "SG2",
+    "required_supply": "regulated non-isolated vehicle 12V-to-5V USB-C; input negative and USB electrical GND common",
+    "connections": [
+      [
+        "VEHICLE_GROUND",
+        "SENDER_EXISTING_GROUND"
+      ],
+      [
+        "VEHICLE_GROUND",
+        "USB_SUPPLY_INPUT_NEG"
+      ],
+      [
+        "USB_SUPPLY_INPUT_NEG",
+        "USB_SUPPLY_OUTPUT_GND"
+      ],
+      [
+        "USB_SUPPLY_OUTPUT_GND",
+        "P4_USB_ELECTRICAL_GND"
+      ],
+      [
+        "P4_USB_ELECTRICAL_GND",
+        "P4_GND"
+      ],
+      [
+        "P4_GND",
+        "H4_PIN3_GND"
+      ],
+      [
+        "H4_PIN3_GND",
+        "P1.GND"
+      ],
+      [
+        "P1.GND",
+        "CARRIER_GND_BUS"
+      ],
+      [
+        "CARRIER_GND_BUS",
+        "U1.GND"
+      ]
+    ],
+    "no_added_connection": [
+      "J2.2",
+      "J3.2"
+    ],
+    "heavy_load_returns": "existing separate vehicle power-ground paths; never carrier, sensor-interface or USB wiring",
+    "status": "specified installation, not evidence actual supply installed or measured"
+  },
+  "checks": {
+    "populations": [
+      {
+        "oil_bias": false,
+        "R9": false,
+        "R10": false,
+        "rail": 3,
+        "lead_bridge": 23,
+        "insulated": 4
+      },
+      {
+        "oil_bias": false,
+        "R9": false,
+        "R10": true,
+        "rail": 3,
+        "lead_bridge": 23,
+        "insulated": 5
+      },
+      {
+        "oil_bias": false,
+        "R9": true,
+        "R10": false,
+        "rail": 3,
+        "lead_bridge": 24,
+        "insulated": 4
+      },
+      {
+        "oil_bias": false,
+        "R9": true,
+        "R10": true,
+        "rail": 3,
+        "lead_bridge": 24,
+        "insulated": 5
+      },
+      {
+        "oil_bias": true,
+        "R9": false,
+        "R10": false,
+        "rail": 3,
+        "lead_bridge": 25,
+        "insulated": 4
+      },
+      {
+        "oil_bias": true,
+        "R9": false,
+        "R10": true,
+        "rail": 3,
+        "lead_bridge": 25,
+        "insulated": 5
+      },
+      {
+        "oil_bias": true,
+        "R9": true,
+        "R10": false,
+        "rail": 3,
+        "lead_bridge": 26,
+        "insulated": 4
+      },
+      {
+        "oil_bias": true,
+        "R9": true,
+        "R10": true,
+        "rail": 3,
+        "lead_bridge": 26,
+        "insulated": 5
+      }
+    ],
+    "geometry": {
+      "minimum_component_to_board_edge_gap_mm": 1.67,
+      "minimum_body_to_body_gap_mm": 0.415,
+      "minimum_top_lead_clearance_mm": 0.565,
+      "minimum_bare_to_adjacent_pad_copper_gap_mm": 0.371,
+      "minimum_bare_to_noncontact_bare_gap_mm": 1.89,
+      "checked_with_pad_diameter_mm": 2.2,
+      "checked_with_bare_wire_diameter_mm": 0.65,
+      "checked_with_insulated_wire_outer_diameter_mm": 1.25,
+      "insulated_crossings": [
+        {
+          "routes": [
+            "G1",
+            "W1"
+          ],
+          "component_coordinates": [
+            22.0,
+            9.0
+          ]
+        },
+        {
+          "routes": [
+            "G1",
+            "W2"
+          ],
+          "component_coordinates": [
+            22.0,
+            14.0
+          ]
+        },
+        {
+          "routes": [
+            "G1",
+            "W3"
+          ],
+          "component_coordinates": [
+            22.0,
+            19.0
+          ]
+        },
+        {
+          "routes": [
+            "G1",
+            "W4"
+          ],
+          "component_coordinates": [
+            22.0,
+            16.1
+          ]
+        },
+        {
+          "routes": [
+            "W3",
+            "W4"
+          ],
+          "component_coordinates": [
+            24.65,
+            17.48
+          ]
+        }
+      ]
+    },
+    "net_equivalence": "All fitted terminals match Rev D2 in all eight combinations",
+    "isolation": [
+      "J2.2",
+      "J3.2",
+      "P1.NC",
+      "U1.ALRT",
+      "U1.A3"
+    ],
+    "fit_validation": "One lead or pigtail per hole. Rails, tails and jumpers lap-solder underneath.",
+    "physical_validation": "Geometry and continuity modeled. Board has not been assembled or tested.",
+    "protection_calculation": {
+      "field_positive_V": 16,
+      "brake_carrier_return_A_max": 0.007424142662325398,
+      "R15_W_max": 0.11878628259720637,
+      "bleed_W_at_3_465V_125C_corner": 0.0371399696816574,
+      "resistor_reference_temperature_C": 20,
+      "divider_1pct_ADC_V_max": 0.24115803611401285,
+      "settled_off_rail_V_max": 0.211595,
+      "bleed_W_at_3_465V_initial_tolerance": 0.03675,
+      "ADC_V_max_with_100ppm_at_minus20_to70C": 0.24354484250967792,
+      "off_rail_V_max_with_100ppm_at_minus20_to70C": 0.21346909560301508,
+      "ADC_V_max_with_resistor_body_to125C": 0.24619734121260672,
+      "off_rail_V_max_with_resistor_body_to125C": 0.21554955841460333,
+      "scope": "ADC/bias branches plus R15-limited carrier brake return. Fuel return remains in vehicle, not carrier. External vehicle fault currents and transient qualification excluded."
+    },
+    "base_construction": {
+      "insulated_jumpers": 4,
+      "continuous_rails": 3,
+      "adjacent_joins": 23,
+      "component_tail_joins": 20,
+      "scrap_lead_joins": 3,
+      "external_display_leads": 6,
+      "external_ADC_leads": 0,
+      "ADC_header_pins": 10
+    }
+  }
+}

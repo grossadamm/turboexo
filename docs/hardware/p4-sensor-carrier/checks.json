@@ -1,0 +1,250 @@
+{
+  "populations": [
+    {
+      "oil_bias": true,
+      "R9": true,
+      "R10": true,
+      "rail": 3,
+      "lead_bridge": 21,
+      "insulated": 12
+    }
+  ],
+  "geometry": {
+    "minimum_component_to_board_edge_gap_mm": 1.67,
+    "minimum_body_to_body_gap_mm": 0.56,
+    "minimum_top_lead_clearance_mm": 0.565,
+    "minimum_bare_to_adjacent_pad_copper_gap_mm": 0.371,
+    "minimum_bare_to_noncontact_bare_gap_mm": 1.89,
+    "checked_with_pad_diameter_mm": 2.2,
+    "checked_with_bare_wire_diameter_mm": 0.65,
+    "checked_with_insulated_wire_outer_diameter_mm": 1.25,
+    "insulated_crossings": [
+      {
+        "routes": [
+          "G1",
+          "W1"
+        ],
+        "component_coordinates": [
+          22.0,
+          9.0
+        ]
+      },
+      {
+        "routes": [
+          "G1",
+          "W2"
+        ],
+        "component_coordinates": [
+          22.0,
+          14.0
+        ]
+      },
+      {
+        "routes": [
+          "G1",
+          "W3"
+        ],
+        "component_coordinates": [
+          22.0,
+          19.0
+        ]
+      },
+      {
+        "routes": [
+          "G1",
+          "W4"
+        ],
+        "component_coordinates": [
+          22.0,
+          16.1
+        ]
+      },
+      {
+        "routes": [
+          "W10",
+          "W11"
+        ],
+        "component_coordinates": [
+          27.0,
+          5.0
+        ]
+      },
+      {
+        "routes": [
+          "W10",
+          "W11"
+        ],
+        "component_coordinates": [
+          27.0,
+          7.2
+        ]
+      },
+      {
+        "routes": [
+          "W10",
+          "W11"
+        ],
+        "component_coordinates": [
+          27.8,
+          8.0
+        ]
+      },
+      {
+        "routes": [
+          "W10",
+          "W11"
+        ],
+        "component_coordinates": [
+          28.1,
+          14.0
+        ]
+      },
+      {
+        "routes": [
+          "W10",
+          "W7"
+        ],
+        "component_coordinates": [
+          27.8,
+          13.0
+        ]
+      },
+      {
+        "routes": [
+          "W10",
+          "W7"
+        ],
+        "component_coordinates": [
+          27.8,
+          14.0
+        ]
+      },
+      {
+        "routes": [
+          "W11",
+          "W12"
+        ],
+        "component_coordinates": [
+          27.0,
+          5.5
+        ]
+      },
+      {
+        "routes": [
+          "W11",
+          "W7"
+        ],
+        "component_coordinates": [
+          28.1,
+          13.0
+        ]
+      },
+      {
+        "routes": [
+          "W3",
+          "W4"
+        ],
+        "component_coordinates": [
+          24.65,
+          17.48
+        ]
+      },
+      {
+        "routes": [
+          "W4",
+          "W7"
+        ],
+        "component_coordinates": [
+          25.823,
+          20.758
+        ]
+      },
+      {
+        "routes": [
+          "W4",
+          "W7"
+        ],
+        "component_coordinates": [
+          25.823,
+          20.758
+        ]
+      },
+      {
+        "routes": [
+          "W5",
+          "W6"
+        ],
+        "component_coordinates": [
+          29.0,
+          4.328
+        ]
+      },
+      {
+        "routes": [
+          "W7",
+          "W8"
+        ],
+        "component_coordinates": [
+          27.8,
+          16.4
+        ]
+      },
+      {
+        "routes": [
+          "W7",
+          "W8"
+        ],
+        "component_coordinates": [
+          27.8,
+          17.0
+        ]
+      },
+      {
+        "routes": [
+          "W7",
+          "W9"
+        ],
+        "component_coordinates": [
+          27.8,
+          18.0
+        ]
+      }
+    ]
+  },
+  "net_equivalence": "All fitted terminals match Rev D2 in all eight combinations",
+  "isolation": [
+    "J2.2",
+    "J3.2",
+    "P1.NC",
+    "U1.ALRT",
+    "U1.A3"
+  ],
+  "fit_validation": "One component or header pin per hole. Rails, tails and jumpers lap-solder underneath.",
+  "physical_validation": "Geometry and continuity modeled. Board has not been assembled or tested.",
+  "protection_calculation": {
+    "field_positive_V": 16,
+    "brake_carrier_return_A_max": 0.007424142662325398,
+    "R15_W_max": 0.11878628259720637,
+    "bleed_W_at_3_465V_125C_corner": 0.0371399696816574,
+    "resistor_reference_temperature_C": 20,
+    "divider_1pct_ADC_V_max": 0.24115803611401285,
+    "settled_off_rail_V_max": 0.211595,
+    "bleed_W_at_3_465V_initial_tolerance": 0.03675,
+    "ADC_V_max_with_100ppm_at_minus20_to70C": 0.24354484250967792,
+    "off_rail_V_max_with_100ppm_at_minus20_to70C": 0.21346909560301508,
+    "ADC_V_max_with_resistor_body_to125C": 0.24619734121260672,
+    "off_rail_V_max_with_resistor_body_to125C": 0.21554955841460333,
+    "scope": "ADC/bias branches plus R15-limited carrier brake return. Fuel return remains in vehicle, not carrier. External vehicle fault currents and transient qualification excluded."
+  },
+  "base_construction": {
+    "insulated_jumpers": 12,
+    "continuous_rails": 3,
+    "adjacent_joins": 21,
+    "component_tail_joins": 20,
+    "scrap_lead_joins": 1,
+    "external_display_leads": 6,
+    "P1_header_pins": 7,
+    "external_ADC_leads": 0,
+    "ADC_header_pins": 10
+  }
+}

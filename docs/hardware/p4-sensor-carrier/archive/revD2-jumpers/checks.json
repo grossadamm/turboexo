@@ -1,0 +1,45 @@
+{
+  "unique_pads": 94,
+  "min_keepout_gap_mm": 1.08,
+  "populations": [
+    {
+      "R9": false,
+      "R10": false,
+      "jumpers": 43,
+      "max_conductors": 2
+    },
+    {
+      "R9": false,
+      "R10": true,
+      "jumpers": 45,
+      "max_conductors": 2
+    },
+    {
+      "R9": true,
+      "R10": false,
+      "jumpers": 45,
+      "max_conductors": 2
+    },
+    {
+      "R9": true,
+      "R10": true,
+      "jumpers": 47,
+      "max_conductors": 2
+    }
+  ],
+  "protection_calculation": {
+    "field_positive_V": 16,
+    "brake_carrier_return_A_max": 0.007424142662325398,
+    "R15_W_max": 0.11878628259720637,
+    "bleed_W_at_3_465V_125C_corner": 0.0371399696816574,
+    "resistor_reference_temperature_C": 20,
+    "divider_1pct_ADC_V_max": 0.24115803611401285,
+    "settled_off_rail_V_max": 0.211595,
+    "bleed_W_at_3_465V_initial_tolerance": 0.03675,
+    "ADC_V_max_with_100ppm_at_minus20_to70C": 0.24354484250967792,
+    "off_rail_V_max_with_100ppm_at_minus20_to70C": 0.21346909560301508,
+    "ADC_V_max_with_resistor_body_to125C": 0.24619734121260672,
+    "off_rail_V_max_with_resistor_body_to125C": 0.21554955841460333,
+    "scope": "ADC/bias branches plus R15-limited carrier brake return. Fuel return remains in vehicle, not carrier. External vehicle fault currents and transient qualification excluded."
+  }
+}

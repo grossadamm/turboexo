@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div id="sender-demo">
+<style>
+#sender-demo{font-family:var(--font-sans);color:var(--foreground);display:grid;gap:16px}#sender-demo .controls{display:flex;flex-wrap:wrap;gap:24px}#sender-demo label{display:grid;gap:8px;flex:1;min-width:220px}#sender-demo svg{width:100%;display:block}#sender-demo text{fill:var(--foreground);font:22px sans-serif}#sender-demo .wire{stroke:var(--foreground);stroke-width:2;fill:none}#sender-demo .part{fill:var(--secondary);stroke:var(--border)}#sender-demo .reading{fill:var(--info);font-weight:500}#sender-demo .note{color:var(--muted-foreground)}
+</style>
+<div class="controls"><label class="form-label">Fuel sender: <output id="rslabel">100 Ω</output><input class="form-range" id="rs" aria-label="Fuel sender resistance in ohms" type="range" min="7" max="110" value="100"></label><label class="form-label">R1 bias resistor<input class="form-range" id="rb" aria-label="Bias resistor in ohms" type="range" min="500" max="4000" step="100" value="1000"><output id="rblabel">1,000 Ω</output></label></div>
+<svg viewBox="0 0 650 370" role="img" aria-label="Fuel circuit: 3.3 volts through diode and bias resistor to sender; measurement branch through 100 kiloohms to ADC with 1.5 kiloohms and 100 nanofarads to ground.">
+<path class="wire" d="M40 70H95 M175 70H210 M300 70H350V145 M350 70H420 M520 70H590V170 M590 170H535V215 M590 170H630V215 M350 230V310H630V250 M535 265V310 M590 70V35"/>
+<text x="10" y="35">3.3 V</text><rect class="part" x="95" y="50" width="80" height="40"/><text x="117" y="78">D1</text><text x="92" y="120">≈0.7 V drop</text>
+<rect class="part" x="210" y="50" width="90" height="40"/><text x="240" y="78">R1</text>
+<circle cx="350" cy="70" r="5" fill="var(--foreground)"/><text class="reading" id="vn" x="300" y="35">0.236 V</text>
+<rect class="part" x="310" y="145" width="80" height="85"/><text x="319" y="180">Sender</text><text id="rsv" x="320" y="210">100 Ω</text>
+<rect class="part" x="420" y="50" width="100" height="40"/><text x="427" y="78">R2 100k</text>
+<text x="530" y="25">ADC A0</text><text class="reading" id="va" x="530" y="120">3.49 mV</text>
+<rect class="part" x="515" y="215" width="40" height="50"/><text x="440" y="232">R11</text><text x="440" y="260">1.5k</text>
+<path class="wire" d="M610 215H650 M610 232H650 M630 232V250"/><text x="575" y="285">C2</text><text x="535" y="350">100 nF</text>
+<text x="330" y="350">GND / return</text>
+</svg>
+<div id="readout" aria-live="polite"></div>
+<div class="note">Nominal DC model · fixed 0.7 V diode drop · 100k/1.5k loading included · ADC input loading omitted · not a fuel-volume calibration</div>
+<script>
+(()=>{const root=document.getElementById('sender-demo'),q=id=>root.querySelector('#'+id);function update(){const rs=+q('rs').value,rb=+q('rb').value,rload=1/(1/rs+1/101500),v=2.6*rload/(rb+rload),adc=v*1500/101500;q('rslabel').textContent=rs+' Ω';q('rblabel').textContent=rb.toLocaleString()+' Ω';q('rsv').textContent=rs+' Ω';q('vn').textContent=v.toFixed(3)+' V';q('va').textContent=(adc*1000).toFixed(2)+' mV';q('readout').textContent='Supply current through R1: '+((2.6-v)/rb*1000).toFixed(2)+' mA · ADC result: about '+Math.round(adc/(.256/32768))+' counts at ±0.256 V range';}for(const id of ['rs','rb'])q(id).addEventListener('input',update);update();})();
+</script>
+</div>
+</body></html>

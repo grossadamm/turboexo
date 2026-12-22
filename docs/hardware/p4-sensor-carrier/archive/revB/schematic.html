@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}svg{width:100%;height:auto;display:block}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1480" role="img" aria-label="Rev B circuit sheets">
+<style>text{fill:var(--foreground,#13202a);font:17px Arial,sans-serif}.h{font-size:23px;font-weight:bold}.t{font-size:27px;font-weight:bold}.s{font-size:15px}.b{fill:var(--card,#f5f7f9);stroke:var(--border,#b5bec8)}</style>
+<text x="20" y="38" class="t">P4 sensor carrier · Rev B</text>
+<text x="20" y="66" class="s">Named-net circuit sheets. Not a solder-side layout; bench qualification remains required.</text>
+<rect class="b" x="16" y="85" width="968" height="180" rx="8"/>
+<text x="36" y="117" class="h">Connections and power</text>
+<text x="36" y="154" class="">J1 ↔ H4: 25 SDA15 · 26 SCL16 · 28 BRAKE14 · 17 DIG1/GPIO27 · 18 DIG2/GPIO28</text>
+<text x="36" y="187" class="">Buttons: 21 MODE19 · 20 SPARE26 · 22 BRIGHTNESS20 · 19 REPLAY21</text>
+<text x="36" y="220" class="">J6: 1=P4_TX17 (H4/23), 2=P4_RX18 (H4/24), 3=GND. 3.3 V interface only.</text>
+<text x="36" y="253" class="">J5: 1=host FFC20/3.3 V, 2=FFC21/GND. H4/1–2: 5 V tap; H4/3–4: GND.</text>
+<rect class="b" x="16" y="280" width="968" height="260" rx="8"/>
+<text x="36" y="312" class="h">Four analog channels · n = 0 fuel / 1 oil / 2 spare / 3 spare</text>
+<text x="36" y="349" class="">RAWn ── RA 20k ── SENSEn ── U2 NO → COM ── RC 1k ── ADCn</text>
+<text x="36" y="382" class="">SENSEn → RB 10k → GND; CA 100nF to GND. RA/RB: 0.1%, ≥0.25 W.</text>
+<text x="36" y="415" class="">ADCn → RD 1M → GND. No ADC/COM filter capacitor. U1 A0–A3 = ADC0–ADC3.</text>
+<text x="36" y="448" class="">U2 MAX4712: V+13 and IN pins 1/16/9/8 = HOST_3V3; V−4/GND5 = GND.</text>
+<text x="36" y="481" class="">NO→COM pairs: A0 3→2 · A1 14→15 · A2 11→10 · A3 6→7. Pin12 NC.</text>
+<text x="36" y="514" class="">J2/7/8: pin1 RAW, pin2 GND. J3 oil: pin1 RAW1, pin2 NC; leave oil unplugged.</text>
+<rect class="b" x="16" y="555" width="968" height="225" rx="8"/>
+<text x="36" y="587" class="h">Fuel excitation · separate shunt rail</text>
+<text x="36" y="624" class="">HOST_3V3 → DB0 BAS116 (A→K) → RF0 100Ω/0.5W → BIAS0 ≈1.24 V</text>
+<text x="36" y="657" class="">BIAS0 → RE0 1k/2W → RAW0. UB0 TLVH431A: 1=cathode/BIAS0, 2=GND.</text>
+<text x="36" y="690" class="">BIAS0 → RR0 33k → UB0 pin3 REF. DN0 BAT54: A=GND, K=BIAS0.</text>
+<text x="36" y="723" class="">No capacitor across UB0. Other complete bias cells DNP; oil still uncharacterized.</text>
+<text x="36" y="756" class="">DZ0 1N5231B: A=GND, K=BIAS0, backup clamp. DB0 blocks positive backfeed.</text>
+<rect class="b" x="16" y="795" width="968" height="280" rx="8"/>
+<text x="36" y="827" class="h">Vehicle dry-contact inputs · brake / digital spare 1 / spare 2</text>
+<text x="36" y="864" class="">HOST_5V → DS BAS116 (A→K) → RS 330Ω → opto LED pin1(A) → pin3(K) = X</text>
+<text x="36" y="897" class="">X → RT 1k/2W → DT BAS116 (A→K) → SW terminal → external switch → GND</text>
+<text x="36" y="930" class="">DG BAT54: A=GND, K=X. DR BAS116: A=X, K=LED pin1 (reverse LED diode).</text>
+<text x="36" y="963" class="">TLP383 GB: emitter4=GND, collector6=GPIO; RP 13k pulls GPIO to HOST_3V3.</text>
+<text x="36" y="996" class="">J4 BRAKE→GPIO14 · J9 DIG1→GPIO27 · J10 DIG2→GPIO28; pin2=GND.</text>
+<text x="36" y="1029" class="">Closure→LOW. +fault/open→HIGH; negative fault may read LOW. No wire-break detection.</text>
+<text x="36" y="1062" class="">No collector capacitor. Shared ground: optical coupling is not galvanic isolation.</text>
+<rect class="b" x="16" y="1090" width="968" height="160" rx="8"/>
+<text x="36" y="1122" class="h">Four local buttons · short wiring beside the display</text>
+<text x="36" y="1159" class="">HOST_3V3 → RL 10k → GPIO → RK 1k → pin1 → button → pin2/GND</text>
+<text x="36" y="1192" class="">J11 mode/GPIO19 · J12 spare/GPIO26 · J13 brightness/GPIO20 · J14 replay/GPIO21</text>
+<text x="36" y="1225" class="">Closed ≈0.30 V. Configure pulls OFF and 50 ms debounce; no ±24 V rating.</text>
+<rect class="b" x="16" y="1265" width="968" height="150" rx="8"/>
+<text x="36" y="1297" class="h">Supply, I²C and design limits</text>
+<text x="36" y="1334" class="">680Ω HOST_3V3 bleed; 10k HOST_5V bleed. 100nF at U1/U2, 1µF bulk; I²C 0x48.</text>
+<text x="36" y="1367" class="">SDA/SCL pulls: one effective pair, 2.2–4.7k to shared 3.3 V. Never to 5 V.</text>
+<text x="36" y="1400" class="">±24 V is a signal-pin DC design target, not a load-dump or ground-pin fault rating.</text>
+<text x="20" y="1450" class="s">Exact nets, fit/DNP state, BOM, gain changes and acceptance: README.md / netlist.json.</text>
+</svg></body></html>

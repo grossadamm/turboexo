@@ -1,0 +1,145 @@
+{
+  "boards": 1,
+  "board": "Roth RE200-LF",
+  "footprints_including_optional": 75,
+  "electrical_endpoints_including_optional_and_NC": 222,
+  "unassigned_adapter_pins": 40,
+  "distribution_taps": 23,
+  "unfitted_bias_parts": [
+    "DB1",
+    "DB2",
+    "DB3",
+    "DN1",
+    "DN2",
+    "DN3",
+    "DZ1",
+    "DZ2",
+    "DZ3",
+    "RE1",
+    "RE2",
+    "RE3",
+    "RF1",
+    "RF2",
+    "RF3",
+    "RR1",
+    "RR2",
+    "RR3",
+    "UB1",
+    "UB2",
+    "UB3"
+  ],
+  "minimum_component_body_gap_mm": 1.08,
+  "nearest_component_bodies": [
+    "C_BULK",
+    "RC1"
+  ],
+  "minimum_axial_lead_centerline_to_other_body_mm": 2.62,
+  "nearest_axial_lead_and_body": [
+    "RT0",
+    "RS0"
+  ],
+  "checked_minimum_body_gap_mm": 0.75,
+  "ground_branches": {
+    "G_H4": [
+      "J1.4",
+      "J1.3"
+    ],
+    "G_FFC": [
+      "J5.2"
+    ],
+    "G_ADC": [
+      "U1.GND",
+      "C_U1.2",
+      "U1.ADDR",
+      "RD1.2",
+      "RD2.2",
+      "RD3.2",
+      "RD0.2"
+    ],
+    "G_DIVIDERS": [
+      "RB0.2",
+      "CA0.2",
+      "RB1.2",
+      "CA1.2",
+      "RB2.2",
+      "CA2.2",
+      "RB3.2",
+      "CA3.2"
+    ],
+    "G_ANALOG_FIELD": [
+      "J7.2",
+      "J8.2"
+    ],
+    "G_FUEL": [
+      "J2.2",
+      "UB0.2",
+      "DN0.A",
+      "DZ0.A"
+    ],
+    "G_BRAKE": [
+      "J4.2",
+      "DG0.A"
+    ],
+    "G_DIG1": [
+      "J9.2",
+      "DG1.A"
+    ],
+    "G_DIG2": [
+      "J10.2",
+      "DG2.A"
+    ],
+    "G_LOGIC": [
+      "J6.3",
+      "UO0.4",
+      "UO1.4",
+      "UO2.4",
+      "J11.2",
+      "J12.2",
+      "J13.2",
+      "J14.2"
+    ],
+    "G_BLEEDS": [
+      "R_BLEED3.2",
+      "R_BLEED5.2"
+    ],
+    "G_SWITCH": [
+      "U2.4",
+      "U2.5",
+      "C_U2.2"
+    ],
+    "G_BULK": [
+      "C_BULK.2"
+    ]
+  },
+  "population_checks": {
+    "no carrier I²C pull-ups": {
+      "insulated_jumpers": 150,
+      "max_cut_wire_ends_per_pad": 2,
+      "max_conductors_per_pad": 2,
+      "connected_nets": 52,
+      "isolated_nc_pads": 58
+    },
+    "R_SCL": {
+      "insulated_jumpers": 152,
+      "max_cut_wire_ends_per_pad": 2,
+      "max_conductors_per_pad": 2,
+      "connected_nets": 52,
+      "isolated_nc_pads": 58
+    },
+    "R_SDA": {
+      "insulated_jumpers": 152,
+      "max_cut_wire_ends_per_pad": 2,
+      "max_conductors_per_pad": 2,
+      "connected_nets": 52,
+      "isolated_nc_pads": 58
+    },
+    "R_SCL+R_SDA": {
+      "insulated_jumpers": 154,
+      "max_cut_wire_ends_per_pad": 2,
+      "max_conductors_per_pad": 2,
+      "connected_nets": 52,
+      "isolated_nc_pads": 58
+    }
+  },
+  "check_scope": "Net connectivity, modeled bodies, pad occupancy and conductor count. No physical fit-up, soldering, wire dressing, or bench electrical test."
+}

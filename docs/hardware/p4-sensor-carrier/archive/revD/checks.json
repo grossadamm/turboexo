@@ -1,0 +1,42 @@
+{
+  "unique_pads": 93,
+  "min_keepout_gap_mm": 1.08,
+  "populations": [
+    {
+      "R9": false,
+      "R10": false,
+      "jumpers": 43,
+      "max_conductors": 2
+    },
+    {
+      "R9": false,
+      "R10": true,
+      "jumpers": 45,
+      "max_conductors": 2
+    },
+    {
+      "R9": true,
+      "R10": false,
+      "jumpers": 45,
+      "max_conductors": 2
+    },
+    {
+      "R9": true,
+      "R10": true,
+      "jumpers": 47,
+      "max_conductors": 2
+    }
+  ],
+  "protection_calculation": {
+    "field_positive_V": 16,
+    "resistor_reference_temperature_C": 20,
+    "divider_1pct_ADC_V_max": 0.24115803611401285,
+    "settled_off_rail_V_max": 0.211595,
+    "bleed_W_at_3_465V": 0.03675,
+    "ADC_V_max_with_100ppm_at_minus20_to70C": 0.24354484250967792,
+    "off_rail_V_max_with_100ppm_at_minus20_to70C": 0.21346909560301508,
+    "ADC_V_max_with_resistor_body_to125C": 0.24619734121260672,
+    "off_rail_V_max_with_resistor_body_to125C": 0.21554955841460333,
+    "scope": "ADC/bias branch calculation only. Connected-sender ground-return path unresolved; no installed-system fault qualification."
+  }
+}
