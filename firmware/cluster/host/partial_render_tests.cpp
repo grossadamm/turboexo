@@ -194,6 +194,36 @@ std::vector<std::vector<uint16_t>> render(bool partial, const char *out) {
       save(std::filesystem::path(out) / (std::string(f.name) + ".ppm"));
     results.emplace_back(frame.begin(), frame.end());
   }
+  // An update that would paint the same pixels is not rendered again. Any
+  // change that reaches the screen is.
+  {
+    ViewState v, reset;
+    History h;
+    fixture(fixtures[0], v, h);
+    const auto redrawn = [&](uint64_t now) {
+      flushes = 0;
+      dashboard.update(v, h, now);
+      lv_refr_now(display);
+      return flushes != 0;
+    };
+    dashboard.update(reset, h, 100000);
+    bool correct = redrawn(100000) && !redrawn(100000) && !redrawn(100010);
+    v.telemetry.get(Metric::CoolantF).value += 1;
+    correct = correct && redrawn(100010) && !redrawn(100010);
+    v.logging_fault = true;
+    correct = correct && redrawn(100010) && !redrawn(100010);
+    // Every reading ages out together.
+    correct = correct && redrawn(100000 + kTelemetryStaleMs) &&
+              !redrawn(100001 + kTelemetryStaleMs);
+    // Traces scroll with the clock even when no reading changes.
+    fixture(fixtures[2], v, h);
+    dashboard.update(reset, h, 100000);
+    correct = correct && redrawn(100000) && !redrawn(100000) && redrawn(100001);
+    if (!correct) {
+      std::fprintf(stderr, "unchanged frame redrawn, or a change not drawn\n");
+      std::exit(1);
+    }
+  }
   // Exercise the actual invalidation path across the animated intro, not just
   // isolated full-screen redraws. The full-render run is the reference for
   // each successive partial frame, including the transition to normal UI.

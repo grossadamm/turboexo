@@ -112,7 +112,14 @@ command can be parsed. The exact-prefix proof therefore cannot establish safe
 recovery from a brownout. Start every live dash boot with TX inhibited.
 After an uncertain request, return to the same inhibited state. Resume
 only after the operator confirms an actual ECU reset. A complete transmit
-followed by a malformed receive can use the normal drain and re-identify path.
+followed by a malformed or missing reply left the dash whole, but the ECU can
+still have dropped a byte of it and be waiting for the rest. The next byte sent
+would then land in the length, and `S` (0x53) there makes a length the legacy
+sender never returns from. The client therefore sends six NUL bytes, drains for
+300 ms and then re-identifies. Whichever bytes were dropped, a NUL fills the
+high length byte, and with either fixed request the result is no reply, a
+zero-length read or the original read. The same six bytes precede the first
+identity request after a confirmed reset.
 [Secondary command switch](https://github.com/speeduino/speeduino/blob/6429cdd1bc72eb63cbb7668b06f34f064cbfc929/speeduino/comms_secondary.cpp#L52-L155)
 · [Legacy receive and transmit loops](https://github.com/speeduino/speeduino/blob/6429cdd1bc72eb63cbb7668b06f34f064cbfc929/speeduino/comms_legacy.cpp#L649-L761)
 · [ATmega2560 datasheet, USART frame format and receiver errors](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/ATmega640-1280-1281-2560-2561-Datasheet-DS40002211A.pdf).

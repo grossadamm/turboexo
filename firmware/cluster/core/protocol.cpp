@@ -13,6 +13,12 @@ constexpr uint32_t kMinimumCycleMs = 200;
 constexpr uint64_t kExtraEgoDelayMs = 1000;
 constexpr float kKpaPerPsi = 6.894757f;
 constexpr float kMphPerKph = 0.621371192f;
+// The ECU waits without a timeout for the six bytes that follow a read
+// command. If it lost one, the next byte sent becomes the high byte of the
+// reply length, and a length of 256 or more never returns from the ECU's send
+// loop. Zero is not a secondary-port command, and as the missing bytes it
+// completes the request with a zero high byte.
+constexpr TxRequest kFlush{{}, 6};
 constexpr TxRequest kIdentity{{'S'}, 1};
 constexpr TxRequest kReadFirst{{'r', 0, 0x30, 0, 0, 44, 0}, 7};
 constexpr TxRequest kReadSecond{{'r', 0, 0x30, 76, 0, 33, 0}, 7};
@@ -69,8 +75,9 @@ void TelemetryClient::confirm_ecu_reset(uint64_t now_ms)
         return;
     }
 
+    // The dash cannot know what it sent before it last lost power.
+    flush_needed_ = true;
     recover(now_ms, LinkState::Connecting);
-    due_ms_ = now_ms;
 }
 
 TxRequest TelemetryClient::tick(uint64_t now_ms)
@@ -113,12 +120,16 @@ TxRequest TelemetryClient::tick(uint64_t now_ms)
     deadline_ms_ = now_ms + kResponseDeadlineMs;
     rx_count_ = 0;
     switch (command_) {
+    case Command::Flush:
+        return kFlush;
     case Command::Identity:
         return kIdentity;
     case Command::First:
         cycle_started_ms_ = now_ms;
+        flush_needed_ = true;
         return kReadFirst;
     case Command::Second:
+        flush_needed_ = true;
         return kReadSecond;
     }
     return {};
@@ -131,6 +142,15 @@ void TelemetryClient::tx_complete(bool fully_written, uint64_t now_ms)
     }
     if (!fully_written) {
         latch_fault();
+        return;
+    }
+    if (command_ == Command::Flush) {
+        // A request the flush completed can still be answered. Let that
+        // reply pass before the identity request.
+        flush_needed_ = false;
+        phase_ = Phase::Drain;
+        command_ = Command::Identity;
+        due_ms_ = now_ms + kRecoveryMs;
         return;
     }
     phase_ = Phase::Reading;
@@ -226,11 +246,20 @@ LinkState TelemetryClient::state() const
 void TelemetryClient::recover(uint64_t now_ms, LinkState link)
 {
     phase_ = Phase::Drain;
-    command_ = Command::Identity;
-    link_ = link;
-    due_ms_ = now_ms + kRecoveryMs;
+    // Only a read request that got no valid reply can have left the ECU part
+    // way through one. A failed identity request alone does not repeat it.
+    command_ = flush_needed_ ? Command::Flush : Command::Identity;
+    due_ms_ = flush_needed_ ? now_ms : now_ms + kRecoveryMs;
     last_rx_ms_ = now_ms;
     rx_count_ = 0;
+    // A rejected exchange restarts the transport only. The last complete
+    // cycle stays published until tick() or expire() ages it out, and the
+    // next publication re-checks restart, sync-loss and gap continuity.
+    if (link_ == LinkState::Live &&
+        !age_elapsed(now_ms, last_published_ms_, config_.stale_ms)) {
+        return;
+    }
+    link_ = link;
     snapshot_pending_ = false;
     have_published_ = false;
     reset_target_gate();
@@ -259,6 +288,8 @@ bool TelemetryClient::target_window_elapsed(uint64_t observed_ms) const
 size_t TelemetryClient::response_size() const
 {
     switch (command_) {
+    case Command::Flush:
+        return 0;
     case Command::Identity:
         return 19;
     case Command::First:
@@ -274,6 +305,8 @@ void TelemetryClient::finish_response(uint64_t now_ms)
     phase_ = Phase::Idle;
     due_ms_ = now_ms;
     switch (command_) {
+    case Command::Flush:
+        return;
     case Command::Identity: {
         const std::string_view identity(reinterpret_cast<const char*>(rx_.data()), rx_count_);
         if (identity != "Speeduino 2025.01" && identity != "Speeduino 2025.01.6" &&
@@ -286,11 +319,13 @@ void TelemetryClient::finish_response(uint64_t now_ms)
         return;
     }
     case Command::First:
+        flush_needed_ = false;
         std::copy_n(rx_.begin() + 2, first_.size(), first_.begin());
         first_observed_ms_ = last_rx_ms_;
         command_ = Command::Second;
         return;
     case Command::Second:
+        flush_needed_ = false;
         publish();
         command_ = Command::First;
         due_ms_ = cycle_started_ms_ + config_.cycle_ms;

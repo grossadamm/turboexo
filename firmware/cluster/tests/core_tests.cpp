@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdint>
 #include <cstdlib>
 #include <iostream>
 #include <limits>
@@ -84,6 +85,13 @@ struct Frames {
     }
 };
 
+void expect_flush(TxRequest request)
+{
+    CHECK(request.size == 6);
+    CHECK(std::all_of(request.bytes.begin(), request.bytes.end(),
+                      [](uint8_t byte) { return byte == 0; }));
+}
+
 void expect_identity(TxRequest request)
 {
     CHECK(request.size == 1);
@@ -109,6 +117,11 @@ uint64_t connect(TelemetryClient& client, uint64_t now_ms = 0,
     CHECK(client.state() == LinkState::Connecting);
     CHECK(client.tick(now_ms + kQuiet - 1).size == 0);
     now_ms += kQuiet;
+    expect_flush(client.tick(now_ms));
+    CHECK(client.tick(now_ms).size == 0);
+    client.tx_complete(true, now_ms);
+    CHECK(client.tick(now_ms + kBackoff - 1).size == 0);
+    now_ms += kBackoff;
     expect_identity(client.tick(now_ms));
     CHECK(client.tick(now_ms).size == 0);
     client.tx_complete(true, now_ms);
@@ -153,15 +166,20 @@ void test_disarmed_and_identity()
     client.confirm_ecu_reset(10001);
     client.receive(&noise, 1, 10012);
     CHECK(client.tick(10023).size == 0);
-    expect_identity(client.tick(10024));
+    expect_flush(client.tick(10024));
     client.tx_complete(true, 10024);
-    feed_identity(client, kBaseIdentity, 10025);
-    CHECK(client.tick(10034).size == 0);
-    feed_identity(client, ".", 10035);
-    CHECK(client.tick(10044).size == 0);
-    feed_identity(client, "7", 10045);
-    CHECK(client.tick(10056).size == 0);
-    expect_read(client.tick(10057), kFirst);
+    // A reply to a request the flush completed is drained, not decoded.
+    client.receive(&noise, 1, 10030);
+    CHECK(client.tick(10323).size == 0);
+    expect_identity(client.tick(10324));
+    client.tx_complete(true, 10324);
+    feed_identity(client, kBaseIdentity, 10325);
+    CHECK(client.tick(10334).size == 0);
+    feed_identity(client, ".", 10335);
+    CHECK(client.tick(10344).size == 0);
+    feed_identity(client, "7", 10345);
+    CHECK(client.tick(10356).size == 0);
+    expect_read(client.tick(10357), kFirst);
 
     TelemetryClient patch_six;
     connect(patch_six, 0, "Speeduino 2025.01.6");
@@ -169,13 +187,17 @@ void test_disarmed_and_identity()
                                "Speeduino 2025.01.60", "speeduino 2025.01"}) {
         TelemetryClient unsupported;
         unsupported.confirm_ecu_reset(0);
-        expect_identity(unsupported.tick(kQuiet));
+        expect_flush(unsupported.tick(kQuiet));
         unsupported.tx_complete(true, kQuiet);
-        feed_identity(unsupported, invalid, 13);
-        CHECK(unsupported.tick(25).size == 0);
+        const uint64_t asked_ms = kQuiet + kBackoff;
+        expect_identity(unsupported.tick(asked_ms));
+        unsupported.tx_complete(true, asked_ms);
+        feed_identity(unsupported, invalid, asked_ms + 1);
+        CHECK(unsupported.tick(asked_ms + 1 + kQuiet).size == 0);
         CHECK(unsupported.state() == (std::string_view(invalid).size() > 19 ?
                                      LinkState::Stale : LinkState::Unsupported));
-        expect_identity(unsupported.tick(25 + kBackoff));
+        // No read request went out, so the retry is not flushed again.
+        expect_identity(unsupported.tick(asked_ms + 1 + kQuiet + kBackoff));
     }
 }
 
@@ -256,14 +278,15 @@ void test_independent_quality()
     frames.second[2] = frames.second[3] = 0xff;
     frames.second[10] = 0xf0;
     TelemetryClient uncalibrated({true, true, false});
-    auto partial = cycle(uncalibrated, connect(uncalibrated), frames);
+    const auto start = connect(uncalibrated);
+    auto partial = cycle(uncalibrated, start, frames);
     CHECK(partial.get(Metric::OilPsi).quality == Quality::Unverified);
     CHECK(partial.get(Metric::InjectorDutyPercent).value > 100);
     CHECK(partial.get(Metric::BoostPsi).value < 0);
     frames.first[16] = frames.first[17] = 0;
     frames.second[30] = frames.second[31] = 0;
-    expect_read(uncalibrated.tick(25 + kCycle), kFirst);
-    partial = cycle(uncalibrated, 25 + kCycle, frames);
+    expect_read(uncalibrated.tick(start + kCycle), kFirst);
+    partial = cycle(uncalibrated, start + kCycle, frames);
     CHECK(partial.get(Metric::SpeedMph).present());
     near(partial.get(Metric::SpeedMph).value, 0);
     CHECK(partial.get(Metric::InjectorDutyPercent).present());
@@ -310,10 +333,15 @@ void test_rx_failures_and_recovery()
         CHECK(client.state() == LinkState::Stale);
         Snapshot snapshot;
         CHECK(!client.take_snapshot(snapshot));
-        CHECK(client.tick(failed_ms + kBackoff - 2).size == 0);
-        client.receive(frames.first.data(), 1, failed_ms + kBackoff - 1);
-        CHECK(client.tick(failed_ms + kBackoff).size == 0);
-        const auto retry = failed_ms + kBackoff - 1 + kQuiet;
+        // The read may have left the ECU part way through a request.
+        CHECK(client.tick(failed_ms + kQuiet - 1).size == 0);
+        const auto flushed_ms = failed_ms + kQuiet;
+        expect_flush(client.tick(flushed_ms));
+        client.tx_complete(true, flushed_ms);
+        CHECK(client.tick(flushed_ms + kBackoff - 2).size == 0);
+        client.receive(frames.first.data(), 1, flushed_ms + kBackoff - 1);
+        CHECK(client.tick(flushed_ms + kBackoff).size == 0);
+        const auto retry = flushed_ms + kBackoff - 1 + kQuiet;
         expect_identity(client.tick(retry));
         client.tx_complete(true, retry);
         feed_identity(client, kBaseIdentity, retry + 1);
@@ -350,12 +378,17 @@ void test_on_time_response_with_guard_past_deadline()
 void test_uncertain_writes()
 {
     const Frames frames;
-    for (int command = 0; command < 4; ++command) {
+    for (int command = 0; command < 5; ++command) {
         TelemetryClient client;
         uint64_t time = kQuiet;
-        if (command == 0) {
+        if (command == 0 || command == 4) {
             client.confirm_ecu_reset(0);
-            expect_identity(client.tick(time));
+            expect_flush(client.tick(time));
+            if (command == 4) {
+                client.tx_complete(true, time);
+                time += kBackoff;
+                expect_identity(client.tick(time));
+            }
         } else {
             time = connect(client);
             if (command == 2) {
@@ -378,7 +411,7 @@ void test_uncertain_writes()
         CHECK(client.tick(time + 10000).size == 0);
         CHECK(client.state() == LinkState::TransportFault);
         client.confirm_ecu_reset(time + 10001);
-        expect_identity(client.tick(time + 10001 + kQuiet));
+        expect_flush(client.tick(time + 10001 + kQuiet));
     }
 }
 
@@ -435,6 +468,154 @@ void test_target_gate()
     client.expire(snapshot, snapshot.received_ms + kTelemetryStaleMs);
     CHECK(!snapshot.get(Metric::AfrTarget).present());
     CHECK(snapshot.target_echo_possible);
+}
+
+void test_rejected_reply_keeps_published_cycle()
+{
+    TelemetryClient client;
+    Frames frames;
+    uint64_t time = connect(client);
+    auto snapshot = cycle(client, time, frames);
+    // Qualify the target first, so a bridged rejection differs from a reset.
+    for (uint32_t elapsed = kCycle; elapsed <= 16000; elapsed += kCycle) {
+        frames.first[2] = static_cast<uint8_t>(254 + elapsed / 1000);
+        time += kCycle;
+        expect_read(client.tick(time), kFirst);
+        snapshot = cycle(client, time, frames);
+    }
+    CHECK(!snapshot.target_echo_possible);
+
+    const auto reject_next_reply = [&]() {
+        time += kCycle;
+        expect_read(client.tick(time), kFirst);
+        client.tx_complete(true, time);
+        const uint8_t noise = 0xff;
+        client.receive(&noise, 1, time + 4);
+        return time + 4;
+    };
+    // Leaves `time` at the first read request after the recovery.
+    const auto reidentify = [&](uint64_t failed_ms) {
+        CHECK(client.tick(failed_ms + kQuiet - 1).size == 0);
+        time = failed_ms + kQuiet;
+        expect_flush(client.tick(time));
+        client.tx_complete(true, time);
+        CHECK(client.tick(time + kBackoff - 1).size == 0);
+        time += kBackoff;
+        expect_identity(client.tick(time));
+        client.tx_complete(true, time);
+        feed_identity(client, kBaseIdentity, time + 1);
+        time += 1 + kQuiet;
+        expect_read(client.tick(time), kFirst);
+    };
+
+    // One rejected reply restarts the exchange. The last cycle stays live.
+    uint64_t failed_ms = reject_next_reply();
+    CHECK(client.state() == LinkState::Live);
+    client.expire(snapshot, failed_ms);
+    CHECK(snapshot.link == LinkState::Live);
+    CHECK(snapshot.rejected_frames == 1);
+    CHECK(snapshot.get(Metric::Rpm).present());
+    CHECK(snapshot.get(Metric::AfrTarget).present());
+    reidentify(failed_ms);
+    CHECK(client.state() == LinkState::Live);
+    snapshot = cycle(client, time, frames);
+    CHECK(snapshot.link == LinkState::Live);
+    CHECK(snapshot.rejected_frames == 1);
+    CHECK(!snapshot.target_echo_possible); // Continuity held across the gap.
+    CHECK(snapshot.get(Metric::AfrTarget).present());
+
+    // An ECU restart inside a bridged gap still restarts the target window.
+    reidentify(reject_next_reply());
+    frames.first[2] = 0;
+    snapshot = cycle(client, time, frames);
+    CHECK(snapshot.link == LinkState::Live);
+    CHECK(snapshot.target_echo_possible);
+    CHECK(!snapshot.get(Metric::AfrTarget).present());
+
+    // Without a new cycle inside the stale interval the link goes offline.
+    failed_ms = reject_next_reply();
+    expect_flush(client.tick(failed_ms + kQuiet));
+    client.tx_complete(true, failed_ms + kQuiet);
+    const uint64_t stale_ms = snapshot.received_ms + kTelemetryStaleMs;
+    expect_identity(client.tick(stale_ms - 1));
+    CHECK(client.state() == LinkState::Live);
+    client.tx_complete(true, stale_ms - 1);
+    CHECK(client.tick(stale_ms).size == 0);
+    CHECK(client.state() == LinkState::Stale);
+    client.expire(snapshot, stale_ms);
+    CHECK(snapshot.link == LinkState::Stale);
+    CHECK(!snapshot.get(Metric::Rpm).present());
+    CHECK(!snapshot.get(Metric::PulseWidthMs).present());
+
+    // After going offline, a further rejection reports offline at once.
+    client.transport_error(stale_ms + 1);
+    CHECK(client.state() == LinkState::Stale);
+    Snapshot unused;
+    CHECK(!client.take_snapshot(unused));
+}
+
+// The ECU's legacy read handler. After 'r' it waits for six bytes, then sends
+// `length` bytes if the command byte is 0x30. Firmware 202501 never returns
+// from a length of 256 or more.
+struct EcuReadHandler {
+    std::array<uint8_t, 6> arguments{};
+    size_t count = 0;
+    bool waiting = false;
+
+    void feed(const TxRequest& request, size_t lost = SIZE_MAX)
+    {
+        for (size_t i = 0; i < request.size; ++i) {
+            if (i == lost) {
+                continue;
+            }
+            if (!waiting) {
+                waiting = request.bytes[i] == 'r';
+                count = 0;
+            } else {
+                arguments[count++] = request.bytes[i];
+                if (count == arguments.size()) {
+                    waiting = false;
+                    CHECK(arguments[1] != 0x30 || arguments[5] == 0);
+                }
+            }
+        }
+    }
+};
+
+void test_flush_completes_partial_request()
+{
+    const Frames frames;
+    for (const bool second : {false, true}) {
+        for (size_t lost = 1; lost < 7; ++lost) {
+            TelemetryClient client;
+            EcuReadHandler ecu;
+            uint64_t time = connect(client);
+            TxRequest request{kFirst, kFirst.size()};
+            if (second) {
+                client.tx_complete(true, time);
+                client.receive(frames.first.data(), frames.first.size(), time + 4);
+                time += 4 + kQuiet;
+                request = client.tick(time);
+                expect_read(request, kSecond);
+            }
+            client.tx_complete(true, time);
+            ecu.feed(request, lost);
+            CHECK(ecu.waiting);
+            time += kDeadline;
+            CHECK(client.tick(time).size == 0);
+
+            time += kQuiet;
+            request = client.tick(time);
+            expect_flush(request);
+            ecu.feed(request);
+            CHECK(!ecu.waiting);
+            client.tx_complete(true, time);
+            request = client.tick(time + kBackoff);
+            expect_identity(request);
+            ecu.feed(request);
+            CHECK(!ecu.waiting);
+        }
+    }
 }
 
 void test_replay()
@@ -668,6 +849,8 @@ int main()
     test_on_time_response_with_guard_past_deadline();
     test_uncertain_writes();
     test_target_gate();
+    test_rejected_reply_keeps_published_cycle();
+    test_flush_completes_partial_request();
     test_replay();
     test_history();
     test_controls();

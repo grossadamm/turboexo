@@ -32,7 +32,7 @@ public:
 
 private:
     enum class Phase : uint8_t { Inhibited, Drain, Idle, Writing, Reading, Guard };
-    enum class Command : uint8_t { Identity, First, Second };
+    enum class Command : uint8_t { Flush, Identity, First, Second };
 
     void recover(uint64_t now_ms, LinkState link);
     void latch_fault();
@@ -64,6 +64,7 @@ private:
     bool snapshot_pending_ = false;
     bool have_published_ = false;
     bool tracking_run_ = false;
+    bool flush_needed_ = false;
 };
 
 } // namespace cluster

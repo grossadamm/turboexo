@@ -137,6 +137,15 @@ esp_err_t Preferences::load(ViewState& view)
 {
     static_assert(sizeof(handle_) == sizeof(nvs_handle_t));
     esp_err_t result = nvs_flash_init();
+    if (result == ESP_ERR_NVS_NO_FREE_PAGES || result == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+        // The partition holds only mode and brightness. Start it again with
+        // defaults rather than run every later session without preferences.
+        ESP_LOGW(kTag, "Preferences partition unusable (%s). Erasing it", esp_err_to_name(result));
+        result = nvs_flash_erase();
+        if (result == ESP_OK) {
+            result = nvs_flash_init();
+        }
+    }
     if (result != ESP_OK) {
         return result;
     }

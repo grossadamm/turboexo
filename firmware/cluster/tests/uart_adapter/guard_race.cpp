@@ -76,57 +76,91 @@ int main() {
       {12, 0, 0, [] { fifo.push_back(0); }},
       {14, 0, 0, migrate_rx},
       {25, 0, 0, {}},
-      {26, 1, 0, {}},
-      {27, 1, 0, ring_identity},
-      {39, 1, 0,
+      {26, 1, 0, {}},  // Zero flush.
+      {326, 2, 0, {}}, // Identity request after the back-off.
+      {327, 2, 0, ring_identity},
+      {339, 2, 0,
        [] {
          fifo.push_back('!');
          migrate_during_fifo_read = true;
        }},
-      {41, 1, 0, {}},
-      {53, 1, 0, {}},
+      {341, 2, 0, {}},
+      {353, 2, 0, {}},
   });
-  assert(tx[0] == "S");
+  assert(tx[0] == std::string(6, '\0'));
+  assert(tx[1] == "S");
   run({
       {0, 0, 0, {}},
       {12, 1, 0, {}},
-      {14, 1, 0, ring_identity},
-      {26, 2, 0, {}},
-      {28, 2, 0, [] { frame(46); }},
-      {40, 2, 0, [] { fake_uart.fsm_status.st_urx_out = 4; }},
-      {42, 3, 0, [] { fake_uart.fsm_status.st_urx_out = 0; }},
-      {44, 3, 0, [] { frame(35); }},
-      {56, 3, 0, [] { fifo.push_back('!'); }},
-      {58, 3, 0, migrate_rx},
+      {312, 2, 0, {}},
+      {314, 2, 0, ring_identity},
+      {326, 3, 0, {}},
+      {328, 3, 0, [] { frame(46); }},
+      {340, 3, 0, [] { fake_uart.fsm_status.st_urx_out = 4; }},
+      {342, 4, 0, [] { fake_uart.fsm_status.st_urx_out = 0; }},
+      {344, 4, 0, [] { frame(35); }},
+      {356, 4, 0, [] { fifo.push_back('!'); }},
+      {358, 4, 0, migrate_rx},
   });
-  assert(tx[1] == std::string("r\0\x30\0\0\x2c\0", 7));
-  assert(tx[2] == std::string("r\0\x30\x4c\0\x21\0", 7));
+  assert(tx[2] == std::string("r\0\x30\0\0\x2c\0", 7));
+  assert(tx[3] == std::string("r\0\x30\x4c\0\x21\0", 7));
   run({
       {0, 0, 0, {}},
       {12, 1, 0, {}},
-      {14, 1, 0, ring_identity},
-      {26, 2, 0, {}},
-      {28, 2, 0, [] { frame(46); }},
-      {40, 3, 0, {}},
-      {42, 3, 0, [] { frame(35); }},
-      {54, 3, 0, [] { pending_error = UART_INTR_FRAM_ERR; }},
-      {56, 3, 0,
+      {312, 2, 0, {}},
+      {314, 2, 0, ring_identity},
+      {326, 3, 0, {}},
+      {328, 3, 0, [] { frame(46); }},
+      {340, 4, 0, {}},
+      {342, 4, 0, [] { frame(35); }},
+      {354, 4, 0, [] { pending_error = UART_INTR_FRAM_ERR; }},
+      {356, 4, 0,
        [] {
          pending_error = 0;
          events.push_back({UART_FRAME_ERR});
        }},
-      {68, 3, 0, {}},
+      {368, 5, 0, {}}, // The unanswered read is flushed before re-identifying.
   });
+  assert(tx[4] == std::string(6, '\0'));
   run({
       {0, 0, 0, {}},
       {12, 1, 0, {}},
-      {14, 1, 0, ring_identity},
-      {26, 2, 0, {}},
-      {28, 2, 0, [] { frame(46); }},
-      {40, 3, 0, {}},
-      {42, 3, 0, [] { frame(35); }},
-      {54, 3, 1, {}},
+      {312, 2, 0, {}},
+      {314, 2, 0, ring_identity},
+      {326, 3, 0, {}},
+      {328, 3, 0, [] { frame(46); }},
+      {340, 4, 0, {}},
+      {342, 4, 0, [] { frame(35); }},
+      {354, 4, 1, {}},
   });
+  // A receive error after a publication restarts the exchange. The cycle
+  // stays published until it is stale, then leaves no readings or flags.
+  run({
+      {0, 0, 0, {}},
+      {12, 1, 0, {}},
+      {312, 2, 0, {}},
+      {314, 2, 0, ring_identity},
+      {326, 3, 0, {}},
+      {328, 3, 0, [] { frame(46); }},
+      {340, 4, 0, {}},
+      {342, 4, 0,
+       [] {
+         frame(35);
+         ring[11] = 4; // Oil protection.
+       }},
+      {354, 4, 1, {}},
+      {356, 4, 2, [] { events.push_back({UART_FRAME_ERR}); }},
+      {360, 4, 3, {}},
+      // Both reads were answered, so the retry needs no flush. Unanswered.
+      {656, 5, 4, {}},
+      {1341, 5, 5, {}},
+      {1342, 5, 5, {}},
+  });
+  assert(tx[4] == "S");
+  assert(snapshot.link == cluster::LinkState::Stale);
+  assert(snapshot.rejected_frames == 2);
+  assert(snapshot.protection_flags == 0);
+  assert(!snapshot.get(cluster::Metric::PulseWidthMs).present());
   run({
       {0, 0, 0, {}},
       {12, 1, 0, [] { full_tx = false; }},
@@ -134,5 +168,6 @@ int main() {
   });
   assert(snapshot.link == cluster::LinkState::TransportFault);
   std::cout << "PASS: UART adapter FIFO, ISR migration, FSM, pending error, "
-               "quiet publication and uncertain TX\n";
+               "quiet publication, zero flush, bridged rejection and "
+               "uncertain TX\n";
 }

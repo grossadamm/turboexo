@@ -1,5 +1,7 @@
 #include "platform.hpp"
 
+#include <algorithm>
+
 #include "cluster/dashboard.hpp"
 #include "cluster/observations.hpp"
 #include "esp_log.h"
@@ -16,6 +18,7 @@ namespace {
 
 constexpr char kTag[] = "cluster";
 constexpr uint64_t kFramePeriodMs = 33;
+constexpr uint64_t kLoopPeriodMs = 10;
 
 void report_failure(const char* operation, esp_err_t err)
 {
@@ -48,9 +51,9 @@ public:
     void run();
 
 private:
-    bool update_source(uint64_t now);
+    bool update_source(uint64_t now, bool frame_due);
     void update_controls(uint64_t now);
-    void render(uint64_t now);
+    void render(uint64_t now, bool frame_due);
 
     ViewState view_{};
     History history_{};
@@ -68,7 +71,6 @@ private:
     // Observation ages and trace positions share a clock that stops on pause.
     ReplayTimeline replay_clock_{};
     bool replay_wrapped_ = false;
-    uint64_t replay_sample_at_ms_ = 0;
     uint32_t replay_sample_offset_ms_ = 0;
 #endif
 #ifdef CONFIG_CLUSTER_ADS1115
@@ -76,7 +78,7 @@ private:
 #endif
 };
 
-bool App::update_source(uint64_t now)
+bool App::update_source(uint64_t now, [[maybe_unused]] bool frame_due)
 {
     const Snapshot previous = view_.telemetry;
 #ifdef CONFIG_CLUSTER_LIVE
@@ -97,12 +99,11 @@ bool App::update_source(uint64_t now)
 #else
     const auto advance = replay_clock_.advance(now, view_.replay_paused);
     replay_wrapped_ |= advance.wrapped;
-    if (!view_.replay_paused &&
-        (advance.wrapped || advance.reached_end || now >= replay_sample_at_ms_)) {
+    // Sample on the pass that renders, so each frame presents its own offset.
+    if (!view_.replay_paused && (advance.wrapped || advance.reached_end || frame_due)) {
         replay_sample_offset_ms_ = replay_clock_.offset_ms();
         view_.telemetry = replay_sample(replay_sample_offset_ms_, replay_clock_.now_ms());
         replay_history(replay_sample_offset_ms_, replay_clock_.now_ms(), history_);
-        replay_sample_at_ms_ = now + kFramePeriodMs;
     }
 
 #endif
@@ -143,13 +144,16 @@ void App::update_controls(uint64_t now)
 #endif
 }
 
-void App::render(uint64_t now)
+void App::render(uint64_t now, bool frame_due)
 {
-    if (now < next_frame_ms_) {
-        return;
-    }
-    next_frame_ms_ = now + kFramePeriodMs;
-    if (lvgl_port_lock(5)) {
+    // A frame stays due while the LVGL task holds the lock mid-render, so the
+    // next pass retries it instead of waiting another whole period.
+    if (frame_due && lvgl_port_lock(5)) {
+        // Keep the cadence unless an entire period has already been missed.
+        next_frame_ms_ += kFramePeriodMs;
+        if (next_frame_ms_ <= now) {
+            next_frame_ms_ = now + kFramePeriodMs;
+        }
 #ifdef CONFIG_CLUSTER_LIVE
         dashboard_.update(view_, history_, now, false, now);
 #else
@@ -192,7 +196,7 @@ void App::run()
     first_frame_deadline_ms_ = started + 1000;
 #ifndef CONFIG_CLUSTER_LIVE
     replay_clock_.reset(started);
-    update_source(started);
+    update_source(started, true);
 #endif
 
     if (!lvgl_port_lock(250)) {
@@ -207,6 +211,10 @@ void App::run()
 
 #ifdef CONFIG_CLUSTER_LIVE
     uart_available_ = check_peripheral(view_, UartFault, "Telemetry UART", start_uart());
+    if (!uart_available_) {
+        // Nothing can be sent, so the screen must not ask for an ECU reset.
+        view_.telemetry.link = LinkState::Stale;
+    }
 #endif
 #ifdef CONFIG_CLUSTER_ADS1115
     check_peripheral(view_, AdcFault, "ADS1115", start_adc());
@@ -216,7 +224,9 @@ void App::run()
 #endif
 
     while (true) {
-        const bool new_sample = update_source(now_ms());
+        const uint64_t pass_started = now_ms();
+        const bool frame_due = pass_started >= next_frame_ms_;
+        const bool new_sample = update_source(pass_started, frame_due);
         const uint64_t now = now_ms();
         update_controls(now);
         const auto save_result = preferences_.save_if_settled(view_, now);
@@ -235,7 +245,7 @@ void App::run()
 #else
         (void)new_sample;
 #endif
-        render(now);
+        render(now, frame_due);
 #ifdef CONFIG_CLUSTER_SD_LOGGING
         // Mount the card only after the first dashboard frame.
         if (!logger_started && display_ready()) {
@@ -243,7 +253,12 @@ void App::run()
             report_failure("SD logging worker", start_logger());
         }
 #endif
-        vTaskDelay(pdMS_TO_TICKS(10));
+        // Wake for the next frame on time instead of rounding it up to the
+        // control-polling period.
+        const uint64_t finished = now_ms();
+        const uint64_t wait_ms = next_frame_ms_ > finished ?
+                                 std::min(next_frame_ms_ - finished, kLoopPeriodMs) : 1;
+        vTaskDelay(std::max<TickType_t>(1, pdMS_TO_TICKS(wait_ms)));
     }
 }
 

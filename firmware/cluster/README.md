@@ -25,6 +25,9 @@ study's scripted sweep and warning are excluded from firmware.
   and a separate bounded queue owns SD writes.
 - `ui/` is the shared native renderer. `host/` provides deterministic captures
   and the optional SDL window; generated licensed assets are in `assets/`.
+  An update that would paint the same pixels as the frame on the panel is not
+  rendered. `same_picture` in `ui/dashboard.cpp` must compare every input the
+  drawing code reads.
 
 ## Delivered device
 
@@ -153,6 +156,8 @@ Three external active-low buttons to ground use internal pull-ups:
 | Replay | 21 / 19 | Pauses/resumes replay; does not send ECU commands |
 
 Mode and brightness preferences are saved after changes settle, not every frame.
+A full or incompatible preferences partition is erased at boot and starts again
+from the defaults.
 Native default is Street; saved mode takes precedence. BOOT and RESET on the
 module remain service/recovery controls. `CONFIG_CLUSTER_PANEL_ROTATE_270`
 selects the alternative landscape mounting orientation.
@@ -171,7 +176,9 @@ communication. This is an operator action for the legacy serial parser, not a
 build-approval prompt. The ECU's legacy parser can wait indefinitely for an
 interrupted command; restarting only the dash does not reset it. An uncertain or
 partial UART transmission returns to an inhibited fault and requires another
-actual ECU reset and confirmation. No automatic NUL-padding recovery is used.
+actual ECU reset and confirmation. Zero padding is not used to recover from
+that state. If the UART itself fails to start, no request can be sent and the
+header reads ECU offline with `CHECK: UART` instead of the reset prompt.
 
 ## ECU connection and data qualification
 
@@ -206,6 +213,16 @@ Transport freshness, sensor qualification and ECU protection flags are separate:
 
 - Data older than 1,000 ms becomes unavailable, including history gaps. A bad
   sensor field does not suppress unrelated readings or ECU protection flags.
+- A rejected reply, receive error or missed deadline restarts the exchange from
+  the identity request. The last complete cycle stays displayed meanwhile, and
+  the link reads offline only if no new cycle arrives within those 1,000 ms.
+- Six zero bytes precede the identity request after a confirmed reset and after
+  any read request that got no valid reply. The ECU waits without a timeout for
+  the six bytes that follow `r`. If it lost one, the next byte it receives
+  becomes the high byte of the reply length, and firmware 202501 never returns
+  from a length of 256 or more. Zeros complete such a request with a bounded
+  reply or none, and an idle parser ignores them. The identity request follows
+  300 ms later. This does not cover a request byte corrupted on the wire.
 - `CONFIG_CLUSTER_ECU_VSS` enables a verified ECU speed source. Wire km/h becomes
   displayed mph. A disabled/unconfigured source is not interpreted as measured
   zero.
@@ -213,8 +230,9 @@ Transport freshness, sensor qualification and ECU protection flags are separate:
   Raw sensor calibration and hardware operation still require bench comparison.
 - Tuning's raw AFR is diagnostic while readiness is unverified. The reported
   target is withheld through a conservative observed-running startup interval
-  of configured EGO delay plus one second, reset by stop, crank, sync loss or
-  stale/reconnected data. The ECU uptime byte is not its runSecs timer.
+  of configured EGO delay plus one second, reset by stop, crank, sync loss, an
+  ECU restart or data that went stale. The ECU uptime byte is not its runSecs
+  timer.
 - Boost is MAP minus barometric pressure converted to psi; it retains vacuum's
   negative sign. Gauge bounds are display limits, not warning or operating
   limits. Numeric out-of-range readings are not silently clamped to the bar.
@@ -241,6 +259,10 @@ outside its measured count range is unavailable rather than extrapolated.
 The bus stays disabled when no valid profile is supplied. Enabled bus failures
 invalidate the affected readings without blocking telemetry or display work.
 
+Fuel is averaged with a 15-second time constant, so the gauge and the log follow
+the level and not slosh. The first reading after boot, a failed conversion or an
+out-of-range count is shown as measured. Oil temperature is not averaged.
+
 ## Optional microSD logging
 
 `CONFIG_CLUSTER_SD_LOGGING` mounts an existing FAT card without formatting it.
@@ -252,7 +274,8 @@ presentation clock. CSV rows carry per-value quality so raw,
 missing and simulated inputs remain distinguishable. These are comma-delimited
 cluster records, not TunerStudio MLG files or its semicolon-separated exports.
 
-The screen indicates recording or logging errors/drops. Fresh local ADC
+The screen indicates recording or logging errors/drops. A card that is absent
+at boot is not an error: the session runs without a log indicator. Fresh local ADC
 observations and validity changes are logged even while the ECU link is offline
 or disarmed. Card absence, removal,
 or a write failure does not stop gauges. Logging does not automatically remount

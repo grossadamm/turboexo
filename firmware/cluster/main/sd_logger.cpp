@@ -215,15 +215,17 @@ void run_logger(void*)
     }
 
     FILE* file = err == ESP_OK ? open_unique_file() : nullptr;
+    LogState stopped = LogState::Fault;
     if (file) {
         log_samples(file);
         ESP_LOGW(kTag, "Logging stopped after media removal or an I/O failure");
     } else if (err == ESP_ERR_NOT_FOUND) {
         ESP_LOGI(kTag, "No SD card detected");
+        stopped = LogState::NoCard;
     } else {
         ESP_LOGW(kTag, "SD logging unavailable: %s", err == ESP_OK ? "file open failed" : esp_err_to_name(err));
     }
-    state.store(LogState::Fault, std::memory_order_relaxed);
+    state.store(stopped, std::memory_order_relaxed);
     if (file) {
         std::fclose(file);
     }

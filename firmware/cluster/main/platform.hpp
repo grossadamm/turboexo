@@ -91,7 +91,8 @@ bool take_adc_sample(LocalSensors& sample);
 #endif
 
 #ifdef CONFIG_CLUSTER_SD_LOGGING
-enum class LogState : uint8_t { Starting, Active, Fault };
+// NoCard is a session without logging, not an error.
+enum class LogState : uint8_t { Starting, Active, NoCard, Fault };
 esp_err_t start_logger();
 LogState log_state();
 bool enqueue_log(const Snapshot& snapshot);

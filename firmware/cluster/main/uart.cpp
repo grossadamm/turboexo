@@ -178,10 +178,15 @@ void run_uart(void* argument)
         }
 
         client.take_snapshot(latest);
-        if (client.state() != LinkState::Live) {
-            latest = {};
-        }
         client.expire(latest, now_ms());
+        if (latest.link != LinkState::Live) {
+            // An offline link carries no readings or ECU flags, including
+            // one that aged out while a busy line kept tick() from running.
+            Snapshot offline{};
+            offline.link = latest.link;
+            offline.rejected_frames = latest.rejected_frames;
+            latest = offline;
+        }
         xQueueOverwrite(telemetry_queue, &latest);
         vTaskDelay(std::max<TickType_t>(1, pdMS_TO_TICKS(2)));
     }

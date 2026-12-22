@@ -2,6 +2,7 @@
 
 #include <array>
 #include <cerrno>
+#include <cmath>
 #include <cstdlib>
 
 #include "cluster/calibration.hpp"
@@ -19,6 +20,8 @@ constexpr char kTag[] = "cluster_ads";
 constexpr uint8_t kConfigRegister = 0x01;
 constexpr uint8_t kConversionRegister = 0x00;
 constexpr int kTransferTimeoutMs = 20;
+// Fuel moves in the tank. The gauge follows the level, not the slosh.
+constexpr float kFuelAverageMs = 15000;
 
 struct Profile {
     explicit Profile(float low, float high) : minimum(low), maximum(high) {}
@@ -122,9 +125,19 @@ Reading sample_channel(const Profile& profile, unsigned channel, bool& fault)
 void run_adc(void*)
 {
     bool previous_fault = false;
+    Reading fuel_average{};
     while (true) {
         LocalSensors next{};
         next.fuel = sample_channel(fuel_profile, 0, next.fault);
+        // The first reading, and the first after a failed or out-of-range
+        // one, is shown as measured.
+        if (next.fuel.present() && fuel_average.present()) {
+            const float elapsed_ms = static_cast<float>(next.fuel.observed_ms -
+                                                        fuel_average.observed_ms);
+            next.fuel.value = fuel_average.value + (next.fuel.value - fuel_average.value) *
+                                                   (1 - std::exp(-elapsed_ms / kFuelAverageMs));
+        }
+        fuel_average = next.fuel;
         next.oil_temp = sample_channel(oil_temp_profile, 1, next.fault);
         if (next.fault != previous_fault) {
             if (next.fault) {

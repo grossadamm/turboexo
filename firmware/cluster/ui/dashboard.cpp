@@ -515,6 +515,47 @@ void tuning(lv_layer_t *l, const ViewState &v, const History &h, uint64_t now) {
     text(l, xx[i], 710, 240, out, &cluster_text_34);
   }
 }
+// True when draw_event would paint the same pixels for both states. Anything
+// the drawing code starts to read must also be compared here.
+bool same_picture(const ViewState &a, const InstrumentMotion &a_motion,
+                  const History &a_history, uint64_t a_now, const ViewState &b,
+                  const InstrumentMotion &b_motion, const History &b_history,
+                  uint64_t b_now) {
+  const auto &s = a.telemetry, &t = b.telemetry;
+  if (a.mode != b.mode || a.replay_paused != b.replay_paused ||
+      a.peripheral_faults != b.peripheral_faults ||
+      a.logging_active != b.logging_active ||
+      a.logging_fault != b.logging_fault ||
+      !a.log_dropped != !b.log_dropped || s.link != t.link ||
+      s.engine_flags != t.engine_flags ||
+      s.protection_flags != t.protection_flags ||
+      s.synchronized != t.synchronized ||
+      s.target_echo_possible != t.target_echo_possible ||
+      a_motion.available != b_motion.available ||
+      a_motion.rpm != b_motion.rpm || a_motion.trail != b_motion.trail)
+    return false;
+  for (size_t i = 0; i < kMetricCount; i++) {
+    const auto &r = s.values[i], &q = t.values[i];
+    const bool shown = fresh(r, a_now);
+    if (r.quality != q.quality || shown != fresh(q, b_now) ||
+        (shown && r.value != q.value) ||
+        a_motion.value(Metric(i)) != b_motion.value(Metric(i)))
+      return false;
+  }
+  if (a.mode != Mode::Tuning)
+    return true;
+  // The traces scroll with the clock.
+  if (a_history.size() != b_history.size() ||
+      (a_history.size() != 0 && a_now != b_now))
+    return false;
+  for (size_t i = 0; i < a_history.size(); i++) {
+    const auto &p = a_history.at(i), &q = b_history.at(i);
+    if (p.time_ms != q.time_ms || p.rpm != q.rpm || p.map_kpa != q.map_kpa ||
+        p.tps_percent != q.tps_percent || p.valid_mask != q.valid_mask)
+      return false;
+  }
+  return true;
+}
 } // namespace
 void Dashboard::create(lv_obj_t *parent) {
   root_ = lv_obj_create(parent);
@@ -528,12 +569,18 @@ void Dashboard::create(lv_obj_t *parent) {
 }
 void Dashboard::update(const ViewState &v, const History &h, uint64_t now,
                        bool wrapped, uint64_t wall_ms) {
-  startup_ms_ = startup_.step(v, wall_ms);
+  const uint32_t startup_ms = startup_.step(v, wall_ms);
+  const InstrumentMotion shown = motion_;
   motion_.update(v, now, wrapped);
+  // A frame identical to the one on the panel is not rendered again.
+  const bool unchanged =
+      startup_ms == startup_ms_ &&
+      same_picture(view_, shown, history_, now_, v, motion_, h, now);
+  startup_ms_ = startup_ms;
   view_ = v;
   history_ = h;
   now_ = now;
-  if (root_)
+  if (root_ && !unchanged)
     lv_obj_invalidate(root_);
 }
 void Dashboard::draw_event(lv_event_t *e) {
