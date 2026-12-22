@@ -2,6 +2,15 @@
 
 Current wiring assignments: [docs/WIRING.md](docs/WIRING.md).
 
+## 2026-12-22 — P4 sensor-carrier continuation preserved
+
+Current bench evidence, washer-stalk MODE decision, artifacts, and migration
+verification are in [P4 carrier commissioning](docs/hardware/p4-sensor-carrier/COMMISSIONING.md).
+Full-board soldering and 330 Ω between 3V3 and ground are user-confirmed;
+unpowered P1-to-ADC VDD/GND/SDA/SCL continuity and powered operation remain pending.
+The generated 30 × 22 layout is not a verified physical map of the user's
+18 × 24 board. No tune or firmware change accompanies this documentation.
+
 ## 2026-11-05 — Yellow-injector swap deferred; preparation preserved
 
 User plans to reinstall the same yellows, tentatively this coming weekend; no

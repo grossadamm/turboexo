@@ -35,6 +35,7 @@ tracked in STATUS.md. The OEM Spartan module has been replaced by a non-OEM unit
 
 ## Routing
 
+- **P4 sensor-carrier bench work:** [docs/hardware/p4-sensor-carrier/COMMISSIONING.md](docs/hardware/p4-sensor-carrier/COMMISSIONING.md) carries the latest physical confirmations and pending checks; generated layout coordinates are not verified on the actual board.
 - **3D-printed intake / ASA calibration:** [docs/ASA_PRINTING.md](docs/ASA_PRINTING.md).
 - **What now / latest tune to load:** start with [STATUS.md](STATUS.md).
 - **Tune edits:** inspect `CurrentTune.msq` and recent `restorePoints/` before editing;

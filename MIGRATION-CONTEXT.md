@@ -1,5 +1,14 @@
 # MacBook continuation — 2026-12-21
 
+**2026-12-22 update:** Migration verification passed: expected HEAD
+`aa1778c6aa3a3e25dc3447f19602bc325077d6bd`, all 131 manifest hashes, and all
+329 LFS file sizes/hashes at that revision. Git LFS 3.8.1 was already installed;
+`git lfs pull origin` succeeded. The independent layout checker passed without
+regeneration; viewer HTML and holder STL exist. The user subsequently authorized
+documentation, commit, and push to main, superseding the migration-only scope
+below. Current commissioning handoff:
+[docs/hardware/p4-sensor-carrier/COMMISSIONING.md](docs/hardware/p4-sensor-carrier/COMMISSIONING.md).
+
 User authorized migration via repository checkpoint and a new continuation because T3 thread moves reject Git LFS. This checkpoint preserves the prior checkout and all 131 untracked session artifacts. Original branch/working tree remain untouched. Do not merge this older checkpoint into main without reviewing newer work. Read AGENTS.md and STATUS.md for engine work; this thread's focus is sensor-carrier commissioning.
 
 ## Confirmed versus pending

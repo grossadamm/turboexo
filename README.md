@@ -17,6 +17,7 @@ specifications; consult newer status entries for superseded statements.
 
 ## ESP32-P4 cluster
 
+[Sensor-carrier commissioning and pending bench checks](docs/hardware/p4-sensor-carrier/COMMISSIONING.md) ·
 [Native firmware, build and bench guide](firmware/cluster/README.md) ·
 [Accepted animated mocks](dashboard/esp32p4-mocks/README.md)
 
