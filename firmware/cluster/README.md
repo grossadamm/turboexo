@@ -122,7 +122,8 @@ The side rails, cage, rear body, seat, wheels and rear wing are proportioned fro
 The front wing depicts the planned addition. Edit the generator and rerun
 it to change the car. The near-side cage rail blends into the saved Arctic
 view. Street and Track sweep the tach to the end of the scale and back.
-Tuning transitions into the trace view. The sequence lasts 2.55 seconds. It uses LVGL drawing commands
+In Street, the gold slash in the X sweeps left to reveal the current speed
+readout, including the usual missing-data dashes. Tuning transitions into the trace view. The sequence lasts 2.55 seconds. It uses LVGL drawing commands
 and the existing display buffers. The sweep never enters telemetry, history, or logs.
 
 The ECU reset prompt stays visible on the live build. Local fuel and oil

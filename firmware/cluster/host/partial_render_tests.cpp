@@ -205,13 +205,19 @@ std::vector<std::vector<uint16_t>> render(bool partial, const char *out) {
                                 1390,
                                 1500,
                                 1690,
+                                1860,
+                                1920,
                                 2050,
+                                2120,
+                                2290,
+                                2320,
                                 2440,
                                 Startup::kDurationMs - 1,
                                 Startup::kDurationMs};
   for (auto mode : {Mode::Street, Mode::Track, Mode::Tuning}) {
     ViewState v;
     v.mode = mode;
+    v.telemetry.set(Metric::SpeedMph, 123, Quality::Valid, 100000);
     History h;
     dashboard.begin_startup(start_wall, mode);
     std::fill(frame.begin(), frame.end(), 0xdead);

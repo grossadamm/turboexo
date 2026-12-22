@@ -307,10 +307,14 @@ void street(lv_layer_t *l, const ViewState &v, uint64_t now,
            scale_mark(motion, i * 500.f, 365.f), LV_TEXT_ALIGN_CENTER);
     }
   }
-  if (ms >= 2050) {
+  if (ms >= intro::kSpeedRevealMs) {
+    // The moving X covers the unrevealed portion of the normal readout.
     char b[48];
     val(b, sizeof b, get(s, Metric::SpeedMph), now);
     text(l, 330, 220, 620, b, &cluster_num_220, ink, LV_TEXT_ALIGN_CENTER);
+  }
+  if (ms >= 2050) {
+    char b[48];
     text(l, 540, 404, 200, "MPH", &cluster_text_34, muted, LV_TEXT_ALIGN_CENTER);
     val(b, sizeof b, get(s, Metric::Rpm), now);
     lv_point_t size{};
@@ -326,7 +330,7 @@ void street(lv_layer_t *l, const ViewState &v, uint64_t now,
     text(l, left + size.x + 12, 480, unit_size.x + 4, "RPM", &cluster_text_26,
          muted);
     if (ms < Startup::kDurationMs)
-      intro::reveal(l, {320, 215, 960, 540}, intro::ease(ms, 2050, 2350));
+      intro::reveal(l, {320, 400, 960, 540}, intro::ease(ms, 2050, 2350));
   }
 }
 

@@ -83,15 +83,6 @@ void fill(lv_layer_t *l, const Point *p, int count, uint32_t color,
       line(l, a, b, color, 2);
   }
 }
-template <class Map>
-void face(lv_layer_t *l, Path path, Map map, uint32_t color) {
-  std::array<Point, 8> p;
-  int count = 0;
-  for (auto q : path)
-    p[count++] = map(q);
-  fill(l, p.data(), count, color);
-}
-
 // The car is a millimetre model: x forward from the front axle, y to its
 // left, z up from the ground. See tools/generate_startup_model.py for which
 // parts come from the scans.
@@ -515,27 +506,68 @@ void morph(lv_layer_t *l, Mode mode, uint32_t ms) {
 
 // The lettering is drawn in its own slanted 863 x 76 coordinate system.
 // A single moving reflection picks out the letters and the gold cut in X.
-void wordmark(lv_layer_t *l, uint32_t ms, bool live) {
+// The slash in the X grows to digit height, then sweeps right to left.
+// Use the same edge to clip the convex letter shapes and mask the speed.
+struct Slash {
+  Point top, bottom;
+  float xAt(float y) const {
+    return top.x + (bottom.x - top.x) * (y - top.y) / (bottom.y - top.y);
+  }
+};
+
+void wordmark(lv_layer_t *l, uint32_t ms, bool live, bool street) {
   float up = ease(ms, 1280, 1770);
   // Leave room for the front wing and the local sender row on live builds.
   float scale = (live ? .54f : .968f) * (1 - up) + .708f * up;
   float cx = live ? 406.f + 238.f * up : 644.f;
   float cy = (live ? 535.f : 639.f) * (1 - up) + 363 * up;
-  float level = ease(ms, 365, 674) * (1 - ease(ms, 1850, 2070));
-  if (l->_clip_area.y1 > cy + 70 || l->_clip_area.y2 < cy - 45 || level <= 0)
+  bool wipe = street && ms >= 1800;
+  float level = ease(ms, 365, 674) *
+                (1 - (street ? ease(ms, 2100, 2240) : ease(ms, 1850, 2070)));
+  if (wipe ? (l->_clip_area.y1 > 415 || l->_clip_area.y2 < 204)
+           : (l->_clip_area.y1 > cy + 70 || l->_clip_area.y2 < cy - 45))
     return;
+  float grow = wipe ? ease(ms, 1800, kSpeedRevealMs) : 0;
+  cy -= 48 * grow;
+  float travel = ease(ms, kSpeedRevealMs, kSpeedRevealEndMs);
+  Slash slash{blend(Point{862, 333}, {924 - 498 * travel, 208}, grow),
+              blend(Point{752, 411}, {828 - 498 * travel, 396}, grow)};
+  if (wipe && ms >= kSpeedRevealMs) {
+    Point mask[] = {{320, 215}, {slash.xAt(215), 215},
+                    {slash.xAt(399), 399}, {320, 399}};
+    fill(l, mask, 4, 0);
+  }
   float sweep = -110 + 1200 * ease(ms, 575, 1075);
   auto draw = [&](int x, Path shape, uint32_t color = 0) {
+    if (level <= 0)
+      return;
     auto map = [&](Point p) {
       return Point{cx + scale * (x + p.x - 431 - .268f * (p.y - 38)),
                    cy + scale * (p.y - 38)};
     };
     float shine = std::max(0.f, 1 - std::abs(sweep - x - 50) / 128);
-    face(l, shape, map,
-         tint(color     ? color
-              : x < 545 ? 0xe2ece5
-                        : 0x82dc46,
-              level, shine));
+    // Retract the last letters into the expanding slash before it
+    // starts to travel. Each convex path gains at most one vertex.
+    Point polygon[8];
+    int count = 0;
+    Point a = map(*(shape.end() - 1));
+    float margin = 200 * (1 - grow);
+    for (Point vertex : shape) {
+      Point b = map(vertex);
+      if (!wipe) {
+        polygon[count++] = b;
+        continue;
+      }
+      float da = a.x - slash.xAt(a.y) - margin;
+      float db = b.x - slash.xAt(b.y) - margin;
+      if ((da <= 0) != (db <= 0))
+        polygon[count++] = blend(a, b, da / (da - db));
+      if (db <= 0)
+        polygon[count++] = b;
+      a = b;
+    }
+    uint32_t base = color ? color : x < 545 ? 0xe2ece5 : 0x82dc46;
+    fill(l, polygon, count, tint(base, level, shine));
   };
   auto loop = [&](int x) {
     draw(x, {{0, 15}, {16, 0}, {86, 0}, {101, 14}, {74, 19}, {27, 19}});
@@ -571,6 +603,15 @@ void wordmark(lv_layer_t *l, uint32_t ms, bool live) {
   draw(638, {{0, 0}, {34, 0}, {116, 76}, {81, 76}});
   draw(638, {{-3, 76}, {82, 0}, {117, 0}, {32, 76}});
   loop(762);
+  if (wipe) {
+    float fade = 1 - ease(ms, 2180, kSpeedRevealEndMs);
+    float w = (5.7f - 3 * grow) * fade;
+    Point edge[] = {{slash.top.x - w, slash.top.y}, {slash.top.x + w, slash.top.y},
+                    {slash.bottom.x + w, slash.bottom.y},
+                    {slash.bottom.x - w, slash.bottom.y}};
+    fill(l, edge, 4, tint(0xf7c96b, fade));
+    return;
+  }
   draw(638, {{-44, 106}, {81, -5}, {97, -5}, {-28, 106}}, 0xf7c96b);
 }
 } // namespace
@@ -583,7 +624,7 @@ void signature(lv_layer_t *l, Mode mode, uint32_t ms, bool live) {
         .draw();
   if (ms >= 920 && ms < kHandoffMs && l->_clip_area.y1 < 410)
     morph(l, mode, ms);
-  if (ms >= 365 && ms < 2070)
-    wordmark(l, ms, live);
+  if (ms >= 365 && ms < (mode == Mode::Street ? kSpeedRevealEndMs : 2070))
+    wordmark(l, ms, live, mode == Mode::Street);
 }
 } // namespace cluster::intro
