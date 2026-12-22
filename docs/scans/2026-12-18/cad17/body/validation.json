@@ -1,0 +1,130 @@
+{
+  "source": "Body scan 01/Body surface mm.ply",
+  "front_crop_triangles": 640200,
+  "scan_crop_opening_xyz_bounds_mm": [
+    [
+      1220.039,
+      -255.705,
+      -492.703
+    ],
+    [
+      1266.631,
+      352.253,
+      -281.87
+    ]
+  ],
+  "exterior_step": {
+    "faces": 5,
+    "edges": 20
+  },
+  "opening_step": {
+    "faces": 0,
+    "edges": 5
+  },
+  "continuity_profile_step": {
+    "faces": 0,
+    "edges": 1
+  },
+  "continuity_step": {
+    "faces": 1,
+    "edges": 4
+  },
+  "mount_step": {
+    "faces": 0,
+    "edges": 7
+  },
+  "surfaces": {
+    "Driver cheek": {
+      "observed_fit_nodes": 1883,
+      "fit_nodes": 1904,
+      "candidates": 493,
+      "compared": 485,
+      "abs_x_error_mm_p50_p90_p95_max": [
+        0.043,
+        0.315,
+        0.562,
+        1.906
+      ],
+      "area_mm2": 11964.2
+    },
+    "Driver brow transition": {
+      "observed_fit_nodes": 367,
+      "fit_nodes": 392,
+      "candidates": 116,
+      "compared": 107,
+      "abs_x_error_mm_p50_p90_p95_max": [
+        0.123,
+        1.363,
+        1.707,
+        2.594
+      ],
+      "area_mm2": 6291.1
+    },
+    "Upper brow dropout continuity": {
+      "observed_fit_nodes": 3077,
+      "fit_nodes": 3920,
+      "candidates": 1015,
+      "compared": 790,
+      "abs_x_error_mm_p50_p90_p95_max": [
+        0.047,
+        0.386,
+        0.635,
+        8.489
+      ],
+      "area_mm2": 68162.0
+    },
+    "Upper brow": {
+      "observed_fit_nodes": 4056,
+      "fit_nodes": 4144,
+      "candidates": 1073,
+      "compared": 1046,
+      "abs_x_error_mm_p50_p90_p95_max": [
+        0.036,
+        0.418,
+        0.764,
+        13.068
+      ],
+      "area_mm2": 73086.0
+    },
+    "Passenger cheek": {
+      "observed_fit_nodes": 1652,
+      "fit_nodes": 1680,
+      "candidates": 435,
+      "compared": 427,
+      "abs_x_error_mm_p50_p90_p95_max": [
+        0.036,
+        0.223,
+        0.413,
+        1.053
+      ],
+      "area_mm2": 9240.1
+    },
+    "Lower lip": {
+      "observed_fit_nodes": 7844,
+      "fit_nodes": 8120,
+      "candidates": 2117,
+      "compared": 2063,
+      "abs_x_error_mm_p50_p90_p95_max": [
+        0.032,
+        0.375,
+        0.704,
+        13.609
+      ],
+      "area_mm2": 96936.6
+    }
+  },
+  "driver_support_holes": [
+    {
+      "x_mm": 1111.76,
+      "z_mm": -584.79,
+      "diameter_mm": 6.53,
+      "observed_wall_samples": 500
+    },
+    {
+      "x_mm": 1210.81,
+      "z_mm": -575.09,
+      "diameter_mm": 6.5,
+      "observed_wall_samples": 758
+    }
+  ]
+}

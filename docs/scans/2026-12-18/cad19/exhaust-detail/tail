@@ -1,0 +1,41 @@
+const c=document.querySelector('canvas'),ctx=c.getContext('2d'),$=s=>document.getElementById(s),views=[
+['Assembly',[394,280,-155],.51,.69,192,'270,822 scan points. Teal shows fitted surfaces. Amber shows extrapolated geometry, including the V-band envelope.'],
+['Plug',[382,332,-144],.28,.49,53,'The corrected plug face tilts 26.1° from the old plane. The dashed pink line shows the old orientation. The bung measures 25.84 mm across.'],
+['O₂ sensor',[355,243,-185],1.32,.24,83,'The sensor body steps from 17.64 to 15.19 mm in diameter. Its hidden tip and internal threads were not scanned.'],
+['Clamp stud',[439,278,-125],.38,.26,65,'The stud measures 7.56 mm across the fitted thread envelope. The nut estimate relies on one visible flat.']]
+let i=0,a,b,span,center,drag
+function select(j){i=j;[,center,a,b,span]=views[j];$('info').textContent=views[j][5];[...$('views').children].forEach((o,k)=>o.classList.toggle('active',j===k));draw()}
+views.forEach(([name],j)=>{let el=document.createElement('button');el.textContent=name;el.onclick=()=>select(j);$('views').append(el)})
+function draw(){
+const w=c.width=c.clientWidth*2,h=c.height=c.clientHeight*2,scale=Math.min(h,w*1.12)/span,C=Math.cos(a),S=Math.sin(a),B=Math.sin(b),D=Math.cos(b)
+function project([x,y,z]){x-=center[0];y-=center[1];z-=center[2];return [w/2+scale*(C*x+S*y),h/2-scale*(-S*B*x+C*B*y+D*z),S*D*x-C*D*y+B*z]}
+ctx.fillStyle='#0b1420';ctx.fillRect(0,0,w,h)
+if($('scan').checked){
+ctx.fillStyle=($('fit').checked||$('inf').checked)?'#b0c7da50':'#cfe6f98a'
+let k=drag?12:3
+for(let j=0;j<raw.length;j+=k){
+let x=raw[j]/100+395-center[0],y=raw[j+1]/100+280-center[1],z=raw[j+2]/100-155-center[2],u=w/2+scale*(C*x+S*y),v=h/2-scale*(-S*B*x+C*B*y+D*z)
+if(u>=0&&u<w&&v>=0&&v<h)ctx.fillRect(u,v,2,2)
+}}
+let tris=[]
+for(let [name,t,verts,faces] of models){
+if(!$(t?'inf':'fit').checked)continue
+let p=verts.map(project)
+for(let [l,m,n] of faces){let A=p[l],F=p[m],G=p[n],x=F[0]-A[0],y=F[1]-A[1],z=(F[2]-A[2])*scale,u=G[0]-A[0],v=G[1]-A[1],r=(G[2]-A[2])*scale,X=y*r-z*v,Y=z*u-x*r,Z=x*v-y*u,L=Math.hypot(X,Y,Z)||1
+let f=.45+.55*Math.abs((-.33*X-.61*Y+.72*Z)/L)
+tris.push([A[2]+F[2]+G[2],A,F,G,t?'rgb('+[248*f,173*f,74*f]+')':'rgb('+[65*f,237*f,219*f]+')',name.startsWith('V-band')])}}
+tris.sort((a,b)=>a[0]-b[0])
+for(let [,A,F,G,color,band] of tris){ctx.globalAlpha=band?.15:1;ctx.fillStyle=ctx.strokeStyle=color;ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(...A.slice(0,2));ctx.lineTo(...F.slice(0,2));ctx.lineTo(...G.slice(0,2));ctx.closePath();ctx.fill();if(!band)ctx.stroke()}
+ctx.globalAlpha=1
+function line(p,q,col){ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(...q);ctx.stroke()}
+if(i===1){ctx.setLineDash([9,6]);line(...[-13,13].map(t=>project([380.452+t,334.786,-134.812-.08667*t])),'#ff82a1');ctx.setLineDash([])}
+ctx.font='bold 24px system-ui';ctx.fillStyle='#d9ebfa'
+if(i===0)for(let [s,p,dx,dy] of [['Plug',[380,335,-135],-95,-68],['O₂ sensor',[355,240,-184],-14,95],['Stud',[443,279,-104],38,-32]]){let [x,y]=project(p);let tx=Math.min(w-ctx.measureText(s).width-16,Math.max(12,x+dx)),ty=Math.max(35,Math.min(h-48,y+dy));line([x,y],[tx,ty+5],'#cee1ef');ctx.lineWidth=7;ctx.strokeStyle='#0b1420';ctx.strokeText(s,tx,ty);ctx.fillText(s,tx,ty)}
+let mm=span>115?20:5;line([26,h-26],[26+mm*scale,h-26],'#deeaf7');ctx.font='22px system-ui';ctx.fillText(mm+' mm',26,h-40)
+}
+c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)}
+c.onpointermove=e=>{if(!drag)return;a-=(e.clientX-drag[0])*.009;b+=(e.clientY-drag[1])*.009;drag=[e.clientX,e.clientY];draw()}
+c.onpointerup=c.onpointercancel=()=>{drag=null;draw()}
+$('reset').onclick=()=>select(i);$('plus').onclick=()=>{span=Math.max(15,span*.78);draw()};$('minus').onclick=()=>{span=Math.min(400,span/.78);draw()}
+document.querySelectorAll('input').forEach(x=>x.onchange=draw);window.onresize=draw;select(0)
+</script>

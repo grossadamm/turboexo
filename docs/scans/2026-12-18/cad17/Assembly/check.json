@@ -1,0 +1,123 @@
+{
+  "measured": {
+    "files": [
+      "engine/step/measured/Crown section X415 driver.step",
+      "engine/step/measured/Crown section X415 passenger.step",
+      "engine/step/measured/Crown section X525 driver.step",
+      "engine/step/measured/Crown section X525 passenger.step",
+      "engine/step/measured/Crown section X600 driver.step",
+      "engine/step/measured/Crown section X600 passenger.step",
+      "engine/step/measured/Crown section X650 driver.step",
+      "engine/step/measured/Crown section X650 passenger.step",
+      "engine/step/measured/Crown section X735 passenger.step",
+      "engine/step/measured/Turbine ridge.step"
+    ],
+    "faces_edges_solids": [
+      0,
+      621,
+      0
+    ],
+    "bounds_mm": [
+      414.18199999999905,
+      -56.547,
+      -108.20814132681974,
+      735.661,
+      318.3787231445276,
+      -42.393
+    ]
+  },
+  "fit": {
+    "files": [
+      "dash/Head references.step",
+      "dash/Jacket sections.step",
+      "dash/inner jacket reference.step",
+      "dash/outer jacket reference.step",
+      "pipes/charge_pipe_0.step",
+      "pipes/charge_pipe_1.step",
+      "pipes/intake_elbow.step",
+      "hardware/Clamp stud.step",
+      "hardware/Plug bung.step",
+      "hardware/Plug face reference.step",
+      "hardware/Plug flange.step",
+      "hardware/Sensor barrel.step",
+      "hardware/Sensor bung.step",
+      "hardware/Sensor rear barrel.step",
+      "running/Driver sleeve patches.step",
+      "running/Driver spring fitted segment.step",
+      "running/Upper arm visible bands.step",
+      "body/Mount references.step",
+      "body/Nose exterior.step",
+      "body/Opening profiles.step",
+      "engine/step/fit/COP tab opening 1.step",
+      "engine/step/fit/COP tab opening 2.step",
+      "engine/step/fit/COP tab opening 3.step",
+      "engine/step/fit/COP tab opening 4.step",
+      "engine/step/fit/COP tab row.step",
+      "engine/step/fit/Cover crown driver.step",
+      "engine/step/fit/Cover crown passenger.step",
+      "engine/step/fit/Cover lateral axis.step",
+      "engine/step/fit/Cover long axis.step",
+      "engine/step/fit/Cover up axis.step",
+      "engine/step/fit/Discharge joint axis.step",
+      "engine/step/fit/Discharge joint exterior.step",
+      "engine/step/fit/Exhaust neck exterior.step",
+      "engine/step/fit/Intake side exterior.step",
+      "engine/step/fit/Turbo neck datum 06.step",
+      "engine/step/fit/Turbo neck datum refit 17.step",
+      "footwell/Footwell measured-fit.step"
+    ],
+    "faces_edges_solids": [
+      74,
+      1970,
+      1
+    ],
+    "bounds_mm": [
+      -349.0000001,
+      -295.34775428876776,
+      -588.0550000999431,
+      1356.1715191191968,
+      704.15044865882,
+      7.9876720620000725
+    ]
+  },
+  "inferred": {
+    "files": [
+      "dash/Trial sections.step",
+      "pipes/intake_trial_225.step",
+      "pipes/intake_trial_250.step",
+      "hardware/Inferred circumferences.step",
+      "hardware/Plug inferred hex.step",
+      "hardware/Sensor inferred hex.step",
+      "hardware/Stud nut inferred hex.step",
+      "hardware/V-band inferred envelope.step",
+      "body/Upper brow continuity profile.step",
+      "body/Upper brow continuity.step",
+      "engine/step/inferred/Bore 1 axis.step",
+      "engine/step/inferred/Bore 1 deck circle.step",
+      "engine/step/inferred/Bore 2 axis.step",
+      "engine/step/inferred/Bore 2 deck circle.step",
+      "engine/step/inferred/Bore 3 axis.step",
+      "engine/step/inferred/Bore 3 deck circle.step",
+      "engine/step/inferred/Bore 4 axis.step",
+      "engine/step/inferred/Bore 4 deck circle.step",
+      "engine/step/inferred/Crank axis.step",
+      "engine/step/inferred/Deck plane.step",
+      "engine/step/inferred/Hybrid model axis.step",
+      "footwell/Footwell base patches.step",
+      "footwell/Footwell inferred.step"
+    ],
+    "faces_edges_solids": [
+      153,
+      1938,
+      2
+    ],
+    "bounds_mm": [
+      -349.0000001,
+      -31.549514282,
+      -536.5000001,
+      1356.2651403591838,
+      712.4794819270002,
+      -38.43845362269
+    ]
+  }
+}

@@ -1094,3 +1094,229 @@ Preserved timestamped pre_units_fix copies and refreshed the prepared file check
 Verified XML parsing and byte equivalence apart from that label; all 64 cells remain
 zero, boost output remains Off, and the two corrected files match exactly.
 TunerStudio re-import and ECU readback remain unverified; no ECU write performed.
+
+
+## 2026-10-23 — Duplicate RPM endpoints repaired (disk only)
+
+- **Authorization/scope:** User delegated backup, RPM-axis repair and investigation of the90kPa endpoint dip. No injector, ignition, temperature compensation, boost control, protection or rev-limit settings changed. User's working target is10psi gauge, approximately200whp; this is a goal, not measured output.
+- **Backups:** `TurboExo_pre_rpm_axis_repair_2026-10-23_113958.msq` plus SHA256/provenance. A concurrent-save guard detected a lambda text-formatting-only save (numeric difference zero); preserved newer bytes in `TurboExo_pre_rpm_axis_repair_latest_2026-10-23_114000.msq` plus sidecars and based the edit on that snapshot.
+- **Prepared load file:** `TurboExo_rpm_axis_repair_PROVISIONAL_2026-10-23_113958.msq`, SHA256 and exact `.changes.json` alongside. CurrentTune matches at completion. Disk only; no ECU burn/readback or engine test.
+- **Axes:** VE last two bins6600/6600→6600/7200; AFR last three6500/6500/6500→6500/6600/7200. All other bins unchanged.7200 is the existing hard rev limit, not a new permitted operating speed.100RPM resolution verified against mainController.ini. This retains every existing unique RPM coordinate and extends endpoint values flat instead of inventing a high-RPM slope.
+- **VE cells:** Only final column changed, copied from first6600 column. Nine conflicts resolved: at26/30/36/40/46/50/66/70/90kPa,44→46,50→51,49→55,54→57,56→59,60→61,61→62,71→77,78→96 respectively. First15 columns unchanged. AFR/lambda cell values unchanged (their duplicate columns were already identical).
+- **Dip evidence/correction:**96/80 at the two6600 columns existed in April3 restore points and latest October18 14:20 restore; post-AutoTune capture has96/78. The latest hot log has19 samples at6300RPM or higher, including brief88–95kPa transients, so the earlier assertion of no high-RPM evidence would be incorrect. These brief readings do not establish steady calibration for either endpoint.
+- **Firmware finding:** Speeduino202501.7 `table3d_interpolate.cpp` clamps above-axis inputs to6600; `compute_bin_position` checks equality to the lower bin first and returns zero for identical endpoints. That selects the earlier6600 column (96 at90kPa), not the final78. Therefore the screenshot78→100 was NOT evidence of the previously claimed42% fuel rise in actual lookup. The repair preserves the ideal linear surface and makes endpoint values explicit; it is not a23% fueling increase at90kPa.
+- **Validation:** XML parses; complete constant comparison shows only veTable/rpmBins/rpmBinsAFR changed. Exactly9VEcells/3axis entries changed. Both repaired axes strictly increase and fit100RPM quantum. All other constants/attributes, all first15VEcolumns and AFR/lambda aliases preserved. A source-derived fixed-point lookup sweep over500–7500RPM in10RPM steps and16–200kPa in1kPa steps found no changes below6600RPM forVE or below6500 forAFR. Above these points, rounding can differ by at most1VE point or0.1AFR (382/884 sampled points respectively), despite identical ideal linear surfaces. This is a modeled firmware calculation, not an ECU readback/runtime test.
+- **Source:** https://github.com/speeduino/speeduino/blob/202501.7/speeduino/table3d_interpolate.cpp (find_bin_max, compute_bin_position, get3DTableValue). Boost cells remain provisional.
+
+
+## 2026-10-23 — Restore boost enable/mode at user request (disk only)
+
+User requested preserving ECU screenshot's On/Closed Loop after reviewing the
+October18 assistant change. Restored boostEnabled On and boostType Closed Loop
+in CurrentTune and `TurboExo_closed_loop_boost_preserved_2026-10-23_164813.msq`. Changed boostTable units label back to kPa for
+Closed Loop; all table values and axes, including today's repairs, unchanged.
+Backup: `TurboExo_pre_restore_closed_loop_boost_2026-10-23_164813.msq`; SHA256 sidecars provided.
+Exact diff validated: two setting values plus one units attribute only. No ECU
+write or independent full boost-configuration readback. This restores the two
+shown switches, not a claim that unseen ECU boost targets/duty tables match disk.
+Supersedes earlier Off/Open Loop plan; docs/BOOST_CONTROL_10PSI_PLAN.md remains a
+historical proposal and does not authorize changing mode back to Open Loop.
+
+
+
+## 2026-10-23 — Closed-loop 10 psi draft prepared (disk only)
+
+User explicitly requested preparing the closed-loop configuration. CurrentTune
+matches `TurboExo_closed_loop_10psi_PROVISIONAL_2026-10-23_165230.msq`; backup `TurboExo_pre_closed_loop_10psi_2026-10-23_165230.msq` plus checksum/change report alongside.
+On/Closed Loop/Simple retained. Targets now168kPa absolute across all RPM/TPS
+cells (~10psi at99kPa baro); this is a fixed absolute target, not baro-relative.
+Controller may seek this target at any TPS when the Baro enable condition is met.
+Base duty20% throughout; authority0–50%; sensitivity2000 and interval30ms use INI
+defaults. Duty values are provisional seeds, not measured valve calibration and
+50% is not a proven safe boost cap. Boost cut178kPa (~11.46psi at99kPa baro),10kPa
+above target; provisional margin. Baro enable/below-threshold0, pin12/34Hz,
+Spark Only protection and1500RPM gate retained. Fuel/injector/spark/IAT settings
+and repaired axes unchanged; this draft does not complete larger-injector or
+boost-fueling commissioning. No ECU write/readback. Validated XML,64-cell tables,
+exact seven-constant diff and all other constants/attributes preserved.
+Supersedes earlier mandatory open-loop proposal in docs/BOOST_CONTROL_10PSI_PLAN.md.
+
+
+
+## 2026-10-23 — Closed-loop idle draft for current warm idle (disk only)
+
+User requested closed-loop idle now. Prepared `TurboExo_closed_loop_idle_PROVISIONAL_2026-10-23_171341.msq` and matching CurrentTune;
+backup `TurboExo_pre_closed_loop_idle_2026-10-23_171341.msq`, checksums/exact changes alongside.
+Latest logs show1554–1601RPM,181–187F,TPS0,IAC79%,MAP31–32kPa; startup flare not
+captured. Hybrid PWM Closed+Open loop retains existing temperature-duty feedforward
+and corrects toward existing target curve (800RPM warm). Range0–99%; P0.0625,
+I0.03125,D0 (firmware raw2/1/0); TPS integral reset5%; RPM reset hysteresis1000.
+Existing0/0 limits and displayP2/I0 were unsuitable. Firmware supports negative
+integral relative to feedforward; hysteresis allows present~780RPM excess to be
+corrected. Cold/cranking99%,frequency500Hz,Normal direction,target curve and all
+boost/fuel/spark settings unchanged. Hybrid does not use previous6.2s open-loop
+taper, so this does not independently resolve startup flare. Gains provisional.
+Validated XML,exact6constants,raw gain resolution,and no unrelated changes.
+Requires load/burn and full ECU power-cycle for idle limits, then log response;
+no ECU write or running validation performed by assistant.
+Sources: Speeduino202501.6 idle.cpp and src/PID_v1/PID_v1.cpp; local ini710–712,
+1592–1593,1717. Two independent reviewers agreed hybrid supports negative trim.
+
+
+
+## 2026-10-23 — Hybrid idle zero-duty workaround (disk only)
+
+User authorized testing minimum duty5%. CurrentTune matches `TurboExo_closed_loop_idle_min5_PROVISIONAL_2026-10-23_172037.msq`;
+backup `TurboExo_pre_idle_min5_2026-10-23_172037.msq` and checksums/change report alongside.
+Only iacCLminValue changed0→5%; all other constants/attributes preserved.
+Log17:15:42 shows duty falling to0, then MAP30→65kPa before RPM rises to3859,
+TPS0; duty53 appears after RPM has risen. User confirms no throttle,connector,
+or TunerStudio action at the spike. Firmware202501.6 idle.cpp zero-duty handler
+calls disableIdle(), whose PWM branch omits hybrid mode; timer/output shutdown
+is therefore not guaranteed. This verified defect is a candidate cause, not an
+electrically confirmed cause. Prior static validation missed this endpoint.
+Minimum5% avoids zero/near-zero quantization; may log~4% at500Hz AVR.
+Requires load/burn/full ECU power-cycle, then warm stationary log. No ECU write.
+If RPM remains high at duty floor, further airflow/output investigation required.
+Source: https://github.com/speeduino/speeduino/blob/202501.6/speeduino/idle.cpp#L760
+
+
+
+## 2026-10-23 — Reapply minimum idle duty to CurrentTune (disk only)
+
+User explicitly requested CurrentTune correction after TunerStudio's17:25:09 save
+restored0%. Changed only iacCLminValue0→5 and immediately read back from disk.
+Backup `TurboExo_pre_reapply_idle_min5_2026-10-23_172813.msq` with checksum. No ECU write.
+Named17:20:37 correction remains available. Latest17:25:31 log reached0% and
+repeated spike3813RPM; it did not demonstrate operation with the5% floor.
+
+
+
+## 2026-10-23 — Potential hybrid idle firmware defect documented
+
+User confirms corrected minimum verified/burned and reports no recurring spike.
+Latest inspected17:35:10 segment338.356–377.353s holds logged duty4%,RPM1427–1507,
+TPS0,target800 with no spike; preceding17:33:57 old-tune run spikes3635 at0%.
+Positive-floor result supports the suspected zero-duty firmware defect but does
+not establish electrical causation or long-term resolution. High idle remains.
+Full code-path analysis, event chronology, evidence hashes and confirmation plan:
+[local bug report](docs/HYBRID_IDLE_ZERO_DUTY_BUG_2026-10-23.md).
+Report saved locally; no upstream submission or tune changes in this step.
+
+
+
+## 2026-10-23 — Manual idle-screw adjustment (user reported)
+
+User manually adjusted the idle screw, estimating **about16 wrist turns** during
+the adjustment. This is the user's hand-motion estimate, not16 measured full
+360-degree screw revolutions. Exact rotation count, screw identity and original
+position were not measured. User reports the screw reached its stop, then was
+backed out slightly; the final back-out amount is unspecified.
+
+During the adjustment, user reported idle around900RPM. Final RPM after backing
+out was not separately confirmed by a log in this exchange. Saved warm idle target
+remains800RPM; no ECU/tune settings changed for this mechanical adjustment.
+User suspects the previous owner had misadjusted the screw; that history is not
+verified. Original screw position is not reproducible from this estimate alone.
+
+
+
+## 2026-10-23 — Running milestone, manual idle adjustment and neutral-rev findings
+
+**Next action: larger injectors, then recalibration.** Current stock238cc setup
+reached its90% software injector-duty cap. Preserve this running baseline before
+installing the previously recorded425cc Denso yellows. At unchanged pressure basis,
+12.6 ×238/425≈7.06ms is a preliminary required-fuel scaling estimate, not an applied
+setting; verify injector identity/pressure/dead time before implementation.
+
+Milestone: `TurboExo_RUNNING_idle_screw_min5_pre_injector_upgrade_2026-10-23_174855.msq`; byte-for-byte CurrentTune disk capture with SHA256 and
+provenance/log hashes. User reports verifying/burning5% idle floor; full ECU tune
+readback not independently verified. Current settings: reqFuel12.6ms,Sequential
+fuel/spark,PWM Closed+Open loop idle,min5/max99,target800RPM warm,P0.0625/I0.03125/D0.
+Boost On/Closed Loop/Simple,168kPa target,20% base,0–50% limits,2000 sensitivity,
+30ms interval,178kPa cut. Boost calibration remains provisional.
+
+Mechanical adjustment: about16 wrist turns of the idle screw, to its stop then
+backed out slightly (user estimate, not16 measured revolutions). In the final
+17:35:10 log,750–768s shows881–913RPM atTPS0/IAC4%, confirming near900RPM after
+adjustment. After the neutral revs,788–794s shows978–1007RPM atIAC64–69%; final
+sample804.156s is978RPM/IAC53%. Closed-loop response is not yet fully settled or
+calibrated; do not equate this running milestone with achieved800RPM regulation.
+
+Neutral revs: peaks2791/5517/6823/6890RPM. PeakMAP145kPa (~6.7psi at99baro),
+boost duty20–23%; these were intentional throttle inputs, unlike earlierTPS0
+spikes. Injector duty90% at6355RPM/129kPa and above is the configured pulse-width
+cap (e.g15.674ms×6890/1200≈90%). No sync losses. Logged advance0 near6800 matches
+fixed soft-limit1deg followed by logged1deg knock correction; the latter does
+not demonstrate real knock. Hard rev limit7200,boost cut178kPa; maxMAP145 belowcut.
+
+AFR transient examples: throttle opening reaches10.0 with acceleration enrichment;
+5436RPM/122kPa shows13.7 vs12.4 target;6355RPM/129kPa12.7 vs12.2. Sensor/exhaust delay
+and rapidly changing load prevent treating these as steady VE-cell errors.
+Throttle-closed decel reaches19.7. Logged oil pressure~16–18psi idle,rising to55psi;
+physical calibration unverified. Charging voltage maintained. No further full-load
+high-RPM work planned on current injector capacity; larger injectors are next.
+
+Hybrid zero-duty defect: initial corrected segment338.356–377.353s holds4% with
+no unexplained spike. User reports no recurrence after5% floor. Earlier zero-floor
+logs showTPS0 spikes3859/3813/3635RPM. Confirmed source omission and suspected
+electrical mechanism are recorded in docs/HYBRID_IDLE_ZERO_DUTY_BUG_2026-10-23.md;
+causation remains unproven. Prior PID-only validation missed the endpoint bug.
+Final converted log now extends to804.156s; provenance hashes identify committed
+snapshots. No firmware change or upstream issue submission performed.
+
+## 2026-10-23 — Preserve later datalog continuation
+
+After the running milestone commit,17:35:10.mlg received additional data. Refreshed
+CSV now contains5237 rows through1275.359s; last sample902RPM. Bug-report hash
+updated. Milestone provenance retains the earlier snapshot hashes intentionally.
+This archival update changes no tune settings.
+
+
+## 2026-10-25 — Cold idle hunting: halve proportional gain (disk only)
+
+- **Change/Action:** User authorized halving idle P. Changed only `idleKP` **0.0625 → 0.03125** (INI raw byte 2 → 1). Prepared `TurboExo_idle_P_half_PROVISIONAL_2026-10-25_100457.msq` and matching `CurrentTune.msq`. Backup `TurboExo_pre_idle_P_half_2026-10-25_100457.msq`; SHA256 sidecars alongside both files.
+- **Baseline clarification:** During preparation TunerStudio saved a newer CurrentTune with `idleKI = 0.0`, replacing the earlier observed 0.03125. That newer value was preserved, not changed by this edit. `idleKD = 0.0`, hybrid PWM Closed+Open loop and minimum duty 5% retained. Latest restore point had P 0.0625 / I 0.03125 / minimum 0%; actual current constants were compared and newer settings preserved. The logged hunting baseline must not be assumed to have I=0; timing/burn of the intervening I change is unverified.
+- **Evidence:** Fresh conversion of `2026-10-23_17.35.10.mlg` contains an appended cold segment at Time 0.056–16.871 s, SecL 72–89, coolant 68–75°F, RPM 1308–1883 and IAC duty 81–88%. `2026-10-25_09.09.57.mlg` appears to continue it at Time 17.248–26.918 s, SecL 91–99, coolant 75–82°F, RPM 1328–1716 and duty 82–87%. Hunting period approximately 1.6 s; amplitude decreases over this captured interval. TPS 0, battery 14.6–14.7 V, zero recorded sync losses. Repeated cycles occur at fixed coolant temperature/idle target with warmup enrichment fixed; a temperature-boundary toggle does not explain them.
+- **Why/Hypothesis:** Smaller P should reduce the duty correction caused by each RPM swing and may reduce feedback-driven hunting. Duty increases as overspeed error decreases even while RPM remains above target. Logs show commanded duty, not physical valve position, and do not establish PID as the sole cause. This change halves the proportional term, not necessarily total duty oscillation; reduced disturbance correction is the tradeoff. No fuel correction inferred from transient AFR.
+- **Validation:** XML parsed; exact constant comparison confirms only idleKP changed; byte replacement preserves all other content. CurrentTune readback matched the prepared file immediately after writing. INI scale 0.03125 confirms representability.
+- **Next test:** Load prepared tune in TunerStudio, burn, and verify live P=0.03125 / I=0.0 / D=0.0. Log closed-throttle warmup and compare RPM and duty oscillation at matched coolant temperatures, especially 68–82°F, then warm idle. If both P and I differ from the earlier logged run, improvement cannot be attributed to P alone.
+- **Result/Verdict:** Pending. Disk preparation only; no ECU burn/readback or post-change running result verified.
+
+
+## 2026-10-30 — Separate provisional yellow-injector conversion prepared
+
+**Action / scope:** User explicitly requested a separate provisional tune for the same previously used yellow Denso 195500-4450 set, preserving the current running tune. Prepared `TurboExo_yellow425_PROVISIONAL_2026-10-30_103946.msq` from a fresh CurrentTune snapshot. `CurrentTune.msq` was not written. Preserved `TurboExo_red_injector_baseline_pre_yellow_2026-10-30_103946.msq` with SHA256 sidecars for both MSQs and `TurboExo_yellow425_PROVISIONAL_2026-10-30_103946.changes.json` recording exact differences, hashes and assumptions. Source SHA256: `9904ec2e9aedcbfb4d38da86d2dc6c4c2f4012d78b08f73e2cbb8cbf9fb2b3ab`. Source MSQ bibliography metadata is retained; this entry and sidecar record the derivation date. Disk baseline is not an independently verified ECU readback.
+
+**Baseline check:** Compared actual constants with newest restore `TurboExo_2026-10-25_10.04.07.msq`: CurrentTune differs only in idleKP (0.03125 vs restore 0.0625). Retained the newer P=0.03125, I=0, D=0, hybrid idle, 5% minimum and all other settings.
+
+### Exact calibration changes
+
+| Constant | Previous | Provisional yellow value |
+|---|---|---|
+| reqFuel | 12.6 ms | 7.1 ms |
+| injOpen | 1.0 ms | 1.2 ms (curve scaling base) |
+| brvBins | 7.0, 9.0, 12.1, 13.9, 16.9, 20.3 V | 6.5, 7.8, 9.0, 10.3, 11.5, 14.0 V |
+| injBatRates | 154, 117, 107, 100, 100, 100% | 253, 167, 123, 95, 72, 46% |
+| primePulse | 30, 30, 25, 25 ms | 17, 17, 14, 14 ms |
+
+**Required-fuel hypothesis:** At compatible differential-pressure bases, 12.6 × 238/425 = 7.056 ms, rounded to the supported 0.1 ms step as 7.1 ms. Nominal 425 cc/min and identity come from the historical set record and user's confirmation that it is the same set. Actual flow balance, fuel pressure, regulator configuration and pressure behavior under load remain unverified. Injector-Rehab's [published data](https://injector-rehab.com/knowledge-base/published-injector-data/) and [own-test table](https://injector-rehab.com/knowledge-base/flow-rates/) disagree on pressure basis (3 vs 2.25 bar); this draft explicitly uses the existing nominal ratio, not a resolution of that conflict.
+
+**Dead-time hypothesis / encoding:** Uses historical user-recorded points (V/ms): 6.5/3.03, 7.75/2.02, 9/1.48, 10.25/1.15, 11.5/0.86, 12.75/0.70, 14/0.55. Measurement conditions, driver and exact-set characterization are not established. Retained `battVCorMode = Open Time only`. The 1.2 ms base is a numerical scale, not an asserted 14 V dead time: multiplied by the percentages, bin offsets are 3.036, 2.004, 1.476, 1.140, 0.864 and 0.552 ms. A 1.0 ms base cannot represent 3.03 ms within the 255% limit. Six bins, 0.1 V resolution and integer percentages approximate the seven-point reference with maximum ~0.0308 ms error on the 6.5–14 V firmware grid. This measures encoding error only, not physical calibration accuracy. Firmware clamps above the last bin to 0.552 ms; the flat extension to observed 14.6–14.8 V is unverified. No validated minimum repeatable pulse width or short-pulse correction is available for this set; warm-idle capability remains to be tested.
+
+**Priming hypothesis:** Priming is directly scheduled in milliseconds and does not automatically scale with reqFuel. Scaled total duration by 238/425: 30→16.8 and 25→14.0 ms; rounded to the supported 0.5 ms step gives 17/17/14/14. This intentionally simple provisional estimate does not compensate separately for old/new injector offset or changing key-on voltage; it is not a validated delivered-fuel equivalence. Prime temperature bins retained. Reassess starting/wetting after the swap; do not retain the original long prime solely because reqFuel was changed.
+
+**Preserved:** VE/AFR/ignition tables, sequential fuel/spark, idle settings, boost settings and protections, fuel composition/stoich14.7, flex Off, duty limit90%, priming temperature bins, and all other constants/attributes/PC variables. WUE, ASE and cranking percentage corrections already scale through reqFuel. Current PW-adder acceleration enrichment also scales through reqFuel, so no additional AE scaling was applied. Preserved boost settings are still provisional and do not establish readiness for loaded boost testing.
+
+**Firmware evidence:** [PW and AE calculation](https://github.com/speeduino/speeduino/blob/202501.6/speeduino/speeduino.ino#L1222-L1279), [direct priming schedule](https://github.com/speeduino/speeduino/blob/202501.6/speeduino/scheduler.cpp#L285-L303), [battery correction](https://github.com/speeduino/speeduino/blob/202501.6/speeduino/corrections.cpp), [integer interpolation](https://github.com/speeduino/speeduino/blob/202501.6/speeduino/table2d.cpp#L61-L150), and [boot-time required-fuel initialization](https://github.com/speeduino/speeduino/blob/202501.6/speeduino/init.cpp#L272-L274). Local INI confirms reqFuel/injOpen 0.1 ms, primePulse 0.5 ms, six 0.1 V bins and integer0–255% rates; reqFuel and injOpen marked for power cycle.
+
+**Validation / result:** XML parses; exact comparison confirms only the five constants above differ from preserved baseline. SHA256 and immediate byte comparison confirm CurrentTune remains intact. Independent artifact review passed: complete XML tree comparison confirmed exactly five constant text changes, no other element/attribute/PC-variable differences, valid INI raw encodings and array lengths, and matching CurrentTune/backup SHA256. No artifact blocker identified. No ECU write, hardware swap, leak check, fuel-pressure measurement or post-change running validation performed by assistant.
+
+**Next test / verdict:** Provisional, untested. Use only with yellow injectors installed; arrange the load/burn and ECU power cycle so the power-on prime cannot fire mismatched injector settings (fuel delivery disabled during configuration as needed). Verify ECU readback after power cycle, particularly reqFuel7.1, base1.2, voltage curve, prime pulses and retained sequencing. Check installation for fuel leaks and measure pressure. Start with startup/warm-idle logging, then verify base timing with the user's COP extender before loaded tuning. Do not infer mixture from startup AFR/echo; assess warm sensor validity and settled data. Record any idle changes separately from the previous P/I test. Revert using the preserved red baseline only with the red injectors fitted.
+
+
+## 2026-11-05 — Preserve preparation; yellow swap deferred
+
+- **Action:** User requested committing the prepared work and plans the injector swap tentatively for the coming weekend. No fixed installation date or completed hardware change reported.
+- **State:** Separate October30 yellow provisional tune, red baseline snapshot, exact changes, checksums, idle-P experiment and supporting log evidence preserved. CurrentTune remains byte-identical to the October30 red baseline; no tune edits or ECU writes in this step.
+- **Result / verdict:** Preparation complete; hardware swap, load/burn/power-cycle/readback, pressure verification, startup/warm-idle testing and timing verification remain pending.

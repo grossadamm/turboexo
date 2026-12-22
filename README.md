@@ -15,8 +15,15 @@ checks. [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md) retains dated reasoning and
 retracted hypotheses. [docs/REFERENCE.md](docs/REFERENCE.md) contains background
 specifications; consult newer status entries for superseded statements.
 
+## ESP32-P4 cluster
+
+[Native firmware, build and bench guide](firmware/cluster/README.md) ·
+[Accepted animated mocks](dashboard/esp32p4-mocks/README.md)
+
 ## Files and workflow
 
+- [ASA intake printing](docs/ASA_PRINTING.md): P1S calibration results, cooling,
+  four-wall/brim setup, archived print project and restoration instructions.
 - `CurrentTune.msq`: TunerStudio's working tune. Disk contents alone do not verify
   what is burned to the ECU.
 - `restorePoints/`: automatic backups. August 29 19:22:11 is the stock-injector

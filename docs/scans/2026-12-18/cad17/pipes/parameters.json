@@ -1,0 +1,12 @@
+{
+  "intake_mouth_profile_blend_start_mm_from_fit_origin": -15,
+  "intake_bend_profile_blend_length_mm": 12,
+  "intake_outer_wall_limit_mm_from_first_tangent": 144.5,
+  "charge_first_last_station_mm": [[6, 316], [26, 526]],
+  "charge_straight_fit_station_intervals_mm": [[[16, 116], [156, 196], [276, 306]], [[26, 176], [246, 406], [496, 526]]],
+  "charge_joint_candidate_brackets_mm": [[[26, 36], [36, 46], [116, 126], [146, 156]], [[306, 316], [356, 366]]],
+  "charge_coordinate_spline_lambda": 5000,
+  "trial_extension_length_mm": 100,
+  "trial_diameters_and_walls_mm": [[57.15, 5], [63, 5]],
+  "trial_conflict_interval_mm": [30, 60]
+}

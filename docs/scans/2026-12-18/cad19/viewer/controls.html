@@ -1,0 +1,13 @@
+<section id="cad">
+<small>INSPECTION　 /　 VEHICLE MM</small>
+<div class="bar"><button id="ruler">Measure</button><button id="undo17">Clear</button><button id="save17">CSV</button></div>
+<div id="read17">Choose two visible surfaces or reference points.</div>
+<div class="bar"><select id="refs"><option value="">CAD references</option></select><button id="solo17">Solo CAD</button><button id="frame17">Frame</button></div>
+<div class="bar"><select id="feature17"><option value="">Feature</option></select><button id="use17">Ends</button></div>
+<div class="bar"><select id="model17"><option value="">STEP preview</option></select><a id="file17" hidden>STEP ↗</a></div>
+<div class="bar" id="tiers"><label><input type=checkbox checked value="measured">Scan</label><label><input type=checkbox checked value="fit">Fit</label><label><input type=checkbox checked value="inferred">Inferred</label></div>
+<div class="bar"><select id="slice"><option value="">Section</option><option>X</option><option>Y</option><option>Z</option></select><input type=number id="station" step=".1" value="0" aria-label="Station mm"><button id="export17">DXF</button></div>
+<small id="status17">Select a section axis to cut the visible meshes.</small>
+<div><a href="Register.csv">Register</a> · <a href="Assembly/fit.step">Fit STEP</a> · <a href="README.md">Notes</a></div>
+</section>
+<style>#cad .bar{display:flex;align-items:center;gap:5px;margin:7px 0}#cad select{flex:1;min-width:0;max-width:100%}#cad input[type=number]{width:78px;color:white;background:#102330;border:1px solid #49646f;border-radius:5px;padding:6px}#cad button,#cad select,#cad a,#cad label{font-size:12px}#cad label{gap:2px}#read17{font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;padding:8px;background:#09171e;color:#9ce8d5;border-radius:5px}#status17{display:block;margin-bottom:6px}#tiers label:last-child{color:#ffb972}#tiers label:first-child{color:#88e8e1}#cad button:disabled{opacity:.5}</style>

@@ -1,0 +1,420 @@
+{
+ "outer_panel": {
+  "domain_x": [
+   -349.0,
+   32.0
+  ],
+  "domain_z": [
+   -536.5,
+   -326.5
+  ],
+  "poles": [
+   4,
+   4
+  ],
+  "step_vs_archived_cubic_max_mm": 1.7053025658242404e-12,
+  "occ_eval_vs_cubic_max_mm": 1.7053025658242404e-12,
+  "ply_vertex_vs_surface_max_mm": 4.16480677358777e-05,
+  "grid_snap_max_mm": 6.374004023257385e-05,
+  "heldout_n": 18769,
+  "heldout_normal_dist_p50_p95_p99": [
+   0.0573,
+   0.1903,
+   0.2886
+  ],
+  "heldout_on_supported_face_n": 18659,
+  "heldout_on_supported_face_p50_p95_p99": [
+   0.0572,
+   0.1898,
+   0.2879
+  ],
+  "faces": 14,
+  "outer_loops": 14,
+  "hole_loops": 31,
+  "face_area_mm2": 41772.18112578193,
+  "archived_mesh_area_mm2": 42520.431939018104,
+  "half_cells_dropped": 614,
+  "pinch_cells_dropped": 7,
+  "unsimplified_retries": 0,
+  "infill_faces": 107,
+  "infill_area_mm2": 16415.337549975724,
+  "archived_infill_area_mm2": 17299.421217113413,
+  "infill_half_cells_dropped": 678,
+  "infill_pinch_cells_dropped": 43
+ },
+ "diagonal": {
+  "domain_u": [
+   -19.25,
+   9.25
+  ],
+  "domain_z": [
+   -529.0,
+   -331.0
+  ],
+  "poles": [
+   41,
+   36
+  ],
+  "refit_coefficients": [
+   -34.873710740761375,
+   1.0937620140744115,
+   0.6425002184495678,
+   0.009383985907874502,
+   5.381134169208,
+   -0.7552597388064818,
+   0.36946767876572756
+  ],
+  "refit_vs_logged_max_rel": 3.7251353113276764e-09,
+  "step_vs_archived_function_max_mm": 0.00844856270487071,
+  "step_vs_archived_function_p99_mm": 0.005428629205764507,
+  "occ_eval_vs_function_max_mm": 0.006371329006242377,
+  "ply_vertex_vs_function_max_mm": 0.00014928317352769227,
+  "grid_snap_max_mm": 5.327845515901153e-05,
+  "heldout_n": 4072,
+  "heldout_normal_dist_p50_p95_p99": [
+   0.0612,
+   0.2256,
+   0.4028
+  ],
+  "heldout_on_supported_face_n": 4071,
+  "heldout_on_supported_face_p50_p95_p99": [
+   0.0612,
+   0.2256,
+   0.4028
+  ],
+  "offset_from_outer_panel_y_mm_flat_part": [
+   -35.50080453844525,
+   -34.897754809718435,
+   -33.245428515095966
+  ],
+  "faces": 1,
+  "outer_loops": 1,
+  "hole_loops": 4,
+  "face_area_mm2": 6448.563590702341,
+  "archived_mesh_area_mm2": 6499.352873889275,
+  "half_cells_dropped": 68,
+  "pinch_cells_dropped": 0,
+  "unsimplified_retries": 0
+ },
+ "heel": {
+  "centre_vehicle_mm": [
+   -165.72106671592016,
+   392.7361562349945,
+   -455.9585136747628
+  ],
+  "normal_vehicle": [
+   0.12217955766212185,
+   0.006332229871418349,
+   0.9924878152078804
+  ],
+  "tilt_from_vehicle_Z_deg": 7.027373098454305,
+  "centre_scanner_check_vs_readme_mm": 0.00442850754251701,
+  "normal_scanner_check_vs_readme": 7.008601384868692e-05,
+  "rim_radius_mm": 99.13448692418261,
+  "archived_top_plane_rms_mm": 0.109,
+  "archived_rim_edge_rms_mm": 0.21,
+  "heel_ply_top_vertices_n": 3864,
+  "heel_ply_top_vertices_abs_h_max_mm": 1.660599905406457e-05,
+  "heel_ply_max_radius_at_top_mm": 99.03299823355047,
+  "bores": [
+   {
+    "centre_vehicle_mm": [
+     -234.3721772350972,
+     379.02681728448516,
+     -447.41979620868335
+    ],
+    "diameter_mm": 5.183442055188042,
+    "circle_fit_rms_mm": 0.09438715051981574,
+    "wall_points": 76,
+    "wall_seen_to_mm": 5.250664710998535,
+    "radius_from_centre_mm": 70.52539007106215,
+    "azimuth_deg": 78.74671238057817
+   },
+   {
+    "centre_vehicle_mm": [
+     -178.97903947596848,
+     462.1802286727558,
+     -454.7694638877372
+    ],
+    "diameter_mm": 5.308977596130359,
+    "circle_fit_rms_mm": 0.06634943277076696,
+    "wall_points": 105,
+    "wall_seen_to_mm": 4.6176774787902835,
+    "radius_from_centre_mm": 70.7083223844738,
+    "azimuth_deg": 169.1109918302496
+   },
+   {
+    "centre_vehicle_mm": [
+     -96.54962796501768,
+     406.27479575934456,
+     -464.5601967153683
+    ],
+    "diameter_mm": 5.1893466150798435,
+    "circle_fit_rms_mm": 0.10163576029485777,
+    "wall_points": 91,
+    "wall_seen_to_mm": 5.0286767959594725,
+    "radius_from_centre_mm": 71.00684226834959,
+    "azimuth_deg": 258.9640383552696
+   }
+  ],
+  "bore_spacing_mm": [
+   100.18436580276045,
+   100.07938729118821
+  ],
+  "bolt_circle_diameter_mm": 141.53205908212556,
+  "fourth_bore_predicted_vehicle_mm": [
+   -151.92364111856156,
+   323.27971905011026,
+   -457.2138935586745
+  ],
+  "supported_top_area_mm2": 29220.883384627916,
+  "archived_observed_flat_area_mm2": 29034.37072589254,
+  "occluded_patches": [
+   {
+    "az": 240.57517794757524,
+    "area_step_mm2": 282.8549635024128,
+    "area_archived_mesh_mm2": 277.27764850000005
+   },
+   {
+    "az": 344.7305437560036,
+    "area_step_mm2": 1284.8743059384099,
+    "area_archived_mesh_mm2": 1270.3133500000001
+   }
+  ],
+  "archived_occluded_areas_mm2": [
+   1289.4098511695247,
+   276.4865640601986
+  ]
+ },
+ "pedals": {
+  "Clutch": {
+   "centroid_vehicle_mm": [
+    13.866375867840828,
+    492.64356340042906,
+    -356.8918533610123
+   ],
+   "normal_vehicle": [
+    -0.773832931004401,
+    -0.05162904702725412,
+    0.6312820577176222
+   ],
+   "long_axis_vehicle": [
+    0.6312545824918455,
+    0.018903693933226315,
+    0.7753452794972859
+   ],
+   "extent_long_mm": 71.12642687515745,
+   "extent_wide_mm": 47.56320078231873,
+   "pad_triangles": 80448,
+   "pad_area_mm2": 3886.787978044049,
+   "plane_rms_area_weighted_mm": 2.8899325952503587,
+   "vertex_offset_min_p2_5_p50_p97_5_max_mm": [
+    -8.367031869108455,
+    -5.9880425030359765,
+    0.5808393734030735,
+    4.3527379599694,
+    4.809582102319568
+   ],
+   "face_angle_from_vertical_deg": 39.14477389393274
+  },
+  "Brake": {
+   "centroid_vehicle_mm": [
+    20.98130392450379,
+    384.3186624040537,
+    -375.6067206685475
+   ],
+   "normal_vehicle": [
+    -0.7960611651886311,
+    -0.008564646607303378,
+    0.6051555734743018
+   ],
+   "long_axis_vehicle": [
+    0.6051616295116885,
+    -0.024688757832976624,
+    0.7957197166109576
+   ],
+   "extent_long_mm": 69.7225882613446,
+   "extent_wide_mm": 47.83858038204461,
+   "pad_triangles": 88256,
+   "pad_area_mm2": 4232.331044401253,
+   "plane_rms_area_weighted_mm": 2.877181456467289,
+   "vertex_offset_min_p2_5_p50_p97_5_max_mm": [
+    -11.188405579772347,
+    -6.243228264861813,
+    0.7060312132645832,
+    3.943363185198171,
+    4.430297460319437
+   ],
+   "face_angle_from_vertical_deg": 37.24003765521936
+  },
+  "Accelerator": {
+   "centroid_vehicle_mm": [
+    35.87300319391971,
+    278.61204334910735,
+    -382.63045101394033
+   ],
+   "normal_vehicle": [
+    -0.6410343580011134,
+    -0.018355583358931594,
+    0.767292658912917
+   ],
+   "long_axis_vehicle": [
+    0.7426405568876738,
+    -0.26727098221482964,
+    0.6140449701214776
+   ],
+   "extent_long_mm": 131.19326552389862,
+   "extent_wide_mm": 45.31687519426468,
+   "pad_triangles": 124800,
+   "pad_area_mm2": 5887.289547323779,
+   "plane_rms_area_weighted_mm": 3.316843213512568,
+   "vertex_offset_min_p2_5_p50_p97_5_max_mm": [
+    -11.174089107240505,
+    -7.52713803828829,
+    0.9625744989195653,
+    4.24092685549886,
+    8.841515451684266
+   ],
+   "face_angle_from_vertical_deg": 50.11139058603681,
+   "rim_centres_max_abs_offset_from_plane_mm": 3.4084741682157293,
+   "rim_centres_vehicle_mm": {
+    "P01": [
+     -1.866,
+     296.687,
+     -418.17
+    ],
+    "P02": [
+     -1.445,
+     280.653,
+     -417.86
+    ],
+    "P03": [
+     8.767,
+     294.44,
+     -404.371
+    ],
+    "P04": [
+     8.733,
+     277.842,
+     -404.669
+    ],
+    "P05": [
+     19.853,
+     291.38,
+     -392.223
+    ],
+    "P06": [
+     20.089,
+     274.488,
+     -392.828
+    ],
+    "P07": [
+     32.377,
+     287.519,
+     -381.382
+    ],
+    "P08": [
+     32.181,
+     270.249,
+     -381.545
+    ],
+    "P09": [
+     45.447,
+     283.781,
+     -370.831
+    ],
+    "P10": [
+     58.796,
+     261.461,
+     -362.193
+    ],
+    "P11": [
+     73.933,
+     273.846,
+     -353.905
+    ],
+    "P12": [
+     73.7,
+     255.839,
+     -354.196
+    ]
+   }
+  }
+ },
+ "step": {
+  "Footwell measured-fit.step": {
+   "parts": {
+    "OuterPanel_supported_fit": 14,
+    "Diagonal_supported_fit": 1,
+    "Heel_plate_top_supported_fit": 1,
+    "Heel_bores_measured_walls": 3,
+    "Clutch_pad_datum_plane_fit": 1,
+    "Brake_pad_datum_plane_fit": 1,
+    "Accelerator_pad_datum_plane_fit": 1
+   },
+   "faces_written": 22,
+   "faces_read_back": 22,
+   "all_faces_valid": true,
+   "area_written_mm2": 90349.82849608733,
+   "area_read_back_mm2": 90349.82849608839,
+   "bbox_min": [
+    -349.0000001,
+    239.07945206325482,
+    -536.5000001
+   ],
+   "bbox_max": [
+    88.83920991189798,
+    704.15044865882,
+    -326.4999999000001
+   ]
+  },
+  "Footwell base patches.step": {
+   "parts": {
+    "OuterPanel_base_patch_fit_extrapolated": 1,
+    "Diagonal_base_patch_fit_extrapolated": 1
+   },
+   "faces_written": 2,
+   "faces_read_back": 2,
+   "all_faces_valid": true,
+   "area_written_mm2": 90265.91216163049,
+   "area_read_back_mm2": 90265.91216163035,
+   "bbox_min": [
+    -349.0000001,
+    615.5017190706251,
+    -536.5000001
+   ],
+   "bbox_max": [
+    32.000000100000044,
+    712.4794819270002,
+    -326.4999999
+   ]
+  },
+  "Footwell inferred.step": {
+   "parts": {
+    "OuterPanel_gap_infill_inferred": 107,
+    "Heel_plate_top_occluded_inferred": 2,
+    "Heel_fourth_bore_inferred": 1
+   },
+   "faces_written": 110,
+   "faces_read_back": 110,
+   "all_faces_valid": true,
+   "area_written_mm2": 18064.61264069201,
+   "area_read_back_mm2": 18064.612640692412,
+   "bbox_min": [
+    -347.5000001,
+    293.69276361968946,
+    -535.0000001
+   ],
+   "bbox_max": [
+    30.500000100000005,
+    703.91447220265,
+    -329.4999999
+   ]
+  }
+ },
+ "lines": {
+  "fit": 48,
+  "measured": 58,
+  "inferred": 134
+ }
+}
