@@ -124,6 +124,43 @@ identity request after a confirmed reset.
 · [Legacy receive and transmit loops](https://github.com/speeduino/speeduino/blob/6429cdd1bc72eb63cbb7668b06f34f064cbfc929/speeduino/comms_legacy.cpp#L649-L761)
 · [ATmega2560 datasheet, USART frame format and receiver errors](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/ATmega640-1280-1281-2560-2561-Datasheet-DS40002211A.pdf).
 
+### What can still halt the ECU
+
+Two paths in firmware 202501 never return. The watchdog is disabled, so either
+lasts until a key cycle.
+
+- `r` with subcommand `30` and a count of 256 or more: the send loop never
+  ends. Interrupts stay on.
+- `p`, `M` or `d` with a page above 15: the page lookup calls `abort()`, which
+  disables interrupts and loops. A coil or injector that is on stays on.
+
+The dash sends only six NULs, `S` and the two reads. Three single faults reach
+those paths:
+
+1. The last byte of a read (`00`) arrives non-zero, so the count is 256 or more.
+2. The first byte of a read arrives as `p` (`72` → `70`, one bit). The `30`
+   after it is then taken as page 48.
+3. The dash resets or loses power during the last byte of a read and the line
+   returns high. That byte is on the wire for 87 µs twice per 200 ms cycle,
+   about 1 reset in 1,150.
+
+Nine of a read's 56 bits are fatal if flipped. Other single-bit errors are
+bounded: no reply, a reply of the right length from the wrong offset, or a stall
+of at most about 17 ms. With no CRC, the wrong-offset reply is displayed for one
+cycle.
+
+Not known: how often noise flips a bit on this wire, and whether the level
+translator holds ECU RX high while the dash is unpowered or booting. A floating
+pin can deliver random bytes, including `p`, `M` or `d`.
+
+`n` avoids all three, because no single-bit change to `6E` is a secondary
+command. Its 126-byte reply overfills the 64-byte transmit buffer and stalls
+the ECU main loop for about 5 ms per poll.
+[Page lookup](https://github.com/speeduino/speeduino/blob/6429cdd1bc72eb63cbb7668b06f34f064cbfc929/speeduino/pages.cpp#L298-L414)
+· [Page commands](https://github.com/speeduino/speeduino/blob/6429cdd1bc72eb63cbb7668b06f34f064cbfc929/speeduino/comms_legacy.cpp#L554-L644)
+· [Disabled watchdog](https://github.com/speeduino/speeduino/blob/6429cdd1bc72eb63cbb7668b06f34f064cbfc929/speeduino/board_avr2560.cpp#L60-L61)
+· [avr-libc `abort`](https://github.com/avrdudes/avr-libc/blob/avr-libc-2_1_0-release/libc/stdlib/abort.S).
+
 The AVR loop checks USB and the secondary port separately. Legacy Serial3
 transmission waits when its UART buffer fills and discards pending RX after
 sending. This is why the client must avoid pipelining. Each selected reply fits

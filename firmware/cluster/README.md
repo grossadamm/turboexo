@@ -225,7 +225,8 @@ Transport freshness, sensor qualification and ECU protection flags are separate:
   becomes the high byte of the reply length, and firmware 202501 never returns
   from a length of 256 or more. Zeros complete such a request with a bounded
   reply or none, and an idle parser ignores them. The identity request follows
-  300 ms later. This does not cover a request byte corrupted on the wire.
+  300 ms later. This does not cover a request byte corrupted on the wire. See
+  [what can still halt the ECU](../../docs/firmware/research/protocol.md#what-can-still-halt-the-ecu).
 - `CONFIG_CLUSTER_ECU_VSS` enables a verified ECU speed source. Wire km/h becomes
   displayed mph. A disabled/unconfigured source is not interpreted as measured
   zero.
